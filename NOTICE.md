@@ -23,6 +23,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Maldita Castilla | gmloader-next | github.com/gmcnaught/gmloader-next | GPL 2 |
 | Donut Dodo | Godot 3.5.2 with FRT 2.1.0 | github.com/godotengine/godot, github.com/efornara/frt | MIT |
 | Cash Cow DX | Godot 4.3 with gmcnaught's port | github.com/godotengine/godot, github.com/gmcnaught/cash.cow.dx-mister | MIT (Godot, and the port's code here: `ports/cashcowdx/LICENSE`); GPL 3 (the port's script patches, which `build.sh` downloads) |
+| MechWarrior 2 | MW2-Port | github.com/BatMahn/MW2-Port | GPL 2 or later |
 | Cave Story | NXEngine-evo | github.com/nxengine/nxengine-evo | GPL 3 |
 | GLExcess | GLExcess 1.0, with freeglut 2.8.1's shapes | glexcess.com | GPL 2; freeglut: X11 licence |
 | Voodoo Lights | Sérgio Duarte's screensaver of 1997, its sources as released | discmaster.textfiles.com (the CD "The Best of Down Under Games") | as stated there |
@@ -59,7 +60,7 @@ library, under the GNU Lesser General Public License, version 3 (github.com/cata
 The catalogue pins each tested release by its SHA-256. Pinedra Collection downloads it from its author's
 repository when a player installs the game.
 
-The Pinedra SPEC VR2 core, which Crazy Taxi's two versions, Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2, Virtua Fighter 4 FT, Chaos Field, Border Down, Ikaruga, Under Defeat and Power Stone 2 run on, comes with Pinedra Collection's release as its own
+The Pinedra SPEC VR2 core, which Crazy Taxi's two versions, Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2, Virtua Fighter 4 FT, Chaos Field, Border Down, MechWarrior 2, Ikaruga, Under Defeat and Power Stone 2 run on, comes with Pinedra Collection's release as its own
 repository releases it (github.com/pinedra-collection/pinedra-gpu-spec-vr2, the core file pinned by SHA-256 in
 `ports/vr2core`), under that repository's terms.
 

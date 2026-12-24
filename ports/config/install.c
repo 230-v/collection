@@ -622,6 +622,17 @@ static const rule CASHCOWDX[] = {
     { "", "cashcowdx.pck", "", 1, 0, PAK_ANY, NULL, NULL, NULL, NULL, CASHCOWDX_PCK, "CashCowDX.pck" },
 };
 
+/* MechWarrior 2 (ports/mw2): the player's image of the DOS CD, a .cue under a name that says the game (MECH2.CUE,
+ * MechWarrior 2 ....cue), with the .bin files it names (sheet_tracks), into disc/: the folder's prepare.sh takes the game's
+ * files out of it, and refuses a disc of another game of the series. And the PowerVR edition's two files into 3d/pvr. All
+ * editions have an MW2.PRJ, so these are told by their sizes */
+static const long long MW2_PVR_PRJ[] = { 47688466, 0 }, MW2_PVR_SKY[] = { 5456, 0 };
+static const rule MW2[] = {
+    R("", "*mech*2*.cue", "disc", 1, 0, PAK_ANY, NULL, NULL),
+    RS(MW2_PVR_PRJ, "", "mw2.prj", "3d/pvr", 1, 2, PAK_ANY, NULL, NULL),
+    RS(MW2_PVR_SKY, "", "skygnd.par", "3d/pvr", 1, 1, PAK_ANY, NULL, NULL),
+};
+
 #define G(id, rules, gog, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, gog, NULL }
 #define GS(id, rules, setup, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, 1, setup }
 /* GOG's setup files as they were installed here (a newer version's number differs): Quake II: Quad
@@ -775,6 +786,10 @@ static const game_rules GAMES[] = {
     G("cashcowdx", CASHCOWDX, -1, "Cash Cow DX needs your own copy of the GOG release. Only the version this port was made "
       "for works: the file of another version is not taken and stays in the install folder.",
       "CashCowDX.pck (24,861,488 bytes, unpacked from GOG's Linux installer, where it is in data/noarch/game)"),
+    G("mw2", MW2, -1, "MechWarrior 2 needs the image of your own DOS CD (1995), a .cue with its .bin files, and two files "
+      "of the game's PowerVR edition: MW2.PRJ (47,688,466 bytes) and skygnd.par.",
+      "the CD's image (.cue with its .bin files) with Mech and 2 in its name, and MW2.PRJ and skygnd.par from the "
+      "PowerVR edition"),
     GS("mdk", MDK, "setup_mdk_1.0_hotfix_(56405).exe", "The original MDK is on GOG.",
       "the TRAVERSE, FALL3D, STREAM and MISC folders from the installed game"),
     G("darkforces", DARKFORCES, 0, "Use your installed copy of the original PC release of Star Wars: Dark Forces.",
@@ -2206,6 +2221,7 @@ int install_size_mb(const char *game_id)
         { "virtuafighter4", 660 },
         { "borderdown", 420 },
         { "powerstone2", 1550 },
+        { "mw2", 1010 },
 #ifdef PND_OVERLAY
 #include "overlay/install_sizes.inc"
 #endif
