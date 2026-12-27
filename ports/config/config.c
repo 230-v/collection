@@ -3056,6 +3056,8 @@ static const setting SETTINGS[] = {
       "original detail distances and MSAA.", 2, 0, { "Normal", "Enhanced" }, { "normal", "enhanced" } },
     { "Frame rate", "pw_rate", "Draw 60 or 30 frames per second. Flight controls, time and replays run at the same speed.",
       2, 0, { "60 fps", "30 fps" }, { "60", "30" } },
+    { "Texture filter", "pw_filter", "Bilinear blends four texels. Three-point blends three, as on the Nintendo 64.",
+      2, 0, { "Bilinear", "Three-point" }, { "bilinear", "three" } },
     { "Aspect ratio", "pw_aspect", "4:3 suits a CRT. 16:9 shows more to either side on HDMI. Both outputs share this view.",
       2, 0, { "4:3", "16:9" }, { "4:3", "16:9" } },
     { "Advanced", "pw_panel", "Open the Enhanced settings. Back closes this tab and keeps your choices.",
@@ -3108,7 +3110,7 @@ static const setting SETTINGS[] = {
 #define SET_DETAIL 29                   /* Virtua Fighter 4 FT's Detail */
 #define SET_VFNET 30                    /* ... its VF.NET */
 #define SET_DONUT_CRT 31                /* Donut Dodo's CRT layout */
-enum { SET_PW_PRESET = SET_DONUT_CRT + 1, SET_PW_RATE, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
+enum { SET_PW_PRESET = SET_DONUT_CRT + 1, SET_PW_RATE, SET_PW_FILTER, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
        SET_PW_LOD, SET_PW_MIPS, SET_PW_MSAA, SET_PW_CAMERA, SET_PW_RESET };
 #define SET_LAST SET_PW_RESET            /* the last public row */
 #define MAX_ROWS 12                     /* rows a game's page shows at most */
@@ -3132,6 +3134,7 @@ static int pw_rows(int g, int *rows)
     } else {
         rows[n++] = SET_PW_PRESET;
         rows[n++] = SET_PW_RATE;
+        rows[n++] = SET_PW_FILTER;
         if (setv[g][SET_PW_PRESET]) {
             rows[n++] = SET_PW_ASPECT;
             rows[n++] = SET_PW_PANEL;
@@ -9811,7 +9814,10 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     int advanced = pw_game(g) && pw_tab;
     int nrow = advanced ? nset(g) : row_files(g) + 1;
     float rh2 = compact ? (two ? 37 : 40) : 52;
-    float room = bottom - y - (compact ? 3 : 2) * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
+    /* The compact Pilotwings main tab keeps room for four lines of help below every row, its longest help
+     * (Analog video's); the other compact pages three. */
+    int help_lines = compact ? (pw_game(g) && !advanced ? 4 : 3) : 2;
+    float room = bottom - y - help_lines * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
     if (nrow * rh2 > room)
         rh2 = room / nrow;
     sm_row = sm(sm_row, (float)row, dt, 18);
