@@ -1,0 +1,1 @@
+| [Crazy Taxi](crazytaxi/) (`crazytaxi`) | `crazytaxi` | Pinedra's ports of the arcade game and the Dreamcast game for the SPEC VR2 core, their releases (SHA-256 in `build.sh`) | your copy: the arcade's ROM set and the NAOMI BIOS set (MAME's `crzytaxi.zip` and `naomi.zip`), or your European Dreamcast disc's image |

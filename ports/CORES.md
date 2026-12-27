@@ -7,9 +7,9 @@ core needs. Read it before adding a title that does not draw through the GL driv
 
 | Core | Tag | Its file on the card | What draws through it | Titles |
 |---|---|---|---|---|
-| Pinedra GPU, the GL core | `PNDR` | `pinedra/config/Pinedra Collection.rbf`, and `config/cores/Pinedra Collection 125 MHz.rbf` | Programs through the GL driver, `libGL.so.1` | Every title but the ones below |
-| Pinedra GPU with the OpenGL ES 2 profile | `PES2` | `pinedra/es2core/Pinedra ES2.rbf`, and `Pinedra ES2 100 MHz.rbf` beside it | Programs through Mesa with the profile's driver, `pinedra/es2core/lib`: OpenGL ES 2.0 and 1.1, desktop OpenGL 2.1 | Maldita Castilla, Cursed Castilla, Donut Dodo |
-| Pinedra SPEC VR2 | `PVR2` | `pinedra/vr2core/Pinedra SPEC VR2.rbf` | A game's own program that writes the Dreamcast's and NAOMI's graphics chip's commands. No driver | Crazy Taxi, Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2, Virtua Fighter 4 FT, Chaos Field, Border Down, Power Stone 2, and Ikaruga and Under Defeat, which have a MiSTer main program of their own |
+| Pinedra GPU, the GL core | `PNDR` | `pinedra/config/Pinedra Collection.rbf`, and `config/cores/Pinedra Collection 125 MHz.rbf` | Programs through the GL driver, `libGL.so.1` | Every title whose `core=` line names no core file |
+| Pinedra GPU with the OpenGL ES 2 profile | `PES2` | `pinedra/es2core/Pinedra ES2.rbf`, and `Pinedra ES2 100 MHz.rbf` beside it | Programs through Mesa with the profile's driver, `pinedra/es2core/lib`: OpenGL ES 2.0 and 1.1, desktop OpenGL 2.1 | Those whose `core=` line names `pinedra/es2core/Pinedra ES2` |
+| Pinedra SPEC VR2 | `PVR2` | `pinedra/vr2core/Pinedra SPEC VR2.rbf` | A game's own program that writes the Dreamcast's and NAOMI's graphics chip's commands. No driver | Those whose `core=` line names `pinedra/vr2core/Pinedra SPEC VR2`. Ikaruga and Under Defeat have a MiSTer main program of their own |
 
 The GL core is shared: every game on it loads the same file under the game's own name, the shortcut's
 `<setname>`, `p_` and the game's name. A title on another core loads that core's file under its own name
@@ -23,20 +23,20 @@ of its own and writes its interface level's word at 0xC0.
 
 ## What names a title's core
 
-Three places, and all three are needed:
+One line of the title's own file, `ports/config/titles/NAME/title.txt`: `core=` with four fields.
 
-1. **`ports/launcher/cores.txt`, the fourth field**: the core's file below `/media/fat`, without
-   `.rbf`. The daemon loads the title with that file and runs no GPU clock trial on it.
+```
+core=p_Crazy Taxi|crazytaxi|run|pinedra/vr2core/Pinedra SPEC VR2
+```
 
-   ```
-   p_Crazy Taxi|crazytaxi|run|pinedra/vr2core/Pinedra SPEC VR2
-   ```
+The fourth field is the core's file below `/media/fat`, without `.rbf`: a path, not a short name for a core. A title
+without it is on the shared core. `tools/titles.sh` makes three things of the line:
 
-   The field is a path, not a short name for a core.
-2. **`ports/config/config.c`, `CORE_FILES`**: the title's id and the core's file below `pinedra/`.
-   Pinedra Collection writes the title's shortcut with that file, and lists the title in MiSTer's menu
-   only while the file is there.
-3. **`ports/launcher/shared.txt`**: the core's folder and the titles that use it (next section).
+1. **The line in `ports/launcher/cores.txt`**: the daemon loads the title with that file and runs no GPU clock trial on
+   it.
+2. **The row in `CORE_FILES`** (`ports/config/config.c`): Pinedra Collection writes the title's shortcut with that file,
+   and lists the title in MiSTer's menu only while the file is there.
+3. **The title in the line of the core's folder in `ports/launcher/shared.txt`** (next section).
 
 ## A core's folder
 
@@ -150,13 +150,12 @@ video lines takes it out too.
 ## Adding a title on another core
 
 1. **The core's folder**, if the core has none yet: `ports/FOLDER` with `build.sh` (the pinned release),
-   `VERSION` and `README.md`, and its line in `shared.txt`.
+   `VERSION` and `README.md`. Its line in `shared.txt` comes from its titles.
 2. **The title's folder** as for any title (`README.md`, "A folder"): `build.sh`, `run.sh`, `VERSION`,
    `README.md`. Its build folder is `WORKDIR/TITLE-mister`.
-3. **The three names**: the `cores.txt` line with its fourth field, the `CORE_FILES` row, the title in
-   the core's `shared.txt` line.
-4. **The catalogue**: the `GAMES` row, the description, the install rules and their test, as for any
-   title.
+3. **The core's file** as the fourth field of `core=` in the title's `title.txt`.
+4. **The rest of the title's folder in `ports/config/titles`**: the game, the description, the install rules and
+   their test, as for any title.
 5. **The page's rule**: the settings rows the title's driver honours (above, "A game's page").
 6. **`run.sh`**: source `settings.sh` for the data folder and the settings. Put the driver's libraries
    first in the library path where the core has a driver of its own. Set the processor clock where the

@@ -1,0 +1,1 @@
+| Cash Cow DX | Godot 4.3 with gmcnaught's port | github.com/godotengine/godot, github.com/gmcnaught/cash.cow.dx-mister | MIT (Godot, and the port's code here: `ports/cashcowdx/LICENSE`); GPL 3 (the port's script patches, which `build.sh` downloads) |

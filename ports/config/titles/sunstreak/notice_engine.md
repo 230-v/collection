@@ -1,0 +1,1 @@
+| Sunstreak | sukoshi1507's port of their own game, with quickjs-ng | github.com/sukoshi1507/sunstreak-pinedra, github.com/quickjs-ng/quickjs | none stated yet for the game and its port; quickjs-ng: MIT |

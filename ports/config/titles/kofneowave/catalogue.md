@@ -1,0 +1,1 @@
+| [KOF Neowave](kofneowave/) (`kofneowave`) | `kofneowave` | Tourniquet's port of the arcade game for the SPEC VR2 core, its release (SHA-256 in `build.sh`) | your copy: the arcade's ROM set (MAME's `kofnw.zip`) |

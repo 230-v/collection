@@ -1,0 +1,1 @@
+- Maldita Castilla (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)

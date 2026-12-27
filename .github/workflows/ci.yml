@@ -44,6 +44,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pinedra Collection's host tests
         run: bash ports/config/tests/run.sh
+      - name: A release's documents have every title (tools/titles.sh docs)
+        if: startsWith(github.ref, 'refs/tags/')
+        run: tools/titles.sh check-docs
 
   no-game-data:
     runs-on: ubuntu-24.04
