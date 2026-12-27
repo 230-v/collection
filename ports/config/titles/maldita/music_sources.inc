@@ -1,0 +1,1 @@
+    { "maldita", "gm game.droid" },

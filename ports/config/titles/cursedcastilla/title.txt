@@ -1,0 +1,4 @@
+order=370
+core=p_Cursed Castilla|cursedcastilla|run|pinedra/es2core/Pinedra ES2
+programs=gmloader xdelta3
+shared=gmloader

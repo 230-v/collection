@@ -1009,7 +1009,8 @@ self_stamp() { stat -c '%Y %s' "$PND/pinedrad.sh" 2> /dev/null; }
 started_as=$(self_stamp)
 newer() { [ -n "$started_as" ] && [ "$(self_stamp)" != "$started_as" ] && [ -z "$(programs)" ]; }
 
-# executable: the scripts and the engines (the install's GAMES, release/install.sh); a development
+# executable: the scripts, Pinedra Collection's programs and the engines (cores.txt's lines "#program NAME", from
+# the titles' folders: ports/config/titles); a development
 # setup's own engines in overlay/executables beside, names separated by blanks or lines. Only where
 # the card's file system keeps the bit: on exFAT and FAT (their numbers in stat's %t) the mount gives
 # it to every file, and the walk through the folder found nothing there at every start
@@ -1017,46 +1018,7 @@ up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
 since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
 keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
 if keeps_bit; then
-    # one name a line, in alphabetical order: two new titles then rarely touch the same place
-    _pnd_x="
-        7zr
-        borderdown-naomi-vr2
-        borderdown-vr2
-        cashcowdx
-        cdrip
-        chaosfield-naomi-vr2
-        chaosfield-test-vr2
-        chaosfield-vr2
-        crazytaxi-dc
-        crzytaxi
-        darkforces-mister
-        donutdodo
-        eduke32
-        gmloader
-        gw2
-        innoextract
-        ioquake3
-        kofnw
-        lha
-        lumines
-        lumines2
-        mdk
-        OpenLara
-        pilotwings64
-        pinedra-config
-        powerstone2
-        prboom-plus
-        quake2
-        quakespasm
-        sunstreak
-        sunstreak-hd
-        vf4
-        vf4image
-        vf4less
-        vt2
-        xdelta3
-        zg2
-    "
+    _pnd_x="pinedra-config innoextract lha 7zr cdrip $(sed -n 's/^#program //p' "$TABLE")"
     [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
     _pnd_f=
     for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done

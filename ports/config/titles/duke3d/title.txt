@@ -1,0 +1,5 @@
+order=60
+core=p_Duke Nukem 3D|duke3d|run
+programs=eduke32
+shared=timidity
+get_demo=Duke Nukem 3D

@@ -60,8 +60,8 @@ MENUDIR=$(menu_dir)
 STAGE=$FAT/.pinedra_stage
 STARTUP=$FAT/linux/user-startup.sh
 LOG=$PND/install.log
-# the programs that mean a game (or Pinedra Collection) runs: one name a line, in alphabetical order, so that two
-# new titles rarely touch the same place
+# the programs that mean a game (or Pinedra Collection) runs, of the releases whose cores.txt did not name them yet (up
+# to 20261226). Nothing is added here: game_runs takes a newer title's from the installed cores.txt
 GAMES="
     borderdown-naomi-vr2
     borderdown-vr2
@@ -122,8 +122,8 @@ fail() {
 }
 
 game_runs() {
-    # shellcheck disable=SC2086
-    pidof $GAMES > /dev/null
+    # shellcheck disable=SC2046,SC2086
+    pidof $GAMES $(sed -n 's/^#program //p' "$PND/cores.txt" 2> /dev/null) > /dev/null
 }
 
 daemon_stop() {

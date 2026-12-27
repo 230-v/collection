@@ -1,0 +1,3 @@
+order=70
+core=p_Tomb Raider|openlara|run
+programs=OpenLara

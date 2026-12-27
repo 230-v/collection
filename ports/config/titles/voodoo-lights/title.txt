@@ -1,0 +1,4 @@
+order=200
+core=p_Voodoo Lights|voodoo-lights|run
+programs=voodoo-lights
+get_game=Voodoo Lights

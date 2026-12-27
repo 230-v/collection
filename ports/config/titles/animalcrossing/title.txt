@@ -1,0 +1,2 @@
+order=150
+core=ACGC|animalcrossing|main

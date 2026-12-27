@@ -1,0 +1,3 @@
+order=390
+core=p_Donut Dodo|donutdodo|run|pinedra/es2core/Pinedra ES2
+programs=donutdodo

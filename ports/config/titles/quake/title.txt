@@ -1,0 +1,6 @@
+order=10
+core=p_Quake|quake|run
+core=p_Quake Armagon|quake|armagon
+core=p_Quake Dissolution|quake|dissolution
+programs=quakespasm
+get_demo=Quake

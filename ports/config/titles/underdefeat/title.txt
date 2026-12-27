@@ -1,0 +1,5 @@
+order=120
+# the first line is the one Pinedra Collection starts, on the SPEC VR2 core; the second hust's entry under _Other on
+# Pinedra GPU
+core=Under Defeat VR2|underdefeat|main|pinedra/vr2core/Pinedra SPEC VR2
+core=Under Defeat Pinedra|underdefeat|main

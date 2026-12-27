@@ -1,0 +1,10 @@
+    { "borderdown", "G.rev's 2003 horizontal shooter for the NAOMI arcade board. Each stage has three versions, green, "
+                    "yellow and red. You choose the one to start in, and losing your ship "
+                    "takes you to the next, harder one. This is the arcade game itself. Its program "
+                    "was turned back into C and built to run natively on the MiSTer (hust's port), and the Pinedra SPEC "
+                    "VR2 core draws for it as the arcade board's graphics chip did. It needs your own dump of the "
+                    "arcade's GD-ROM as MAME's bdrdown set has it: gdl-0023a.chd and bdrdown.zip. The install prepares "
+                    "the game's files, in a few minutes. A is the shot (hold it to keep firing, tap it for homing shots), "
+                    "B the laser and X the ship's speed. Select puts in a coin, then press Start. To leave, open the OSD and choose Quit "
+                    "to Pinedra Collection, or hold Start and Select for two seconds. The port: "
+                    "https://archive.org/details/borderdown-mister" },

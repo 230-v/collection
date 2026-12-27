@@ -1,0 +1,1 @@
+        { "virtuafighter4", 660 },

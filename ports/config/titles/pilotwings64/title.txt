@@ -1,0 +1,3 @@
+order=230
+core=p_Pilotwings 64|pilotwings64|run
+programs=pilotwings64
