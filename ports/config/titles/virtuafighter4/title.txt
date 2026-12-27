@@ -1,3 +1,4 @@
 order=340
 core=p_Virtua Fighter 4 FT|virtuafighter4|run|pinedra/vr2core/Pinedra SPEC VR2
 programs=vf4 vf4image vf4less
+no_music=Virtua Fighter 4 FT

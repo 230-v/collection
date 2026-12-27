@@ -1,3 +1,4 @@
 order=280
 core=p_Giga Wing 2|gigawing2|run|pinedra/vr2core/Pinedra SPEC VR2
 programs=gw2
+no_music=Giga Wing 2

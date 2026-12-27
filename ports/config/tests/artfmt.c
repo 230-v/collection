@@ -433,6 +433,8 @@ int main(int argc, char **argv)
             check("donutdodo", px, 0.5f, 0.5f, 240, 130, 30, 2);
     }
 
+    /* the titles' own formats (titles/NAME/art_test.inc) */
+#include "../gen/art_test.inc"
     /* a PNG stored in Godot 4's .pck (Cash Cow DX's icon): an entry before it, the names filled up with zeros, the
      * places counted from the files' start */
     {

@@ -24,6 +24,7 @@ programs=donutdodo
 | `shared=` | Folders the title shares with others, but for its core's: `timidity`, `gmloader` |
 | `order=` | Its place in Pinedra Collection's grid and in the documents, small first. A new title leaves it out: it comes after those with a number, by its folder's name. A maintainer may give it one |
 | `get_demo=`, `get_game=` | Its name in the guide's list of what Get the demo or Get the game downloads |
+| `no_music=` | Its name in the guide's list of the games whose music the Music Player cannot read |
 
 ## The tables' rows
 
@@ -42,6 +43,8 @@ is an error.
 | `install_sizes.inc` | `install.c`, `install_size_mb`: the space it takes | with files of the player's, or a download |
 | `download_notes.inc` | `config.c`, `NOTES`: a sentence of its own in Get the game's window | |
 | `art_recipes.inc` | `art.c`, `RECIPES`: its picture. Several for one id are tried in their order | yes |
+| `art_containers.inc`, `art_container_dispatch.inc` | `art.c`, `arc_entry`: a reader for a file format of the game's own, and the `else if` that knows the format by its first bytes | |
+| `art_test.inc` | `tests/artfmt.c`, `main`: a block that makes a file of that format and checks the picture out of it | |
 | `art_thumbs.inc` | `art.c`, `art_thumb`: a title screen from libretro-thumbnails | |
 | `music_sources.inc` | `music.c`, `SRC`: where its music lies | |
 | `music_names.inc`, `music_tables.inc` | `music.c`: the pieces' titles (`mname` arrays), and `NAMES`' row for them | |

@@ -234,6 +234,8 @@ static uint8_t *big_entry(FILE *f, const uint8_t *h, const char *name, size_t *n
     return r;
 }
 
+/* a title's own file format (titles/NAME/art_containers.inc), and how arc_entry knows it (art_container_dispatch.inc) */
+#include "gen/art_containers.inc"
 #ifdef PND_OVERLAY
 #include "overlay/art_containers.inc"
 #endif
@@ -367,6 +369,7 @@ static uint8_t *arc_entry(const char *path, const char *name, size_t *n)
         r = big_entry(f, h, name, n);
     else if (hn >= 4 && !memcmp(h, "GDPC", 4))
         r = pck_entry(f, name, n);
+#include "gen/art_container_dispatch.inc"
 #ifdef PND_OVERLAY
 #include "overlay/art_container_dispatch.inc"
 #endif

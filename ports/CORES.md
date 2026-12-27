@@ -167,13 +167,12 @@ video lines takes it out too.
 
 ## The ES2 profile's core: where it stands
 
-Its titles are Maldita Castilla (`ports/maldita`), the first, Cursed Castilla (`ports/cursedcastilla`) and Donut Dodo
-(`ports/donutdodo`). The core and its driver are a pinned release in `ports/es2core`.
+Its first title was Maldita Castilla (`ports/maldita`). The core and its driver are a pinned release in `ports/es2core`.
 
 - A title on it gets the shared core's common rows (Resolution, Analog video, Vertical sync, Show FPS, Frame rate),
-  which its driver honours, but no Textures row (`config.c`, `set_own`). Maldita Castilla and Cursed Castilla have no
-  Vertical sync and Frame rate rows either (`paced_game`): their logic takes one step a picture, so both would change
-  their speed. Donut Dodo has all five: Godot steps its physics 60 times a second whatever the picture's rate.
+  which its driver honours, but no Textures row (`config.c`, `set_own`). A title whose logic takes one step a picture, as Maldita Castilla's, has
+  no Vertical sync and Frame rate rows either (`GF_PACED` in its `flags.inc`), as both would change its speed. Donut
+  Dodo has all five: Godot steps its physics 60 times a second whatever the picture's rate.
 - The driver has no start animation. The core's folder has it as a program, `splash`, which a title's start script
   runs before its own (`ports/maldita/run.sh`).
 - The runtime's SDL2 makes a program's context through EGL when this core is loaded. Maldita Castilla makes its own

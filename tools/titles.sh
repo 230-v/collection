@@ -19,7 +19,7 @@ GEN=ports/config/gen
 # a fragment for each table (the file that includes it is named in titles/README.md)
 INC="games core_names descs settings resolutions own_setting vr2_settings flags download_notes
      install_rules install_games install_checks install_cds install_downloads install_sizes
-     art_recipes art_thumbs music_sources music_names music_tables gamecfg_defs gamecfg"
+     art_containers art_container_dispatch art_recipes art_thumbs art_test music_sources music_names music_tables gamecfg_defs gamecfg"
 DOCS="catalogue notice_engine notice_port notice_data guide_list guide"
 T=$(mktemp -d "${TMPDIR:-/tmp}/titles.XXXXXX")
 trap 'rm -rf "$T"' EXIT
@@ -44,7 +44,7 @@ titles() {
             esac
             case $k in *" ${n%.*} "*) ;; *) die "$t/$n: not a file this script knows" ;; esac
         done
-        k=$(awk '!/^#/ && NF && !/^(order|core|programs|shared|get_demo|get_game)=./' "$d/title.txt")
+        k=$(awk '!/^#/ && NF && !/^(order|core|programs|shared|get_demo|get_game|no_music)=./' "$d/title.txt")
         [ -z "$k" ] || die "$t/title.txt: $k"
         [ -n "$(get "$t" core)" ] || die "$t/title.txt: no core="
         o=$(get "$t" order)

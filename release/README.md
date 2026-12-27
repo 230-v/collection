@@ -519,10 +519,15 @@ needs Homeworld 0.1.2 or later) or AICA (the arcade's sound chip, for Ikaruga's
 music: it needs Ikaruga 0.2.2 or later). Ikaruga, Under Defeat and Cave Story
 unpack their files at the game's first start, so start the game once to see its
 music here. Crazy Taxi's music is the Dreamcast version's. Donut Dodo and Cash
-Cow DX list their levels' music, without the jingles. Some games keep their
-music in a form the Music Player cannot read: Pilotwings 64, Animal Crossing,
-Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2, Virtua Fighter 4 FT,
-Lumines, Lumines II and the arcade version of Crazy Taxi.
+Cow DX list their levels' music, without the jingles.
+
+Some games keep their music in a form the Music Player cannot read:
+
+<!-- titles: names no_music -->
+Animal Crossing, Pilotwings 64, Lumines, Lumines II, the arcade version of
+Crazy Taxi, Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2 and
+Virtua Fighter 4 FT.
+<!-- /titles -->
 
 Pinedra Collection's Settings, General, Processor clock sets how fast the
 MiSTer's processor runs while Pinedra's games run: 800 MHz as it comes, 1000
