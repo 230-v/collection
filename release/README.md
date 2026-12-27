@@ -59,6 +59,8 @@ This release has:
 - Abuse (Abuse 1.0.9, ported by Turbochop)
 - Cave Story (NXEngine-evo)
 - Maldita Castilla (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
+- Cursed Castilla, which is Maldita Castilla EX (gmloader-next, drawn by
+  Pinedra GPU's OpenGL ES 2 core)
 - Donut Dodo (gmcnaught's port through Godot 3.5.2, drawn by Pinedra GPU's
   OpenGL ES 2 core)
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
@@ -101,7 +103,8 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
   Defeat: the arcade's GD-ROM. For Touhou 6 and 7: the files of your own copy
   of the Windows game. For Animal Crossing: an image of your own USA
   GameCube disc. For Power Stone 2: an image of your own USA Dreamcast disc.
-  For Donut Dodo: the RetroPie Edition from itch.io.
+  For Donut Dodo: the RetroPie Edition from itch.io. For Cursed Castilla: one
+  build of your Steam copy.
 - Keyboard and mouse, or a controller.
 - Any display the MiSTer can drive: HDMI, or analog video including 15 kHz
   CRTs. Games start at 640 × 480, which works everywhere.
@@ -408,6 +411,15 @@ moves, A attacks, B jumps, and Start opens the game's menu. To leave, open the
 OSD and choose Quit to Pinedra Collection. The game's site:
 https://www.locomalito.com
 
+Cursed Castilla is Maldita Castilla EX, Locomalito's and Abylight's extended
+version of 2016, which is sold on Steam. It needs `data.win` from your own
+copy, and of one build only: open Steam's console (`steam://open/console`),
+enter `download_depot 534290 534291 8142126060031850682`, and copy the folder
+Steam downloaded into the install folder. The build Steam installs by itself
+does not work. The game's first start makes its own file from `data.win`. The left stick or the D-pad moves, A attacks, B
+jumps, and Start opens the game's menu. To leave, open the OSD and choose Quit
+to Pinedra Collection.
+
 Sunstreak is sukoshi1507's own arcade racer of 2026, free, in two editions
 under one entry. The Resolution in its Settings picks one: 640 x 480 is the
 4:3 picture, drawn at 320 x 200 pixels, and 640 x 360 the 16:9 one. "Get the
@@ -434,14 +446,17 @@ up. To leave, press Select and Start together, or open the OSD and choose Quit
 to Pinedra Collection. gmcnaught's port:
 https://github.com/gmcnaught/donut.dodo-mister
 
-Cash Cow DX needs `CashCowDX.pck` from your own copy of the GOG release
-(24,861,488 bytes). In GOG's Linux installer it is
-`data/noarch/game/CashCowDX.pck`: unpack the installer on a PC with `unzip`
-and copy the file into the install folder. Pinedra Collection does not look
-into the installer itself. Only the version this port was made for works. Its
-SHA-256 is
-`4436b7509cab462f3efb1c56a0aba2997407ace231f6a16c35f4b1796d2d5b6c`. The file of
-another version stays in the install folder. The D-pad or the left stick
+Cash Cow DX needs `CashCowDX.pck` from your own copy, from GOG or from Steam.
+In GOG's Linux installer it is `data/noarch/game/CashCowDX.pck` (24,861,488
+bytes): unpack the installer on a PC with `unzip` and copy the file into the
+install folder. Pinedra Collection does not look into the installer itself.
+With Steam, copy the file from the installed game's folder (24,861,552 bytes.
+In Steam: Manage, Browse local files). Only the version this port was made for
+works. The SHA-256 of GOG's file is
+`4436b7509cab462f3efb1c56a0aba2997407ace231f6a16c35f4b1796d2d5b6c`, of Steam's
+`42d24736b977e55827cb072dd567f5c8816f231c0cdc565be189bb0341b8ef8e`. The file of
+another version stays in the install folder. Steam's achievements and online
+scores are not there on the MiSTer. The D-pad or the left stick
 moves, B jumps and confirms, A goes back and Start pauses. To leave, open the
 OSD and choose Quit to Pinedra Collection. gmcnaught's port:
 https://github.com/gmcnaught/cash.cow.dx-mister
@@ -494,11 +509,11 @@ songs, played with the game's instruments), WXD (Homeworld's own music file: it
 needs Homeworld 0.1.2 or later) or AICA (the arcade's sound chip, for Ikaruga's
 music: it needs Ikaruga 0.2.2 or later). Ikaruga, Under Defeat and Cave Story
 unpack their files at the game's first start, so start the game once to see its
-music here. Crazy Taxi's music is the Dreamcast version's. Some games keep their
+music here. Crazy Taxi's music is the Dreamcast version's. Donut Dodo and Cash
+Cow DX list their levels' music, without the jingles. Some games keep their
 music in a form the Music Player cannot read: Pilotwings 64, Animal Crossing,
 Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2, Virtua Fighter 4 FT,
-Lumines, Lumines II, Donut Dodo, Cash Cow DX and the arcade version of Crazy
-Taxi.
+Lumines, Lumines II and the arcade version of Crazy Taxi.
 
 Pinedra Collection's Settings, General, Processor clock sets how fast the
 MiSTer's processor runs while Pinedra's games run: 800 MHz as it comes, 1000

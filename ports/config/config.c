@@ -306,10 +306,18 @@ static const game GAMES[] = {
       { "data/1ST_READ.BIN", "disc" }, { "Dreamcast", "Dreamcast" }, "",
       "your USA Dreamcast disc's image (T-1211N, version 1.000)", NULL, NULL },
     /* Locomalito's Maldita Castilla (2012, freeware) through gmloader-next (ports/maldita), on Pinedra GPU's core with
-     * the OpenGL ES 2 profile (CORE_FILES): the game's Android build, mygame.apk and game.droid, which Get the game
-     * takes from the game's MiSTer release (install.c); its saves beside them */
-    { "maldita", "Maldita Castilla", "maldita", "run", "gmloader", "gmloader-next",
+     * the OpenGL ES 2 profile (CORE_FILES): game.droid, which Get the game takes from the game's MiSTer release
+     * (install.c) with mygame.apk, the game's Android build, for its picture (art.c); its saves beside them. The
+     * program and GameMaker's runner are in pinedra/gmloader, which Cursed Castilla shares (shared.txt) */
+    { "maldita", "Maldita Castilla", "maldita", "run", "../gmloader/gmloader", "gmloader-next",
       { "game.droid" }, { "Freeware game" }, "", "game.droid and mygame.apk (Get the game downloads them)", NULL, NULL },
+    /* Cursed Castilla (Maldita Castilla EX; Locomalito and Abylight, 2016, sold) through gmloader-next
+     * (ports/cursedcastilla), on the same core: the player's own data of the Steam version, data.win of the one build
+     * the port knows, which its run.sh makes game.droid from at the first start, or game.droid made already
+     * (install.c). The saves lie beside the data */
+    { "cursedcastilla", "Cursed Castilla", "cursedcastilla", "run", "../gmloader/gmloader", "gmloader-next",
+      { "game.droid", "data.win" }, { "Steam version", "Steam version" }, "",
+      "data.win from your Steam copy (depot 534291, manifest 8142126060031850682)", NULL, NULL },
     /* sukoshi1507's Sunstreak (2026), their own racing game for the browser in their native port (ports/sunstreak).
      * Its picture's size is fixed when it is compiled: two programs of the same source, one entry. The Resolution
      * row picks the program (run.sh): a 16:9 size the one drawn at 640 x 360, any other the one drawn at 320 x 200
@@ -325,9 +333,9 @@ static const game GAMES[] = {
     { "donutdodo", "Donut Dodo", "donutdodo", "run", "donutdodo", "gmcnaught's port (Godot 3.5.2)",
       { "DonutDodo.pck" }, { "RetroPie Edition" }, "", "DonutDodo.pck from your copy of the RetroPie Edition", NULL, NULL },
     /* Cash Cow DX through Godot 4.3 with the port's changes (ports/cashcowdx): the player's own CashCowDX.pck of the
-     * GOG release, of the one version the port knows (install.c) */
+     * GOG release or of Steam's, of the one version the port knows (install.c) */
     { "cashcowdx", "Cash Cow DX", "cashcowdx", "run", "cashcowdx", "gmcnaught's port (Godot 4.3)",
-      { "CashCowDX.pck" }, { "Full game" }, "", "CashCowDX.pck from your copy of the GOG release", NULL, NULL },
+      { "CashCowDX.pck" }, { "Full game" }, "", "CashCowDX.pck from your copy, GOG's or Steam's", NULL, NULL },
     /* Activision's MechWarrior 2 (1995) through BatMahn's MW2-Port (ports/mw2), an engine as the others here, built with
      * the package, which draws through the Pinedra SPEC VR2 core (CORE_FILES). The player's image of the DOS CD in disc/,
      * out of which the folder's prepare.sh takes the game's files (cd/, install/), and the PowerVR edition's two files
@@ -384,6 +392,7 @@ static const struct { const char *id, *core; } CORE_FILES[] = {
     { "underdefeat", VR2_CORE },
     { "powerstone2", VR2_CORE },
     { "maldita", ES2_CORE },
+    { "cursedcastilla", ES2_CORE },
     { "donutdodo", ES2_CORE },
     { "virtuatennis2", VR2_CORE },
     { "virtuafighter4", VR2_CORE },
@@ -3620,7 +3629,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx" };
+                                "donutdodo", "cashcowdx", "cursedcastilla" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
             return 2;                   /* "On" */
@@ -3963,6 +3972,9 @@ static int res_ok(int g, int k)
         return !strcmp(RES[k], "640x480");
     /* Maldita Castilla: drawn at 320 x 240 (its world is 288 x 216) whatever the setting, enlarged by the core */
     if (!strcmp(GAMES[g].id, "maldita"))
+        return !strcmp(RES[k], "640x480");
+    /* Cursed Castilla: the same (its world is 288 x 216 too) */
+    if (!strcmp(GAMES[g].id, "cursedcastilla"))
         return !strcmp(RES[k], "640x480");
     /* Donut Dodo and Cash Cow DX: their 320 x 240 picture enlarged in whole steps, twice and three times */
     if (!strcmp(GAMES[g].id, "donutdodo") || !strcmp(GAMES[g].id, "cashcowdx"))
@@ -4347,12 +4359,13 @@ static int vr2_own(int g) { return bios_row(g) ? SET_BIOS : !strcmp(GAMES[g].id,
 /* ... and a second one, after it */
 static int vr2_own2(int g) { return !strcmp(GAMES[g].id, "virtuafighter4") ? SET_VFNET : -1; }
 
-/* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla (GameMaker). Faster
- * without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh sets both. Lumines and
- * Lumines II the same: their steps are the PSP's display's */
+/* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla and Cursed Castilla
+ * (GameMaker). Faster without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh
+ * sets both. Lumines and Lumines II the same: their steps are the PSP's display's */
 static int paced_game(int g)
 {
-    return !strcmp(GAMES[g].id, "maldita") || !strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2");
+    return !strcmp(GAMES[g].id, "maldita") || !strcmp(GAMES[g].id, "cursedcastilla") || !strcmp(GAMES[g].id, "lumines")
+           || !strcmp(GAMES[g].id, "lumines2");
 }
 
 static int nset(int g)
@@ -9030,6 +9043,13 @@ static const struct { const char *id, *text; } DESCS[] = {
                  "bosses of Spanish legend at the end of each stage. Music by Gryzor87. The left stick or D-pad moves, "
                  "A attacks, B jumps, Start opens the game's menu. Freeware: Get the game downloads it. "
                  "gmcnaught's port, through gmloader-next: github.com/gmcnaught/gmloader-next" },
+    { "cursedcastilla", "Maldita Castilla EX, Locomalito's and Abylight's extended version of 2016: Don Ramiro's fight "
+                        "through the cursed lands of Tolomera with two more stages, eight in all, more bosses and "
+                        "more enemies. Music by Gryzor87. The left stick or D-pad moves, A attacks, B jumps, Start "
+                        "opens the game's menu. It needs data.win from your own Steam copy, of one build: in Steam's "
+                        "console, download_depot 534290 534291 8142126060031850682. The first start makes the "
+                        "game's file from it. gmcnaught's port, through gmloader-next: "
+                        "github.com/gmcnaught/gmloader-next" },
     { "donutdodo", "Zapposh's arcade platformer, made as if it came from 1983: five single-screen levels and a bonus "
                    "stage, each with rules of its own, in 16 colours, with a high score table and chiptunes by "
                    "CosmicGem. The D-pad or left stick moves, B jumps and confirms, A goes back, X opens the "
@@ -9041,7 +9061,7 @@ static const struct { const char *id, *text; } DESCS[] = {
                    "Cow's riches back from the Pig Pockets through five levels of several screens each, with bonus "
                    "stages and secrets, and without continues. "
                    "The D-pad or left stick moves, B jumps and confirms, A goes back, Start pauses. It needs "
-                   "CashCowDX.pck from your own copy of the GOG release. gmcnaught's port, through Godot 4.3: "
+                   "CashCowDX.pck from your own copy, GOG's or Steam's. gmcnaught's port, through Godot 4.3: "
                    "https://github.com/gmcnaught/cash.cow.dx-mister" },
     /* gibletto's ports (0.21.0) */
     { "mvc2", "Capcom's 2000 tag-team fighter for the NAOMI arcade board: 56 heroes from Marvel's comics and "
