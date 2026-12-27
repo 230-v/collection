@@ -4,10 +4,9 @@ Activision's 1995 game, *31st Century Combat*, through [BatMahn's MW2-Port](http
 (GPL 2 or later), a C version of the DOS game that also draws the looks of the 3D card editions. Here it draws the
 **PowerVR edition's look** on the Pinedra SPEC VR2 core, at 640 x 480 and 60 frames a second.
 
-**State: not ready to release.** The title is in Pinedra Collection's tables, and its package was tried on a MiSTer. Two things
-have to come first: a runtime whose SDL opens on this core
-([pinedra-gpu #52](https://github.com/catallo/pinedra-gpu/pull/52)), without which the game ends at its start, and a licence
-for one file ("Licences"). What has not been tried is at the end.
+**State: waits for a runtime.** The title is in Pinedra Collection's tables, and its package was tried on a MiSTer. It needs a
+runtime whose SDL opens on this core: [pinedra-gpu #52](https://github.com/catallo/pinedra-gpu/pull/52), merged after runtime
+0.5.86. Without it the game ends at its start. What has not been tried is at the end.
 
 ## The player's files
 
@@ -159,6 +158,6 @@ corners, and the CD music's change from 44.1 to 48 kHz.
 
 ## Licences
 
-MW2-Port and the patches: GPL 2 or later. The SPEC VR2 build also has that core's `dev.c`, whose repository names no
-licence; the same file's other copy, in pinedra-gpu's driver, is under the LGPL 3. To be settled before that build is given out. In it: mt32emu (LGPL 2.1 or later), miniaudio and stb_truetype (public
+MW2-Port and the patches: GPL 2 or later. The SPEC VR2 build also has that core's device layer,
+`dev.c` and `dev.h` (LGPL 3, as its repository's `NOTICE.md` says). In it: mt32emu (LGPL 2.1 or later), miniaudio and stb_truetype (public
 domain or MIT), Liberation Sans Bold (SIL Open Font License 1.1). `THIRD_PARTY.md` in the build lists them.
