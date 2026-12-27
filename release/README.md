@@ -58,6 +58,8 @@ This release has:
 - Abuse (Abuse 1.0.9, ported by Turbochop)
 - Cave Story (NXEngine-evo)
 - Maldita Castilla (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
+- Cursed Castilla, which is Maldita Castilla EX (gmloader-next, drawn by
+  Pinedra GPU's OpenGL ES 2 core)
 - Donut Dodo (gmcnaught's port through Godot 3.5.2, drawn by Pinedra GPU's
   OpenGL ES 2 core)
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
@@ -100,7 +102,8 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
   Defeat: the arcade's GD-ROM. For Touhou 6 and 7: the files of your own copy
   of the Windows game. For Animal Crossing: an image of your own USA
   GameCube disc. For Power Stone 2: an image of your own USA Dreamcast disc.
-  For Donut Dodo: the RetroPie Edition from itch.io.
+  For Donut Dodo: the RetroPie Edition from itch.io. For Cursed Castilla: one
+  build of your Steam copy.
 - Keyboard and mouse, or a controller.
 - Any display the MiSTer can drive: HDMI, or analog video including 15 kHz
   CRTs. Games start at 640 × 480, which works everywhere.
@@ -394,6 +397,15 @@ Gryzor87: "Get the game" downloads it (64 MB). The left stick or the D-pad
 moves, A attacks, B jumps, and Start opens the game's menu. To leave, open the
 OSD and choose Quit to Pinedra Collection. The game's site:
 https://www.locomalito.com
+
+Cursed Castilla is Maldita Castilla EX, Locomalito's and Abylight's extended
+version of 2016, which is sold on Steam. It needs `data.win` from your own
+copy, and of one build only: open Steam's console (`steam://open/console`),
+enter `download_depot 534290 534291 8142126060031850682`, and copy the folder
+Steam downloaded into the install folder. The build Steam installs by itself
+does not work. The game's first start makes its own file from `data.win`. The left stick or the D-pad moves, A attacks, B
+jumps, and Start opens the game's menu. To leave, open the OSD and choose Quit
+to Pinedra Collection.
 
 Sunstreak is sukoshi1507's own arcade racer of 2026, free, in two editions
 under one entry. The Resolution in its Settings picks one: 640 x 480 is the

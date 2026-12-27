@@ -622,6 +622,31 @@ static const rule CASHCOWDX[] = {
     { "", "cashcowdx.pck", "", 1, 0, PAK_ANY, NULL, NULL, NULL, NULL, CASHCOWDX_PCK, "CashCowDX.pck" },
 };
 
+/* Cursed Castilla (ports/cursedcastilla): the Steam version's data.win of the one build the port takes, known by its
+ * size and its header (cursed_win: another GameMaker game's file has the same name), with the rest of the folder
+ * Steam's console downloaded or by itself. The port's run.sh makes game.droid from it at the first start and checks
+ * then (xdelta3 takes that build's alone); or that game.droid, made already, by its size. Either is enough */
+static const long long CURSED_WIN[] = { 103818127, 0 }, CURSED_DROID[] = { 103818255, 0 };
+static const rule CURSEDCASTILLA[] = {
+    { "", "data.win", "", 0, 1, PAK_ANY, NULL, NULL, NULL, NULL, CURSED_WIN, NULL },
+    RS(CURSED_DROID, "", "game.droid", "", 0, 1, PAK_ANY, NULL, NULL),
+};
+/* whether a data.win is that build's. GameMaker's data starts with the chunk GEN8, which holds the game's number and
+ * the time it was built: read from the file's first bytes, so the looks into the install folder cost nothing (the
+ * SHA-256 of its 104 MB takes the MiSTer seven seconds) */
+static int cursed_win(const char *path)
+{
+    /* "FORM", its length, "GEN8", its length, the chunk: the game's number at 20, the time at 92 */
+    static const unsigned char GAME[4] = { 0x8b, 0xc3, 0x58, 0x2c }, BUILT[8] = { 0x36, 0x0e, 0x01, 0x58, 0, 0, 0, 0 };
+    unsigned char h[116];
+    FILE *f = fopen(path, "rb");
+    int ok = f && fread(h, 1, sizeof h, f) == sizeof h;
+    if (f)
+        fclose(f);
+    return ok && !memcmp(h, "FORM", 4) && !memcmp(h + 8, "GEN8", 4) && !memcmp(h + 36, GAME, 4) &&
+           !memcmp(h + 108, BUILT, 8);
+}
+
 #define G(id, rules, gog, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, gog, NULL }
 #define GS(id, rules, setup, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, 1, setup }
 /* GOG's setup files as they were installed here (a newer version's number differs): Quake II: Quad
@@ -768,6 +793,10 @@ static const game_rules GAMES[] = {
       "the folder with tyrian1.lvl (the freeware's tyrian21, or Tyrian 2000's)"),
     G("maldita", MALDITA, -1, "Maldita Castilla is freeware: Get the game downloads it.",
       "mygame.apk and game.droid from the game's MiSTer release (v0.4.2, its folder games/gmloader)"),
+    G("cursedcastilla", CURSEDCASTILLA, -1, "Cursed Castilla (Maldita Castilla EX) needs your own copy, which is sold "
+      "on Steam, and of it one build: open Steam's console (steam://open/console) and enter download_depot 534290 "
+      "534291 8142126060031850682. The build Steam installs by itself does not work.",
+      "data.win (103,818,127 bytes) from the folder Steam's console downloaded, by itself or with the folder"),
     G("donutdodo", DONUTDODO, -1, "Donut Dodo needs your own copy of Donut Dodo - RetroPie Edition, which Zapposh sells "
       "at zapposh.itch.io/donut-dodo-retropie-edition. Only version 1.39 works, which this port was made for: the "
       "file of another version or edition is not taken and stays in the install folder.",
@@ -1432,6 +1461,8 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                 if (r == DONUTDODO && (fl[i].inst >= 0 || !sha256_is(fl[i].path, DONUTDODO_SHA256)))
                     continue;
                 if (r == CASHCOWDX && (fl[i].inst >= 0 || !sha256_is(fl[i].path, CASHCOWDX_SHA256)))
+                    continue;
+                if (r == &CURSEDCASTILLA[0] && (fl[i].inst >= 0 || !cursed_win(fl[i].path)))
                     continue;
                 if ((r == &LUMINES[0] || r == &LUMINES[1]) && (fl[i].inst >= 0 || !psp_disc(fl[i].path, "ULUS-10002")))
                     continue;
@@ -2199,6 +2230,7 @@ int install_size_mb(const char *game_id)
         { "mdk", 155 },
         { "darkforces", 70 }, { "pilotwings64", 20 }, { "lumines", 210 }, { "lumines2", 1140 },
         { "crazytaxi", 1320 }, { "gigawing2", 150 }, { "zerogunner2", 150 }, { "chaosfield", 530 }, { "maldita", 120 },
+        { "cursedcastilla", 210 },    /* data.win and the game.droid made from it, for the time of the first start */
         { "donutdodo", 35 },
         { "cashcowdx", 25 },
         { "kofneowave", 230 },    /* a set with other file names is written out a second time */
