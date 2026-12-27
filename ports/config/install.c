@@ -2219,6 +2219,14 @@ static const demo_src DEMOS[] = {
       "github.com", "a3ab04351578566acb3ba8282e14a2c57fdb8d0834f65f36ee235c404d4a00a4", "pinedra/gunroar/data", 5405781,
       { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 4971940, 1, NULL,
       { { NULL, NULL, NULL, 0 } }, NULL },
+    /* Noiz2sa (Kenta Cho, 2002; BSD 2-Clause), from the port's release v0.1.1 on GitHub: the folder with the author's
+     * pictures, music, sounds and bullet patterns whole. The program is built here (ports/noiz2sa), so the zip's
+     * stays out */
+    { "noiz2sa", "https://github.com/sukoshi1507/noiz2sa-pinedra/releases/download/v0.1.1/"
+      "noiz2sa-pinedra-0.1.1.zip",
+      "github.com", "381278a9cf10b081795e753e0176dc7a2b209814d77484c969b9acecf81eae3a", "pinedra/noiz2sa/data", 12850665,
+      { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 12661758, 1, NULL,
+      { { NULL, NULL, NULL, 0 } }, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/install_demos.inc"
 #endif
