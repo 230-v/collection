@@ -9814,7 +9814,8 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     int advanced = pw_game(g) && pw_tab;
     int nrow = advanced ? nset(g) : row_files(g) + 1;
     float rh2 = compact ? (two ? 37 : 40) : 52;
-    /* Keep the four lines of Analog video help inside the compact Pilotwings panel. */
+    /* The compact Pilotwings main tab keeps room for four lines of help below every row, its longest help
+     * (Analog video's); the other compact pages three. */
     int help_lines = compact ? (pw_game(g) && !advanced ? 4 : 3) : 2;
     float room = bottom - y - help_lines * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
     if (nrow * rh2 > room)
