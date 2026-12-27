@@ -65,6 +65,7 @@ This release has:
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
 - Tyrian (OpenTyrian)
 - Sunstreak (sukoshi1507's own racing game, in their port)
+- rRootage (Kenta Cho's shooter of 2003, sukoshi1507's port)
 - Marvel vs. Capcom 2, Capcom vs. SNK 2 and Capcom vs. SNK Pro (gibletto's
   ports, which Pinedra Collection installs from his GitHub)
 - Ikaruga and Under Defeat (hust's ports, drawn by the Pinedra SPEC VR2 core,
@@ -81,7 +82,7 @@ This release has:
 Pinedra Collection downloads the Quake, Doom, Heretic and Duke Nukem 3D
 shareware episodes and the Quake III Arena demo for you ("Get the demo"), and
 Cave Story, Tyrian and Maldita Castilla, which are freeware, whole ("Get the
-game"). "Get the game" also downloads Abuse, GLExcess, Voodoo Lights, Sunstreak and
+game"). "Get the game" also downloads Abuse, GLExcess, Voodoo Lights, Sunstreak, rRootage and
 Super Geometry Dust. For Super Geometry Dust, **Move** in the game's Settings takes the high scores
 and in-game settings with the game. **Delete** removes them too. To keep them, use the
 [standalone uninstall script](https://github.com/Turbochop/super-geometry-dust-pinedra/releases/latest/download/uninstall_super_geometry_dust.sh)
@@ -436,6 +437,15 @@ other versions' files don't work. Both editions share their scores, records
 and ghosts. The left stick or the D-pad steers, A or R is the gas, B, X or L
 the brake, Start pauses and Select goes back. The port:
 https://github.com/sukoshi1507/sunstreak-pinedra
+
+rRootage is Kenta Cho's (ABA Games) free shooter of 2003, in sukoshi1507's fan
+port. "Get the game" downloads its files from the port's release 0.1.3 (4 MB),
+so the MiSTer has to be online for it. You need no files of your own. The
+D-pad or the left stick moves, A or Y fires the laser, B or X is the special
+of the mode you picked, and Start or Select pauses. In the menu, B or X picks
+the mode. The ship slows down while the laser fires. The scores are in
+`games/pinedra/rrootage/rr.prf`. The port:
+https://github.com/sukoshi1507/rrootage-pinedra
 
 Donut Dodo is Zapposh's arcade platformer. It needs `DonutDodo.pck` from your
 own copy of Donut Dodo - RetroPie Edition, which is sold at

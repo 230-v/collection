@@ -330,6 +330,11 @@ static const game GAMES[] = {
     { "sunstreak", "Sunstreak", "sunstreak", "run", "sunstreak", "sukoshi1507's port 1.0.1",
       { "sd/game.dat.gz" }, { "Free download" }, "", "the folders sd/ and hd/ (Get the game downloads them)", NULL,
       NULL },
+    /* Kenta Cho's rRootage (2003), free with its source, in sukoshi1507's port (ports/rrootage): Get the game takes the
+     * author's pictures, sounds and bullet patterns out of the port's release (install.c's DEMOS) */
+    { "rrootage", "rRootage", "rrootage", "run", "rrootage", "sukoshi1507's port 0.1.3",
+      { "sounds/stg_a.ogg" }, { "Free download" }, "", "images/, sounds/ and the bullet patterns (Get the game downloads "
+      "them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core
      * with the OpenGL ES 2 profile (CORE_FILES): the player's own DonutDodo.pck, of the one version the port knows
      * (install.c) */
@@ -3632,7 +3637,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla" };
+                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
             return 2;                   /* "On" */
@@ -9052,6 +9057,11 @@ static const struct { const char *id, *text; } DESCS[] = {
                    "Settings picks one: 640 x 480 is the 4:3 picture, drawn at 320 x 200 pixels, 640 x 360 the 16:9 "
                    "one. A or R is the gas, B, X or L the brake, Start pauses, Select goes back. Get the game "
                    "downloads its files from the port's GitHub: https://github.com/sukoshi1507/sunstreak-pinedra" },
+    { "rrootage", "Kenta Cho's shooter of 2003 (ABA Games): one ship against huge generated battleships and their curtains "
+                  "of bullets, in four modes. Normal has a bomb, PSY rewards grazing the bullets, IKA absorbs those of the "
+                  "ship's colour and GW sends them back. A or Y is the laser, B or X the mode's special, Start pauses. "
+                  "In the menu B or X picks the mode. Get the game downloads its files from the port's GitHub: "
+                  "https://github.com/sukoshi1507/rrootage-pinedra" },
     { "homeworld", "Relic's real-time strategy game of 1999 in full 3D space: the mothership's fleet, built and "
                    "researched on the way, crosses the galaxy back to its homeworld in sixteen missions, with "
                    "skirmishes against the computer. Gardens of Kadesh, the HomeworldSDL fork of Relic's released "
@@ -10514,6 +10524,12 @@ static void install_dialog(float dt)
             /* its program is in the package, its files come from the release that program was made for */
             snprintf(t, sizeof t, "Its pictures, music and rules are the author's own, from the port's release: not part "
                      "of the Pinedra package. The download is checked to be the release the program was made for.");
+            ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
+        } else if (!strcmp(GAMES[g].id, "rrootage")) {
+            /* the author's files, from the release of the port */
+            snprintf(t, sizeof t, "Its pictures, music and bullet patterns are Kenta Cho's own, free to pass on, from the "
+                     "port's release: not part of the Pinedra package. The download is checked to be the release the "
+                     "program was made for.");
             ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
         } else if (dl_full(g)) {
             snprintf(t, sizeof t, "%s is freeware, so it isn't part of the Pinedra package. The download is checked to be "

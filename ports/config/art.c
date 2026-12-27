@@ -1184,6 +1184,8 @@ static const recipe RECIPES[] = {
                 FIT_COVER } } },
     { "voodoo-lights@thumb", SP_NONE, { { "", "voodoo-lights.png", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_COVER } } },
     { "sunstreak@thumb", SP_NONE, { { "", "sunstreak.png", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_COVER } } },
+    /* rRootage: its name as the title screen shows it, white on black */
+    { "rrootage", SP_NONE, { { "", "images/title.bmp", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_CONTAIN } } },
     { "darkforces", SP_NONE, { { "TEXTURES.GOB", "WAIT.BM", K_DF_WAIT, "DARK.GOB", "WAIT.PAL",
                                  WHOLE, WHOLE, FIT_STRETCH } } },
     { "mdk", SP_NONE, { { "", "MISC/MDKS_001.GIF", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_COVER } } },

@@ -2206,6 +2206,12 @@ static const demo_src DEMOS[] = {
       { { "game.js", "hd/game.js", 894127 }, { "game.dat.gz", "hd/game.dat.gz", 4849912 },
         { "audio.dat.gz", "hd/audio.dat.gz", 900769 }, { "sizes.dat.gz", "hd/sizes.dat.gz", 1885871 }, { NULL, NULL, 0 } },
       NULL, 0, NULL, NULL, 0, 1, NULL, { { NULL, NULL, NULL, 0 } }, NULL },
+    /* rRootage (Kenta Cho, 2003; BSD 2-Clause), from the port's release v0.1.3 on GitHub: the folder with the author's
+     * pictures, sounds and bullet patterns whole. The program is built here (ports/rrootage), so the zip's stays out */
+    { "rrootage", "https://github.com/sukoshi1507/rrootage-pinedra/releases/download/v0.1.3/rrootage-pinedra-0.1.3.zip",
+      "github.com", "b8b5fe1e55512bf8eb71628df50587e49b9b3ebbe8cf4d73d85ca6a734e8886e", "pinedra/rrootage/data", 4085426,
+      { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 3943538, 1, NULL,
+      { { NULL, NULL, NULL, 0 } }, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/install_demos.inc"
 #endif
