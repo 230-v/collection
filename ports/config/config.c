@@ -3613,19 +3613,20 @@ static int fps_default(int g)
     return 0;
 }
 
-/* Doom's games sync to the display without a setting (640 x 480 with VSync their default), and so do
- * Tomb Raider, Duke Nukem 3D and the titles new in 0.29.0, Hexen's three and Super Geometry Dust (VSync
- * on by default for every new title); the others take the game's own choice; settings.sh has the same
- * list for a game Config never saved */
+/* Vertical sync is on by default for every title but these older ones, which take the game's own choice. A new title
+ * is not entered here. settings.sh has the same list for a game Config never saved (tests/title_lists.sh compares them) */
 static int vsync_default(int g)
 {
-    static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
-                                "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla" };
-    for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
-        if (!strcmp(GAMES[g].id, on[i]))
-            return 2;                   /* "On" */
-    return 0;                           /* "Game's choice" */
+    static const char *game[] = { "quake", "armagon", "dissolution", "q2", "reckoning", "groundzero", "q3",
+                                 "teamarena", "cavestory", "mvc2", "cvs2", "ikaruga", "underdefeat", "th06",
+                                 "th07", "animalcrossing", "glexcess", "abuse", "tyrian", "mdk", "pilotwings64",
+                                 "lumines", "lumines2", "darkforces", "crazytaxi", "gigawing2", "zerogunner2",
+                                 "kofneowave", "chaosfield", "borderdown", "virtuatennis2", "virtuafighter4",
+                                 "powerstone2" };
+    for (size_t i = 0; i < sizeof game / sizeof game[0]; i++)
+        if (!strcmp(GAMES[g].id, game[i]))
+            return 0;                   /* "Game's choice" */
+    return 2;                           /* "On" */
 }
 
 /* a line of a settings file that Config writes itself: its title, or a key of set */

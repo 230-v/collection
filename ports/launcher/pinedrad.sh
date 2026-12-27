@@ -1017,7 +1017,46 @@ up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
 since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
 keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
 if keeps_bit; then
-    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk darkforces-mister pilotwings64 crzytaxi crazytaxi-dc gw2 zg2 kofnw vt2 vf4 vf4image vf4less lumines lumines2 chaosfield-vr2 chaosfield-naomi-vr2 chaosfield-test-vr2 borderdown-vr2 borderdown-naomi-vr2 powerstone2 gmloader sunstreak sunstreak-hd donutdodo cashcowdx xdelta3"
+    # one name a line, in alphabetical order: two new titles then rarely touch the same place
+    _pnd_x="
+        7zr
+        borderdown-naomi-vr2
+        borderdown-vr2
+        cashcowdx
+        cdrip
+        chaosfield-naomi-vr2
+        chaosfield-test-vr2
+        chaosfield-vr2
+        crazytaxi-dc
+        crzytaxi
+        darkforces-mister
+        donutdodo
+        eduke32
+        gmloader
+        gw2
+        innoextract
+        ioquake3
+        kofnw
+        lha
+        lumines
+        lumines2
+        mdk
+        OpenLara
+        pilotwings64
+        pinedra-config
+        powerstone2
+        prboom-plus
+        quake2
+        quakespasm
+        sunstreak
+        sunstreak-hd
+        vf4
+        vf4image
+        vf4less
+        vt2
+        xdelta3
+        zg2
+    "
     [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
     _pnd_f=
     for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done

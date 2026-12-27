@@ -47,8 +47,9 @@ open it when it runs, and we sort out the rest together.
 4. The game in the player's guide, `release/README.md`: a line in the list of games, and a paragraph
    that names the exact files a player needs, the versions that work and the ones that don't.
 5. A line in `NOTICE.md`: the engine or the port, where it comes from and its licence.
-6. The program's file name in two lists, `_pnd_x` in `ports/launcher/pinedrad.sh` and `GAMES` in
-   `release/install.sh`. They make the program executable on cards whose file system keeps that bit.
+6. The program's file name in two lists, one name a line in alphabetical order: `_pnd_x` in
+   `ports/launcher/pinedrad.sh`, which makes the program executable on cards whose file system keeps that
+   bit, and `GAMES` in `release/install.sh`, by which the installer sees that a game runs.
 
 If you can't do one of these, say so in the pull request and we add it.
 

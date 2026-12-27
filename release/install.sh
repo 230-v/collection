@@ -60,9 +60,49 @@ MENUDIR=$(menu_dir)
 STAGE=$FAT/.pinedra_stage
 STARTUP=$FAT/linux/user-startup.sh
 LOG=$PND/install.log
-GAMES="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus nxengine-evo glexcess dsda-doom
-       SuperGeometryDust-pinedra voodoo-lights homeworld mdk darkforces-mister pilotwings64 crzytaxi crazytaxi-dc gw2 zg2 kofnw vt2 vf4 vf4image vf4less lumines lumines2 chaosfield-vr2
-       chaosfield-naomi-vr2 chaosfield-test-vr2 borderdown-vr2 borderdown-naomi-vr2 powerstone2 gmloader sunstreak sunstreak-hd donutdodo cashcowdx xdelta3 pinedra-config"
+# the programs that mean a game (or Pinedra Collection) runs: one name a line, in alphabetical order, so that two
+# new titles rarely touch the same place
+GAMES="
+    borderdown-naomi-vr2
+    borderdown-vr2
+    cashcowdx
+    chaosfield-naomi-vr2
+    chaosfield-test-vr2
+    chaosfield-vr2
+    crazytaxi-dc
+    crzytaxi
+    darkforces-mister
+    donutdodo
+    dsda-doom
+    eduke32
+    glexcess
+    gmloader
+    gw2
+    homeworld
+    ioquake3
+    kofnw
+    lumines
+    lumines2
+    mdk
+    nxengine-evo
+    OpenLara
+    pilotwings64
+    pinedra-config
+    powerstone2
+    prboom-plus
+    quake2
+    quakespasm
+    sunstreak
+    sunstreak-hd
+    SuperGeometryDust-pinedra
+    vf4
+    vf4image
+    vf4less
+    voodoo-lights
+    vt2
+    xdelta3
+    zg2
+"
 
 say() {
     echo "$*"

@@ -71,6 +71,7 @@ run shots bash tests/shots.sh
 run engine_db bash tests/engine_db.sh
 run self_update bash tests/self_update.sh
 run startup_line bash tests/startup_line.sh
+run title_lists bash tests/title_lists.sh
 if [ -z "${STB:-}" ]; then
     pin=$(sed -n 's/^STB=\([0-9a-f]*\).*/\1/p' build.sh)
     git clone -q https://github.com/nothings/stb.git "$T/stb" && git -C "$T/stb" checkout -q "$pin" && STB=$T/stb
