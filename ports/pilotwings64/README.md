@@ -33,6 +33,13 @@ model transitions and MSAA off. Set 30 or 60 fps on either preset. The simulatio
 
 Both presets default to 60 fps with mipmaps and analogue camera enabled.
 
+**Texture filter** is available on both presets, just below **Frame rate**.
+Bilinear is the default. Choose **Three-point** to use the Nintendo 64-style
+filter on the next launch. Both choices use the standard shortcut and GPU
+at 100 or 125 MHz. Three-point requires core 1.7.0 and driver 0.5.86 or newer.
+The start script sets `PND_THREE_POINT=1` only for Three-point. Older cores
+ignore the switch. Nearest sampling and mipmap settings stay unchanged.
+
 **Show advanced** opens the Enhanced tab. Set the size, detail, mipmaps, MSAA and analogue
 camera here. Selecting 640 x 480 with 16:9 requests anamorphic HDMI fill for this core.
 Back returns to the main settings. Choices are saved in `settings/pilotwings64.cfg`.
@@ -41,14 +48,3 @@ Normal preserves the Enhanced choices. **Restore defaults** resets only the Adva
 Use Collection's standard shortcut to follow its analogue sync preference and CRT geometry.
 The renderer shares one view on both outputs. The selected internal resolution leaves
 the user's 15 kHz scan mode alone.
-
-## Texture filtering
-
-Bilinear is the default. With the GPU clock at 125 MHz and the separate
-[three-point core](../threepoint/README.md) installed, choose **Texture filter**
-in the game's settings. Collection updates the normal Pilotwings 64 shortcut.
-Both choices use the same game, controller setup and save. Selecting 100 MHz
-uses the standard GPU and preserves the filter preference for later.
-
-Three-point is experimental. The image passed Pinedra's release constraints
-but missed setup at its actual 125 MHz clock. Return to Bilinear if unstable.
