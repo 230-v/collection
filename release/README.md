@@ -34,6 +34,8 @@ This release has:
 - Duke Nukem 3D (EDuke32)
 - Homeworld (Gardens of Kadesh, ported by jschulbach)
 - Star Wars: X-Wing (OpenXW, ported by Andrea Bogazzi)
+- Lumines and Lumines II (Tourniquet's ports: the PSP games' own programs,
+  decompiled)
 - MDK (MDK SDL, ported by Andrea Bogazzi)
 - Star Wars: Dark Forces (The Force Engine, ported by Andrea Bogazzi)
 - Crazy Taxi, the arcade game and the Dreamcast game in one entry (the
@@ -46,6 +48,8 @@ This release has:
   game's own program, drawn by the Pinedra SPEC VR2 core)
 - Virtua Tennis 2 (Tourniquet's port: the arcade game's own program, drawn
   by the Pinedra SPEC VR2 core)
+- Virtua Fighter 4 - Final Tuned (Pinedra Edition) (Tourniquet's
+  port: the arcade game's own program, drawn by the Pinedra SPEC VR2 core)
 - Chaos Field (hust's port: the arcade game's own program, drawn by the
   Pinedra SPEC VR2 core)
 - Border Down (hust's port: the arcade game's own program, drawn by the
@@ -55,7 +59,11 @@ This release has:
 - Abuse (Abuse 1.0.9, ported by Turbochop)
 - Cave Story (NXEngine-evo)
 - Maldita Castilla (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
+- Donut Dodo (gmcnaught's port through Godot 3.5.2, drawn by Pinedra GPU's
+  OpenGL ES 2 core)
+- Cash Cow DX (gmcnaught's port through Godot 4.3)
 - Tyrian (OpenTyrian)
+- Sunstreak (sukoshi1507's own racing game, in their port)
 - Marvel vs. Capcom 2 and Capcom vs. SNK 2 (gibletto's ports, which Pinedra
   Collection installs from his GitHub)
 - Ikaruga and Under Defeat (hust's ports, drawn by the Pinedra SPEC VR2 core,
@@ -72,8 +80,11 @@ This release has:
 Pinedra Collection downloads the Quake, Doom, Heretic and Duke Nukem 3D
 shareware episodes and the Quake III Arena demo for you ("Get the demo"), and
 Cave Story, Tyrian and Maldita Castilla, which are freeware, whole ("Get the
-game"). "Get the game" also downloads Abuse, GLExcess, Voodoo Lights and Super
-Geometry Dust.
+game"). "Get the game" also downloads Abuse, GLExcess, Voodoo Lights, Sunstreak and
+Super Geometry Dust. For Super Geometry Dust, **Move** in the game's Settings takes the high scores
+and in-game settings with the game. **Delete** removes them too. To keep them, use the
+[standalone uninstall script](https://github.com/Turbochop/super-geometry-dust-pinedra/releases/latest/download/uninstall_super_geometry_dust.sh)
+from the port's release instead.
 More games are coming in later releases.
 
 This is a beta: please report anything that breaks (see "When something goes
@@ -90,6 +101,7 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
   Defeat: the arcade's GD-ROM. For Touhou 6 and 7: the files of your own copy
   of the Windows game. For Animal Crossing: an image of your own USA
   GameCube disc. For Power Stone 2: an image of your own USA Dreamcast disc.
+  For Donut Dodo: the RetroPie Edition from itch.io.
 - Keyboard and mouse, or a controller.
 - Any display the MiSTer can drive: HDMI, or analog video including 15 kHz
   CRTs. Games start at 640 × 480, which works everywhere.
@@ -294,6 +306,17 @@ for the Collector's CD files or GOG's game.gog (89,526,528 bytes), and
 Keep copies of the originals. See the [file list and controls](../ports/openxw/README.md).
 Select or F11 opens the settings panel.
 
+Lumines and Lumines II are Tourniquet's ports of Q Entertainment's PSP games.
+Each needs the image of your own disc, as `.iso` or `.cso`, whatever its name:
+the US releases of Lumines: Puzzle Fusion (ULUS10002) and of Lumines II
+(ULUS10183). Other releases do not work and stay in the install folder. The
+programs are downloaded when you install a game, so the MiSTer has to be online
+for it. The OSD has a page, Unlocks, that gives all skins, stages and
+characters, and another, Lock everything again, that takes them back. In
+Lumines II save with Start in the game's main menu to keep them. To leave, open
+the OSD and choose Quit to Pinedra Collection.
+https://gitlab.com/DecompRecomp/lumines-recomp
+
 MDK installs from GOG's setup file, `setup_mdk_1.0_hotfix_(56405).exe`, or
 from the `TRAVERSE`, `FALL3D`, `STREAM` and `MISC` folders of the game
 installed on a PC (GOG or Steam). GOG's setup file holds the game's texts in
@@ -341,6 +364,16 @@ Processor clock at 1000 MHz (Settings, General) for 60 frames a second. To
 leave, open the OSD and choose Quit to Pinedra Collection. Tourniquet's port:
 https://gitlab.com/DecompRecomp/vtennis2-recomp
 
+Virtua Fighter 4 - Final Tuned (Pinedra Edition): Sega's 2004 fighting game for
+the NAOMI 2 board, the last version of Virtua Fighter 4. Originally decompiled
+by djanice1980
+(https://github.com/djanice1980/VF4-Final-Tuned-Rev-B-Decomp-Source). Optimised
+for the DE10-Nano and the Pinedra SPEC VR2 core. This was achieved by having a
+locked 30fps mode, carefully reducing the detail of the character models,
+scenes, lighting and deformation (snow, sand) to fit a strict polygon budget.
+See https://gitlab.com/DecompRecomp/vf4ft-recomp. The install process will take
+a few minutes. It needs the Processor clock at 1000 MHz (Settings, General).
+
 Chaos Field is hust's port of MileStone's arcade game, on the same core. It
 needs the arcade's GD-ROM as MAME's cfield set has it: `gdl-0025.chd` and
 `cfield.zip`, both. Its program is downloaded when you install the game, so
@@ -369,6 +402,44 @@ Gryzor87: "Get the game" downloads it (64 MB). The left stick or the D-pad
 moves, A attacks, B jumps, and Start opens the game's menu. To leave, open the
 OSD and choose Quit to Pinedra Collection. The game's site:
 https://www.locomalito.com
+
+Sunstreak is sukoshi1507's own arcade racer of 2026, free, in two editions
+under one entry. The Resolution in its Settings picks one: 640 x 480 is the
+4:3 picture, drawn at 320 x 200 pixels, and 640 x 360 the 16:9 one. "Get the
+game" downloads both editions' files from the port's release 1.0.1 (14 MB),
+so the MiSTer has to be online for it. You need no files of your own, and
+other versions' files don't work. Both editions share their scores, records
+and ghosts. The left stick or the D-pad steers, A or R is the gas, B, X or L
+the brake, Start pauses and Select goes back. The port:
+https://github.com/sukoshi1507/sunstreak-pinedra
+
+Donut Dodo is Zapposh's arcade platformer. It needs `DonutDodo.pck` from your
+own copy of Donut Dodo - RetroPie Edition, which is sold at
+https://zapposh.itch.io/donut-dodo-retropie-edition. Unpack the download and
+copy the file from its folder `DonutDodo/gamedata` into the install folder: it
+is not found inside the zip. Only version 1.39 works, which this port was made
+for: the file has 32,821,568 bytes, and its SHA-256 is
+`b5b9cc58ef3d767d70cc3290924b5b34ef58caa8ef033b617db6e4530ee2b78d`. The file of
+another version, or of another edition such as Steam's, stays in the install
+folder. The D-pad or the left stick moves, B jumps and confirms, A goes back
+and X opens the options. Select or Start puts in a coin on the start screen and
+pauses in a level. If your CRT hides the scores or a level's floor, set CRT
+layout to On in the game's Settings: the score bar moves down and the picture
+up. To leave, press Select and Start together, or open the OSD and choose Quit
+to Pinedra Collection. gmcnaught's port:
+https://github.com/gmcnaught/donut.dodo-mister
+
+Cash Cow DX needs `CashCowDX.pck` from your own copy of the GOG release
+(24,861,488 bytes). In GOG's Linux installer it is
+`data/noarch/game/CashCowDX.pck`: unpack the installer on a PC with `unzip`
+and copy the file into the install folder. Pinedra Collection does not look
+into the installer itself. Only the version this port was made for works. Its
+SHA-256 is
+`4436b7509cab462f3efb1c56a0aba2997407ace231f6a16c35f4b1796d2d5b6c`. The file of
+another version stays in the install folder. The D-pad or the left stick
+moves, B jumps and confirms, A goes back and Start pauses. To leave, open the
+OSD and choose Quit to Pinedra Collection. gmcnaught's port:
+https://github.com/gmcnaught/cash.cow.dx-mister
 
 Doom's games take add-ons, map packs and mods. Put a `.wad` file (with a
 `.deh` file of the same name if it comes with one), or a folder with one
@@ -420,8 +491,9 @@ music: it needs Ikaruga 0.2.2 or later). Ikaruga, Under Defeat and Cave Story
 unpack their files at the game's first start, so start the game once to see its
 music here. Crazy Taxi's music is the Dreamcast version's. Some games keep their
 music in a form the Music Player cannot read: Pilotwings 64, Animal Crossing,
-Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2 and the arcade version
-of Crazy Taxi.
+Giga Wing 2, Zero Gunner 2, KOF Neowave, Virtua Tennis 2, Virtua Fighter 4 FT,
+Lumines, Lumines II, Donut Dodo, Cash Cow DX and the arcade version of Crazy
+Taxi.
 
 Pinedra Collection's Settings, General, Processor clock sets how fast the
 MiSTer's processor runs while Pinedra's games run: 800 MHz as it comes, 1000
@@ -492,6 +564,15 @@ Changing the signal asks whether your screen shows it and switches back by
 itself after 12 seconds if you don't confirm. The OSD (F12 or the menu
 button) still has MiSTer's own settings for each game, such as the scaler
 and the volume.
+
+Some games name their buttons in MiSTer's button dialog (OSD, Define
+buttons): Cave Story asks for "Fire" and "Jump" in place of A and B. The
+buttons are where they were, and a controller you set up before works as
+before. MiSTer treats these games' menu entries like an arcade core's. If
+your MiSTer.ini has a section `[arcade]`, Pinedra Collection asks once
+whether it may add a few lines at the end of MiSTer.ini, so that these
+games keep the settings they have now. It shows the lines first. You can
+also do this later in Settings, General, Arcade settings.
 
 Quake II controls: WASD and mouse (space jumps, C crouches, the wheel
 switches weapons), or the arrows like the original. On a controller the left
@@ -598,7 +679,12 @@ in `MiSTer.ini`, the setting that turns MiSTer's own menu: 1 is CW and 2 is
 CCW. The resolutions stay the same, 640 × 480 on a 15 kHz CRT included, and
 the CRT picture's position on the same page then moves the picture the way
 you see it. Games are not turned, so this is for a cabinet with games made
-for such a screen. The OSD in Pinedra's games is not turned either.
+for such a screen.
+
+MiSTer's OSD is turned with `osd_rotate` too, so it stands upright on such
+a screen: in Pinedra Collection and in the games drawn by Pinedra GPU's
+first core. In the games of the Pinedra ES2 and Pinedra SPEC VR2 cores the
+OSD is not turned yet.
 
 ## When something goes wrong
 
@@ -633,6 +719,23 @@ update_all fetches every new version, nothing else to do. With the offline
 package: install the new package the same way. Settings, saves and game
 files stay. Files from the previous version that the new one no longer has
 get removed.
+
+Pinedra Collection also tells you when a new release is out. When it starts
+it looks at the update database, and if there is a newer release than yours
+a notice says so and shows what the release brings. **Update now** downloads
+the new files and starts Pinedra Collection again. **Later** closes the
+notice, which comes once for each release. After that an exclamation mark
+at the Settings tab reminds you, and Settings, Update has the same button.
+This updates Pinedra the way update_all does, and nothing else on the
+MiSTer, so you can use either. With Settings, General, Check for updates
+off, Pinedra Collection does not look and shows no notice.
+
+A MiSTer set up with the offline package gets the notice too when it is
+online. There **Update now** also adds Pinedra to update_all: it puts
+`downloader_pinedra_gpu.ini` into the card's top folder, so later updates
+come the same way, and update_all keeps Pinedra up to date as well if you
+run it. **Later** leaves the MiSTer as it is, and the next offline package
+installs as before.
 
 Some games get their program from their own project (Crazy Taxi and Giga
 Wing 2, for example). After an update, Pinedra Collection downloads their
