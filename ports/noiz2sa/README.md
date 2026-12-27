@@ -18,7 +18,10 @@ game and the work of its author.
 
 `noiz2sa-pinedra.patch`, under the game's licence:
 
-- The picture goes into one texture kept for the whole game, instead of a new one each frame.
+- At 640×480 the playfield and the two side panels use separate textures. Only changed
+  panels are uploaded. The title and scaled output use a full frame.
+- The smoke effect reuses two buffers and looks up the horizontal and vertical offsets
+  separately. ARM NEON processes 16 pixels at a time. Other builds use the scalar path.
 - Barrages are loaded in the order of their names, so that a stage is the same on every disk.
 - Scores are saved at game over, at stage clear, and on exit.
   The game writes a temporary file before replacing the previous one. Truncated files and invalid
