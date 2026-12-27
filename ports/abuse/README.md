@@ -6,23 +6,19 @@ and draws interpolated frames at up to 60 fps. The 384 Ã— 240 view fills a 640 Ã
 Collection's 240p mode each game row maps to one output row. The safe area moves the interface in
 from the edges. Check brightness on first launch or use X in Display Options to recalibrate.
 
-## Two renderers
+## Rendering and upgrades
 
-Collection's **Abuse** tile still launches the fixed-function version. Once the data,
-second executable and ES2 core are present, MiSTer's menu also has **Abuse ES2**.
-Both use SDL2 for the window, controls and sound, the same installed game and the
-same display preferences. The ES2 version reads existing music and leaves cache
-generation to the regular launcher.
-
-The ES2 shortcut seeds its own `abuse-es2/saves/` and `abuse-es2/effects.txt` beside
-the `abuse` data folder on first use. Later saves stay in the version in which
-you made them. Back up both folders before moving game data to another device.
+Launch **Abuse** from Collection or MiSTer's menu. Both load Pinedra's OpenGL ES 2
+core and use SDL2 for the window, controls and sound. Collection installs the
+shared ES2 core and driver with the game. Updating keeps the existing data folder,
+saved games, settings, effects and music cache. The launcher continues generating
+missing tracks in the background.
 
 The ES2 renderer batches sprites, sends packed palette indices and a light grid
 to the shader and applies heat distortion with a displacement texture. For
 comparisons, `ABUSE_ES2_INDEXED=0` disables indexed lighting and palette lookup.
 `ABUSE_ES2_HEAT=0` selects CPU heat and also disables the indexed path. The
-performance recorder for this version uses `/tmp/abuse-es2-flight.bin`.
+performance recorder uses `/tmp/abuse-es2-flight.bin`.
 
 ## Install and play
 
@@ -79,11 +75,10 @@ From the repository root run `./build.sh WORKDIR abuse` with the Collection Dock
 The recipe fetches the pinned engine and a checksum-verified toml11 header. The patches cover
 SDL2 and audio, controller input, menus and editor navigation, gameplay and presentation, video
 and lighting, atmosphere, shadows, surface effects, held-fire aiming, speed suit art,
-effect pitch and amber light occlusion. Output goes to `WORKDIR/abuse-mister/`.
-The ES2 patch under `es2/` applies to a copy of the patched sources after the
-regular build. It links against the library from the pinned `es2core` recipe.
-Run `bash ports/config/tests/abuse_es2.sh` to check profile isolation and both
-asset layouts with synthetic files.
+effect pitch, amber light occlusion and ES2 rendering. The single engine links against
+the GLES library from the pinned `es2core` recipe. Output goes to `WORKDIR/abuse-mister/`.
+Run `bash ports/config/tests/abuse_es2.sh` to check upgrades, both game data layouts
+and the music cache helper with synthetic files.
 The helper uses the same static Vorbis and Ogg libraries as the Collection CD audio encoder.
 
 Before release, run the host tests and the ARM build. On a supported MiSTer core, verify fresh
