@@ -35,6 +35,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 | GLExcess (`glexcess`) | `glexcess` | GLExcess 1.0 (its source release) | free: Get the game downloads its textures and soundtrack |
 | Marvel vs. Capcom 2 (`mvc2`) | `mvc2` | gibletto's port, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's ROM set or the USA Dreamcast disc |
 | Capcom vs. SNK 2 (`cvs2`) | `cvs2` | gibletto's port, its release | your copy: the arcade's GD-ROM or the Japanese Dreamcast disc |
+| [Capcom vs. SNK Pro](cvspro/) (`cvspro`) | `cvspro` | gibletto's port, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's GD-ROM (MAME's `cvsgd` set) or the Japanese Dreamcast disc (T-1247M) |
 | Ikaruga (`ikaruga`) | `ikaruga` | hust's port for the SPEC VR2 core, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's GD-ROM (MAME's `ikaruga` set) |
 | Under Defeat (`underdefeat`) | `underdefeat` | hust's port for the SPEC VR2 core, its release | your copy: the arcade's GD-ROM (MAME's `undefeat` set) |
 | Touhou 6 (`th06`) | `th06` | kimchiman52's port, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the Windows game, version 1.02h |

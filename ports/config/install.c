@@ -215,6 +215,7 @@ static const rule MVC2[] = {
  * or the images his first start decrypts them into (SNKGD_SL.BIN, SNKGD_SL_0008.BIN), into
  * roms/cvs2; the Dreamcast version: the player's own Japanese disc, named "Capcom vs. SNK 2" as
  * the dumps are, into disc/, and the English translation patch's .dcp beside it */
+#define CVS2_SHEET "*capcom*snk*.gdi"
 static const rule CVS2[] = {
     R("", "gdl-0007a.chd", "roms/cvs2", 0, 1, PAK_ANY, NULL, NULL),
     R("", "gdl-0008.chd", "roms/cvs2", 0, 1, PAK_ANY, NULL, NULL),
@@ -232,9 +233,27 @@ static const rule CVS2[] = {
      * Capcom.vs.SNK.2.-.Millionaire.Fighting.2001.English.v1.2.dcp), which his port 0.1 applies to the
      * Japanese disc at its next Dreamcast start (Pinedra Collection 0.22.1) */
     R("", "*capcom*snk*.dcp", "disc", 0, 0, PAK_ANY, NULL, NULL),
-    R(NULL, NULL, "disc", 0, 0, PAK_ANY, "*capcom*snk*.gdi", ""),
+    R(NULL, NULL, "disc", 0, 0, PAK_ANY, CVS2_SHEET, ""),
     R(NULL, NULL, "disc", 0, 0, PAK_ANY, "*capcom*snk*/*.gdi", ""),
     R(NULL, NULL, "disc", 0, 0, PAK_ANY, "*capcom*snk*/*.cue", ""),
+};
+/* Capcom vs. SNK Pro: the arcade's GD-ROM as MAME's cvsgd set has it (gdl-0004.chd) with its PIC's zip (cvsgd.zip), or
+ * the decrypted image (SNKGD_SL.BIN), into roms/cvs; the Dreamcast version: the player's own Japanese disc (T-1247M)
+ * into disc/, a .gdi or .cue of any name by its header (scan_game: dc_disc) with the tracks it names, a .chd or .iso
+ * by the name "Capcom vs. SNK ... Pro" (or "CvS Pro"), as the first game's is not taken, and the English translation
+ * patch's .xdelta (Justin Gibbins's: cvsproE.xdelta), which the port applies to the disc at its next start */
+static const rule CVSPRO[] = {
+    R("", "*.gdi", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "*.cue", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "gdl-0004.chd", "roms/cvs", 0, 1, PAK_ANY, NULL, NULL),
+    R("", "cvsgd.zip", "roms/cvs", 0, 1, PAK_ANY, NULL, NULL),
+    R("", "snkgd_sl.bin", "roms/cvs", 0, 2, PAK_ANY, NULL, NULL),
+    R("", "*capcom*snk*pro*.chd", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "*cvs*pro*.chd", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "*capcom*snk*pro*.iso", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "*cvs*pro*.iso", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "*capcom*snk*pro*.xdelta", "disc", 0, 0, PAK_ANY, NULL, NULL),
+    R("", "*cvs*pro*.xdelta", "disc", 0, 0, PAK_ANY, NULL, NULL),
 };
 /* hust's Ikaruga (its setup modelled on gibletto's: its data in games/ikaruga, install_dest): the arcade's
  * GD-ROM as MAME's ikaruga set has it, gdl-0010.chd, with the set's zip, which holds the DIMM board's PIC
@@ -447,11 +466,12 @@ static const rule POWERSTONE2[] = {
     R("", "*power*stone*2*.chd", "disc", 0, 0, PAK_ANY, NULL, NULL),
 };
 
-/* Whether the disc a .gdi or .cue sheet describes is Power Stone 2, USA, version 1.000: the first bytes of its
- * high-density area's data track (LBA 45000; the .cue's track 3) are the disc's header, IP.BIN, which names the
- * console ("SEGA SEGAKATANA"), the product number at 0x40 ("T1211N") and the version at 0x4A ("V1.000"). The
- * track's file is looked for beside the sheet, its sectors raw (2352 bytes, the data 16 bytes in) or 2048 */
-static int ps2_disc(const char *sheet)
+/* Whether the disc a .gdi or .cue sheet describes is the Dreamcast disc of that product number and version ("" any;
+ * Power Stone 2, USA: "T1211N", "V1.000"): the first bytes of its high-density area's data track (LBA 45000; the
+ * .cue's track 3) are the disc's header, IP.BIN, which names the console ("SEGA SEGAKATANA"), the product number at
+ * 0x40, spaces after it, and the version at 0x4A. The track's file is looked for beside the sheet, its sectors raw
+ * (2352 bytes, the data 16 bytes in) or 2048 */
+static int dc_disc(const char *sheet, const char *product, const char *version)
 {
     FILE *f = fopen(sheet, "r");
     if (!f)
@@ -525,8 +545,21 @@ static int ps2_disc(const char *sheet)
     int ok = t && fseeko(t, off + (ss == 2352 ? 16 : 0), SEEK_SET) == 0 && fread(ip, 1, sizeof ip, t) == sizeof ip;
     if (t)
         fclose(t);
-    return ok && !memcmp(ip, "SEGA SEGAKATANA", 15) && !memcmp(ip + 0x40, "T1211N ", 7) &&
-           !memcmp(ip + 0x4A, "V1.000", 6);
+    size_t pl = strlen(product);
+    return ok && !memcmp(ip, "SEGA SEGAKATANA", 15) && !memcmp(ip + 0x40, product, pl) && ip[0x40 + pl] == ' ' &&
+           !memcmp(ip + 0x4A, version, strlen(version));
+}
+
+/* a disc of the first Capcom vs. SNK or of Pro, which Capcom vs. SNK 2's rules leave alone ("Capcom vs. SNK" is in all
+ * three names): by the name dumps have ("Capcom vs. SNK - Millennium Fight 2000 Pro (Japan)"), a sheet by its header
+ * too */
+static int cvs1_disc(const char *path)
+{
+    const char *name = strrchr(path, '/'), *dot = strrchr(path, '.');
+    name = name ? name + 1 : path;
+    if (!fnmatch("*capcom*snk*pro*", name, FNM_CASEFOLD) || !fnmatch("*capcom*snk*millennium*fight*", name, FNM_CASEFOLD))
+        return 1;
+    return dot && (!strcasecmp(dot, ".gdi") || !strcasecmp(dot, ".cue")) && dc_disc(path, "T1247M", "");
 }
 
 /* Doom: the registered game's or The Ultimate Doom's one file, wherever it lies, in lower case as
@@ -746,6 +779,12 @@ static const game_rules GAMES[] = {
       "gdl-0007a.chd or gdl-0008.chd with cvs2gd.zip, or the disc's image (.chd, .gdi with its tracks, .cue "
       "with its .bins, .iso) with Capcom vs. SNK in its name, and for English "
       "Capcom.vs.SNK.2.-.Millionaire.Fighting.2001.English.v1.2.dcp"),
+    G("cvspro", CVSPRO, -1, "Capcom vs. SNK Pro needs the arcade's GD-ROM (MAME's gdl-0004.chd with cvsgd.zip) or your own "
+      "Japanese Dreamcast disc (T-1247M). One of them is enough. The first Capcom vs. SNK, without Pro, doesn't work. "
+      "For the Dreamcast version in English, add the .xdelta file of Justin Gibbins's English translation patch: the "
+      "game applies the patch itself.",
+      "gdl-0004.chd with cvsgd.zip, or the disc's image (.gdi with its tracks or .cue with its .bins, or a .chd or "
+      ".iso with Capcom vs. SNK Pro in its name), and for English the patch's cvsproE.xdelta"),
     G("ikaruga", IKARUGA, -1, "Ikaruga needs the arcade's GD-ROM as MAME's ikaruga set has it: gdl-0010.chd and "
       "ikaruga.zip, both.", "gdl-0010.chd and ikaruga.zip"),
     G("underdefeat", UNDERDEFEAT, -1, "Under Defeat needs the arcade's GD-ROM as MAME's undefeat set has it: "
@@ -1137,7 +1176,7 @@ static int marker_dirs(const char *name, char ***out)
             if (!name_is(dpat, dn))
                 continue;
         }
-        if (b && b > fl[i].path && name_is(fpat, b + 1)) {
+        if (b && b > fl[i].path && name_is(fpat, b + 1) && (strcmp(name, CVS2_SHEET) || !cvs1_disc(fl[i].path))) {
             *out = realloc(*out, (size_t)(n + 1) * sizeof **out);
             (*out)[n++] = strndup(fl[i].path, (size_t)(b - fl[i].path));
         }
@@ -1476,7 +1515,11 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                     continue;
                 if ((r == &LUMINES2[0] || r == &LUMINES2[1]) && (fl[i].inst >= 0 || !psp_disc(fl[i].path, "ULUS-10183")))
                     continue;
-                if ((r == &POWERSTONE2[0] || r == &POWERSTONE2[1]) && (fl[i].inst >= 0 || !ps2_disc(fl[i].path)))
+                if ((r == &POWERSTONE2[0] || r == &POWERSTONE2[1]) && (fl[i].inst >= 0 || !dc_disc(fl[i].path, "T1211N", "V1.000")))
+                    continue;
+                if ((r == &CVSPRO[0] || r == &CVSPRO[1]) && (fl[i].inst >= 0 || !dc_disc(fl[i].path, "T1247M", "")))
+                    continue;
+                if (g->r == CVS2 && !strcmp(r->dest, "disc") && cvs1_disc(fl[i].path))
                     continue;
                 /* or by what it holds, wherever it lies */
                 if (!placed && !(r->holds && fl[i].inst < 0 && pak_holds(fl[i].path, r->holds)))

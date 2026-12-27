@@ -1103,6 +1103,11 @@ static const recipe RECIPES[] = {
     { "cvs2", SP_NONE, { { "disc", "DPWWW/SHINKIRO1.GIF", K_PIC, NULL, NULL, { 0.0f, 0.0f, 1.0f, 0.82f }, WHOLE,
                 FIT_COVER | FIT_DIM },
               { "disc", "DPWWW/LOGO.GIF", K_PIC, NULL, NULL, WHOLE, { 0.08f, 0.13f, 0.92f, 0.87f }, FIT_CONTAIN } } },
+    /* Capcom vs. SNK Pro (gibletto's port): from its Dreamcast disc, the game's logo of its web pages over the
+     * flames that stand behind them (their lower part) */
+    { "cvspro", SP_NONE, { { "disc", "DPWWW/IMG/WALL.GIF", K_PIC, NULL, NULL, { 0.0f, 0.52f, 1.0f, 1.0f }, WHOLE,
+                FIT_COVER | FIT_DIM },
+              { "disc", "DPWWW/IMG/TITLE.GIF", K_PIC, NULL, NULL, WHOLE, { 0.06f, 0.1f, 0.94f, 0.9f }, FIT_CONTAIN } } },
     /* Ikaruga (hust's port): the arcade game's title screen, which its first start unpacks from the GD-ROM
      * (data/romfs/MISC/TITLE01.PVR: 480 x 640 of a 512 x 1024 texture, the game's screen standing), a 4:3
      * band of it around the logo and the ship */
@@ -1110,11 +1115,12 @@ static const recipe RECIPES[] = {
                 FIT_COVER } } },
     /* the title screens libretro-thumbnails has (0.35.0: art_thumb), for a game whose own files give no picture:
      * ID@thumb, made from the file downloaded into the pictures' folder (config.c, art_thumb_get) as the
-     * others are. Marvel vs. Capcom 2's and Capcom vs. SNK 2's are the picture's size; Ikaruga's stands (480 x
+     * others are. gibletto's three are the picture's size; Ikaruga's stands (480 x
      * 640): the band of its own recipe's. Voodoo Lights' is this repository's own (its textures are .3df
      * files, which the pictures do not read): its title screen on the Pinedra GPU, 800 x 600 */
     { "mvc2@thumb", SP_NONE, { { "", "mvc2.png", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_COVER } } },
     { "cvs2@thumb", SP_NONE, { { "", "cvs2.png", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_COVER } } },
+    { "cvspro@thumb", SP_NONE, { { "", "cvspro.png", K_PIC, NULL, NULL, WHOLE, WHOLE, FIT_COVER } } },
     { "ikaruga@thumb", SP_NONE, { { "", "ikaruga.png", K_PIC, NULL, NULL, { 0.0f, 0.164f, 1.0f, 0.727f }, WHOLE,
                 FIT_COVER } } },
     /* Under Defeat (hust's port): its title screen stands too (480 x 640), a 4:3 band around its logo. Its own
@@ -1215,6 +1221,8 @@ const char *art_thumb(const char *id)
                   "Marvel%20Vs.%20Capcom%202_%20New%20Age%20of%20Heroes%20%28Export%2C%20Korea%2C%20Rev%20A%29.png" },
         { "cvs2", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Naomi/main/Named_Titles/"
                   "Capcom%20Vs.%20SNK%202_%20Mark%20Of%20The%20Millennium%202001%20%28USA%29%20%28GDL-0008%29.png" },
+        { "cvspro", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Naomi/main/Named_Titles/"
+                    "Capcom%20Vs.%20SNK_%20Millennium%20Fight%202000%20Pro%20%28Japan%29%20%28GDL-0004%29.png" },
         { "ikaruga", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Naomi/main/Named_Titles/"
                      "Ikaruga%20%28GDL-0010%29.png" },
         { "underdefeat", "https://raw.githubusercontent.com/libretro-thumbnails/Sega_-_Naomi/main/Named_Titles/"

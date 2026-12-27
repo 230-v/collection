@@ -65,8 +65,8 @@ This release has:
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
 - Tyrian (OpenTyrian)
 - Sunstreak (sukoshi1507's own racing game, in their port)
-- Marvel vs. Capcom 2 and Capcom vs. SNK 2 (gibletto's ports, which Pinedra
-  Collection installs from his GitHub)
+- Marvel vs. Capcom 2, Capcom vs. SNK 2 and Capcom vs. SNK Pro (gibletto's
+  ports, which Pinedra Collection installs from his GitHub)
 - Ikaruga and Under Defeat (hust's ports, drawn by the Pinedra SPEC VR2 core,
   which Pinedra Collection installs from archive.org)
 - Super Geometry Dust (Turbochop's port, which Pinedra Collection installs
@@ -97,8 +97,8 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
   installed by `update_all` or the downloader).
 - For the full games and mission packs: the files from your own copy (GOG or
   Steam). The demos and the titles "Get the game" downloads need nothing
-  else. For Marvel vs. Capcom 2 and Capcom vs. SNK 2: the arcade's ROM set or
-  GD-ROM, or an image of your own Dreamcast disc. For Ikaruga and Under
+  else. For Marvel vs. Capcom 2, Capcom vs. SNK 2 and Capcom vs. SNK Pro: the
+  arcade's ROM set or GD-ROM, or an image of your own Dreamcast disc. For Ikaruga and Under
   Defeat: the arcade's GD-ROM. For Touhou 6 and 7: the files of your own copy
   of the Windows game. For Animal Crossing: an image of your own USA
   GameCube disc. For Power Stone 2: an image of your own USA Dreamcast disc.
@@ -189,6 +189,18 @@ no music, and the picture is the game's title screen from libretro-thumbnails,
 downloaded once. gibletto's ports: https://github.com/gibletto/mvc2-naomi-dc and
 https://github.com/gibletto/cvs2-naomi-dc
 
+Capcom vs. SNK Pro is gibletto's port too, installed and started the same way.
+It needs the arcade's GD-ROM as MAME's cvsgd set has it, gdl-0004.chd and
+cvsgd.zip, or an image of your own Japanese Dreamcast disc (T-1247M): a .gdi
+or .cue with its track files, whatever its name, or a .chd or .iso with
+"Capcom vs. SNK" and "Pro" in its name. The first Capcom vs. SNK, without
+Pro, doesn't work, and the install leaves it in the install folder. For the
+Dreamcast version in English, put the .xdelta file of Justin Gibbins's
+English translation patch into the install folder too: the game applies it
+to your disc's files at its next start, which takes a few seconds once. The
+rest of its options (region, volume, custom colours, netplay) are in its OSD.
+gibletto's port: https://github.com/gibletto/cvs-naomi-dc
+
 Ikaruga is hust's port, which Pinedra Collection installs the same way, from
 hust's archive.org item, and starts through its own MiSTer main program. It needs the
 arcade's GD-ROM as MAME's ikaruga set has it: gdl-0010.chd and ikaruga.zip.
@@ -227,7 +239,8 @@ newer one puts UPDATE on the game's picture and an Update button beside
 Launch. Settings, General, Check for updates turns this off: nothing is asked,
 no UPDATE shows and no title pictures are downloaded until you turn it on
 again.
-New versions of Ikaruga and Under Defeat come with an update of Pinedra instead.
+New versions of Capcom vs. SNK Pro, Ikaruga and Under Defeat come with an update
+of Pinedra instead.
 
 Power Stone 2 is kimchiman52's port of Capcom's Dreamcast game, on the Pinedra
 SPEC VR2 core. It needs the image of your own USA disc (T-1211N, version
@@ -624,8 +637,8 @@ drifts on after you let go, as in 1995. On Tyrian's Settings in Pinedra
 Collection, Ship inertia Off makes it move at full speed at once and stop the
 moment you let go.
 
-Marvel vs. Capcom 2 and Capcom vs. SNK 2 controls: set the buttons once in
-the OSD (System, Define joystick buttons), as for any core: it asks for the
+Marvel vs. Capcom 2, Capcom vs. SNK 2 and Capcom vs. SNK Pro controls: set
+the buttons once in the OSD (System, Define joystick buttons), as for any core: it asks for the
 game's own buttons in the game's order. A pad not set up yet plays as the
 cabinet, Y X L over B A R, Select inserts a coin. Hold Start and Coin for two
 seconds to quit. Test opens the arcade's own test menu once you have set a
