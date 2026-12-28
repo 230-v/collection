@@ -175,5 +175,5 @@ Its first title was Maldita Castilla (`ports/maldita`). The core and its driver 
   Dodo has all five: Godot steps its physics 60 times a second whatever the picture's rate.
 - The driver has no start animation. The core's folder has it as a program, `splash`, which a title's start script
   runs before its own (`ports/maldita/run.sh`).
-- The runtime's SDL2 makes a program's context through EGL when this core is loaded. Maldita Castilla makes its own
+- Abuse uses the runtime's SDL2 to create its ES2 context through EGL. Maldita Castilla makes its own
   and takes only the gamepad and the sound from SDL.

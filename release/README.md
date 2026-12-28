@@ -24,7 +24,7 @@ its scripts) are open source.
 This release has:
 
 <!-- titles: guide_list -->
-- Abuse (Abuse 1.0.9, ported by Turbochop)
+- Abuse (Abuse 1.0.9, ported by Turbochop, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Border Down (hust's port: the arcade game's own program, drawn by the
   Pinedra SPEC VR2 core)
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
@@ -47,6 +47,7 @@ This release has:
   the Pinedra SPEC VR2 core)
 - GLExcess, an OpenGL demo from 2001, and Voodoo Lights, a screensaver for
   3dfx's Voodoo from 1997
+- Gunroar (Kenta Cho's shooter of 2005, sukoshi1507's port)
 - Hexen with Deathkings of the Dark Citadel, and Heretic (dsda-doom)
 - Homeworld (Gardens of Kadesh, ported by jschulbach)
 - Ikaruga and Under Defeat (hust's ports, drawn by the Pinedra SPEC VR2 core,
@@ -68,6 +69,7 @@ This release has:
   Quake II demo
 - Quake III Arena (ioquake3) with Team Arena
 - Quake (QuakeSpasm) with Scourge of Armagon and Dissolution of Eternity
+- rRootage (Kenta Cho's shooter of 2003, sukoshi1507's port)
 - Sunstreak (sukoshi1507's own racing game, in their port)
 - Super Geometry Dust (Turbochop's port, which Pinedra Collection installs
   from their GitHub)
@@ -93,11 +95,16 @@ Doom, Duke Nukem 3D, Heretic, Quake III Arena and Quake.
 it needs beside its port:
 
 <!-- titles: names get_game -->
-Abuse, Cave Story, GLExcess, Maldita Castilla, Sunstreak, Super Geometry
-Dust, Tyrian and Voodoo Lights.
+Abuse, Cave Story, GLExcess, Gunroar, Maldita Castilla, rRootage, Sunstreak,
+Super Geometry Dust, Tyrian and Voodoo Lights.
 <!-- /titles -->
 
 More games are coming in later releases.
+
+**Abuse** now uses the ES2 core from both Collection and the MiSTer menu.
+An update keeps your existing game files, saves, settings, effects and music cache.
+For a new installation, choose Get the game or put the contents of the 1.0.9
+release's `share/abuse` directory in `games/pinedra/abuse` or its `data` subfolder.
 
 This is a beta: please report anything that breaks (see "When something goes
 wrong"). News and new versions: https://www.patreon.com/pinedragpu
@@ -336,6 +343,16 @@ the install checks the ROM set in a few seconds. To leave, open the OSD and
 choose Quit to Pinedra Collection. Tourniquet's port:
 https://gitlab.com/DecompRecomp/gigawing2-recomp
 
+Gunroar is Kenta Cho's (ABA Games) free shooter of 2005, in sukoshi1507's fan
+port. "Get the game" downloads its files from the port's release 0.1.2 (5 MB),
+so the MiSTer has to be online for it. You need no files of your own. The
+D-pad or the left stick moves, A or Y fires (held, the boat keeps its
+direction), B or X is the lance, Start pauses, and Select then goes back to
+the title. Down in the title picks the mode: Twin Stick fires with the right
+stick, Double Play has a boat on each stick, Mouse needs a mouse. The scores
+(gr.prf) and the last replay (replay/) are in `games/pinedra/gunroar/`. The
+port: https://github.com/sukoshi1507/gunroar-pinedra
+
 Homeworld needs three files from your own copy: `Homeworld.big`,
 `HW_Comp.vce` and `HW_Music.wxd`. They are in the classic game's folder
 `Homeworld1Classic/Data` of the Homeworld Remastered Collection (GOG or
@@ -436,6 +453,15 @@ port: https://github.com/kimchiman52/powerstone2-mister
 The Quake II demo comes with Pinedra: "Get the demo" on Quake II's page
 installs it, and it plays the demo's three levels until you add the full game
 (with update_all it's there right away).
+
+rRootage is Kenta Cho's (ABA Games) free shooter of 2003, in sukoshi1507's fan
+port. "Get the game" downloads its files from the port's release 0.1.4 (4 MB),
+so the MiSTer has to be online for it. You need no files of your own. The
+D-pad or the left stick moves, A or Y fires the laser, B or X is the special
+of the mode you picked, and Start or Select pauses. In the menu, B or X picks
+the mode. The ship slows down while the laser fires. The scores are in
+`games/pinedra/rrootage/rr.prf`. The port:
+https://github.com/sukoshi1507/rrootage-pinedra
 
 Sunstreak is sukoshi1507's own arcade racer of 2026, free, in two editions
 under one entry. The Resolution in its Settings picks one: 640 x 480 is the

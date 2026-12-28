@@ -60,9 +60,11 @@ MENUDIR=$(menu_dir)
 STAGE=$FAT/.pinedra_stage
 STARTUP=$FAT/linux/user-startup.sh
 LOG=$PND/install.log
-# the programs that mean a game (or Pinedra Collection) runs, of the releases whose cores.txt did not name them yet (up
-# to 20261226). Nothing is added here: game_runs takes a newer title's from the installed cores.txt
+# the programs that mean a game (or Pinedra Collection) runs, of the releases whose cores.txt did not name them yet (the
+# last ones before ports/NAME/port.toml). Nothing is added here: game_runs takes a newer title's from the installed cores.txt
 GAMES="
+    abuse-cache
+    abuse-es2
     borderdown-naomi-vr2
     borderdown-vr2
     cashcowdx
@@ -77,6 +79,7 @@ GAMES="
     eduke32
     glexcess
     gmloader
+    gunroar
     gw2
     homeworld
     ioquake3
@@ -92,6 +95,7 @@ GAMES="
     prboom-plus
     quake2
     quakespasm
+    rrootage
     sunstreak
     sunstreak-hd
     SuperGeometryDust-pinedra

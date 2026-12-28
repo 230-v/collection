@@ -22,6 +22,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Doom, Doom II, Final Doom | PrBoom+ 2.6.66 | github.com/coelckers/prboom-plus | GPL 2 |
 | Duke Nukem 3D | EDuke32 | voidpoint.io/terminx/eduke32 | GPL 2, and the Build engine's licence (BUILDLIC.TXT, Ken Silverman: free copies only) |
 | GLExcess | GLExcess 1.0, with freeglut 2.8.1's shapes | glexcess.com | GPL 2; freeglut: X11 licence |
+| Gunroar | Kenta Cho's Gunroar in M-HT's version for D 2 and SDL2, with sukoshi1507's port | github.com/M-HT/gunroar | BSD 2-Clause (the game and the patch) (`ports/gunroar/LICENSES-libraries.txt`) |
 | Hexen, Deathkings, Heretic | dsda-doom 0.25.6 | github.com/kraflab/dsda-doom | GPL 2 |
 | Homeworld | Gardens of Kadesh, the HomeworldSDL fork of Relic's source | gitlab.com/gardens-of-kadesh/gardens-of-kadesh | Relic End-User License Agreement (non-commercial use only), MIT on top for contributed code |
 | Homeworld's cutscenes | FFmpeg 7.1.1 (Bink's demuxer and decoders, libswscale; shared libraries in the package's lib/) | ffmpeg.org | LGPL 2.1 or later |
@@ -31,6 +32,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Quake II and its mission packs | Yamagi Quake II 8.60 | github.com/yquake2 | GPL 2 |
 | Quake III Arena, Team Arena | ioquake3 | github.com/ioquake/ioq3 | GPL 2 |
 | Quake and its mission packs | QuakeSpasm 0.97.0 | github.com/sezero/quakespasm | GPL 2 |
+| rRootage | Kenta Cho's rRootage with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/abagames/rrootage, github.com/senquack/rRootage-for-Handhelds (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister in them: their own (`ports/rrootage/LICENSES-libraries.txt`) |
 | Sunstreak | sukoshi1507's port of their own game, with quickjs-ng | github.com/sukoshi1507/sunstreak-pinedra, github.com/quickjs-ng/quickjs | MIT, both |
 | Voodoo Lights | Sérgio Duarte's screensaver of 1997, its sources as released | discmaster.textfiles.com (the CD "The Best of Down Under Games") | as stated there |
 <!-- /titles -->
@@ -105,12 +107,16 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
 - **Doom**: the shareware episode.
 - **Duke Nukem 3D**: the shareware episode.
 - **GLExcess**: its textures and soundtrack.
+- **Gunroar's files** (its picture, music and sounds, Kenta Cho's, BSD 2-Clause), from the port's release on GitHub,
+  checked by SHA-256.
 - **Heretic**: the shareware episode.
 - **Maldita Castilla**: the whole game (freeware, Locomalito's, CC BY-NC-ND 4.0).
 - **Quake II's demo** comes with Pinedra GPU's package (id Software's demo licence: free copies with
   its licence beside them).
 - **Quake III Arena**: the demo.
 - **Quake**: the shareware episode.
+- **rRootage's files** (its pictures, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's release
+  on GitHub, checked by SHA-256.
 - **Sunstreak's files** (its rules, pictures, music and sounds), from its author's release on GitHub, checked by
   SHA-256. MIT, as the port.
 - **Voodoo Lights' five textures** (the draft above), from discmaster.textfiles.com's archive of the CD

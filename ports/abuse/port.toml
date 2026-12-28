@@ -1,11 +1,12 @@
 #:schema ../config/ports/port.schema.json
 id = "abuse"
+programs = ["abuse-es2", "abuse-cache"]
 
 [port]
 engine = "Abuse 1.0.9"
 authors = ["Turbochop"]
 repo = ["https://github.com/metinc/abuse"]
-installed-file = "abuse-full"
+installed-file = "abuse-es2"
 
 [[game]]
 title = "Abuse"
@@ -18,6 +19,7 @@ Crack dot Com's side-scrolling action game. Move with the left stick or D-pad an
 the game downloads the files from the Abuse 1.0.9 release. Adjust the effects in Display Options, Enhancements.
 """
 size-mb = 170
+cores = [{ gpu = "es2" }]
 
 [game.data]
 missing-msg = "abuse.lsp and the rest of the 1.0.9 game files"
@@ -63,12 +65,12 @@ sources = [{ format = "folder", at = "music/fluidr3|data/music/fluidr3|music|dat
 
 [game.catalogue]
 linked = true
-description = "metinc/abuse 1.0.9 (`fc0aa17`)"
+description = "metinc/abuse 1.0.9 (`fc0aa17`) on the ES2 profile's core"
 prerequisites = "Get the game downloads the data from the upstream release"
 
 [documents]
 guide-entry = """
-- Abuse (Abuse 1.0.9, ported by Turbochop)
+- Abuse (Abuse 1.0.9, ported by Turbochop, drawn by Pinedra GPU's OpenGL ES 2 core)
 """
 
 [[documents.notice]]

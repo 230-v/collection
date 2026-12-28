@@ -12,7 +12,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 <!-- titles: catalogue -->
 | Title (Collection's id) | Folder | Engine, pinned | Game data |
 |---|---|---|---|
-| [Abuse](abuse/) (`abuse`) | `abuse` | metinc/abuse 1.0.9 (`fc0aa17`) | Get the game downloads the data from the upstream release |
+| [Abuse](abuse/) (`abuse`) | `abuse` | metinc/abuse 1.0.9 (`fc0aa17`) on the ES2 profile's core | Get the game downloads the data from the upstream release |
 | Animal Crossing (`animalcrossing`) | `animalcrossing` | kimchiman52's port, its release | your copy: the USA GameCube disc's image |
 | [Border Down](borderdown/) (`borderdown`) | `borderdown` | hust's port for the SPEC VR2 core, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's GD-ROM (MAME's `bdrdown` set) |
 | [Cash Cow DX](cashcowdx/) (`cashcowdx`) | `cashcowdx` | Godot 4.3 with [gmcnaught's port](https://github.com/gmcnaught/cash.cow.dx-mister)'s changes | your copy of the GOG release or of Steam's: `CashCowDX.pck`, one version (SHA-256 in `config/install.c`) |
@@ -31,6 +31,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 | Duke Nukem 3D (`duke3d`) | `duke3d` | EDuke32 (commit `d4bf1af2`) | your copy, or the shareware episode: Get the demo downloads it |
 | [Giga Wing 2](gigawing2/) (`gigawing2`) | `gigawing2` | Tourniquet's port of the arcade game for the SPEC VR2 core, its release (SHA-256 in `build.sh`) | your copy: the arcade's ROM set (MAME's `gwing2.zip`) |
 | GLExcess (`glexcess`) | `glexcess` | GLExcess 1.0 (its source release) | free: Get the game downloads its textures and soundtrack |
+| [Gunroar](gunroar/) (`gunroar`) | `gunroar` | [M-HT/gunroar](https://github.com/M-HT/gunroar) (commit `e9637628`) with a patch from [sukoshi1507's port](https://github.com/sukoshi1507/gunroar-pinedra) | free: Get the game downloads its files from the port's release |
 | Hexen (`hexen`) | `hexen` | dsda-doom 0.25.6 (`v0.25.6`) | your copy (Heretic + Hexen: the DOS version's HEXEN.WAD) |
 | Hexen Deathkings (`deathkings`) | `hexen` | the same | your copy (comes with Hexen) |
 | Heretic (`heretic`) | `hexen` | the same | your copy, or the shareware episode: Get the demo downloads it |
@@ -53,6 +54,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 | Quake (`quake`) | `quake` | QuakeSpasm 0.97.0 (tag `quakespasm-0.97.0`) | your copy (GOG, Steam), or the shareware episode: Get the demo downloads it |
 | Quake Armagon (`armagon`) | `quake` | the same | your copy (comes with Quake on GOG and Steam) |
 | Quake Dissolution (`dissolution`) | `quake` | the same | your copy (comes with Quake) |
+| [rRootage](rrootage/) (`rrootage`) | `rrootage` | [abagames/rrootage](https://github.com/abagames/rrootage) (commit `1a4e316f`) with a patch from [sukoshi1507's port](https://github.com/sukoshi1507/rrootage-pinedra) | free: Get the game downloads its files from the port's release |
 | [Sunstreak](sunstreak/) (`sunstreak`) | `sunstreak` | [sukoshi1507's port](https://github.com/sukoshi1507/sunstreak-pinedra) 1.0.1 (commit `80bbc017`), with quickjs-ng (commit `f7a7f074`): two programs, drawn at 320 x 200 and at 640 x 360 | free: Get the game downloads both editions' files from the port's release |
 | Super Geometry Dust (`super-geometry-dust`) | `super-geometry-dust` | Turbochop's port, its release | free: comes with the port |
 | Touhou 6 (`th06`) | `th06` | kimchiman52's port, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the Windows game, version 1.02h |
