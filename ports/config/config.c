@@ -365,6 +365,10 @@ static const game GAMES[] = {
     { "undertale", "Undertale", "undertale", "run", "../gmloader/gmloader", "gmloader-next",
       { "game.droid", "data.win", "game.unx" }, { "Steam or GOG version", "Steam or GOG version", "Steam or GOG version" },
       "", "data.win (the Linux version's game.unx) and the *.ogg files beside it, from your copy", NULL, NULL },
+    /* Plants vs. Zombies, the Game of the Year Edition, through PvZ-Portable in nullptr97j's fork (ports/pvz), on
+     * Pinedra GPU's core with the OpenGL ES 2 profile (CORE_FILES): the player's own main.pak (install.c) */
+    { "pvz", "Plants vs. Zombies", "pvz", "run", "pvz", "PvZ-Portable 0.2.7 (nullptr97j's fork)",
+      { "main.pak" }, { "Game of the Year" }, "", "main.pak from your copy of the Game of the Year Edition", NULL, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/config_games.inc"
 #endif
@@ -381,6 +385,8 @@ static const struct { const char *id, *core; } CORE_NAMES[] = {
     { "ikaruga", "Ikaruga VR2" },
     /* the title is longer than the name MiSTer keeps for a core */
     { "virtuafighter4", "p_Virtua Fighter 4 FT" },
+    /* no dot in a core's name: MiSTer's files for it go by the name */
+    { "pvz", "p_Plants vs Zombies" },
     /* hust's Under Defeat: the same, its setup's [Under Defeat VR2] (from its 0.4) */
     { "underdefeat", "Under Defeat VR2" },
     /* kimchiman52's ports: their shortcuts' setname, as their setups' MiSTer.ini sections name them */
@@ -418,6 +424,7 @@ static const struct { const char *id, *core; } CORE_FILES[] = {
     { "barhop", ES2_CORE },
     { "donutdodo", ES2_CORE },
     { "undertale", ES2_CORE },
+    { "pvz", ES2_CORE },
     { "virtuatennis2", VR2_CORE },
     { "virtuafighter4", VR2_CORE },
 #ifdef PND_OVERLAY
@@ -3670,7 +3677,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa", "undertale", "barhop" };
+                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa", "undertale", "barhop", "pvz" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
             return 2;                   /* "On" */
@@ -4029,6 +4036,9 @@ static int res_ok(int g, int k)
     /* Undertale: its picture is 640 x 480, drawn as it is */
     if (!strcmp(GAMES[g].id, "undertale"))
         return !strcmp(RES[k], "640x480");
+    /* Plants vs. Zombies: a 4:3 picture made for 800 x 600; at 240 lines its small texts can't be read */
+    if (!strcmp(GAMES[g].id, "pvz"))
+        return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "800x600") || !strcmp(RES[k], "960x720");
     /* Lumines: a 4:3 picture whatever the size, drawn at it; a wider one would only have bars */
     if (!strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "720x540") || !strcmp(RES[k], "800x600")
@@ -9163,6 +9173,12 @@ static const struct { const char *id, *text; } DESCS[] = {
                    "Windows or the Linux version: data.win (game.unx) and the *.ogg files beside it. The first "
                    "start packs the music, some 20 seconds. gmcnaught's port, through gmloader-next, after "
                    "PortMaster's: github.com/gmcnaught/gmloader-next" },
+    { "pvz", "PopCap's tower defence game of 2009: plants in the front garden, on the pool and on the roof keep the "
+             "zombies out of the house, through fifty levels, minigames, puzzles and the Zen Garden. The left stick or "
+             "D-pad moves the cursor, B clicks and plants, A takes the shovel, L and R choose a seed packet, Y hits "
+             "with the hammer and pulls the slot machine's lever, Start opens the menu, Select pauses. A mouse works "
+             "too. It needs main.pak from your own copy of the Game of the Year Edition. Through PvZ-Portable, "
+             "in nullptr97j's fork: https://github.com/nullptr97j/PvZ-PortMaster" },
     /* gibletto's ports (0.21.0) */
     { "mvc2", "Capcom's 2000 tag-team fighter for the NAOMI arcade board: 56 heroes from Marvel's comics and "
               "Capcom's games, three a side, with assists. gibletto's byte-matching decompilation, ported to the "
