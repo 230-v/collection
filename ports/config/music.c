@@ -690,6 +690,31 @@ static const adx_name ADX_CVS2[] = {
     { "ADX_DM01", "Story 1" }, { "ADX_DM02", "Story 2" }, { "ADX_NEWS", "News" }, { "ADX_NOIS", "Win screen noise" },
     { NULL, NULL },
 };
+/* Capcom vs. SNK Pro's (its Japanese disc, T-1247M): the names its own options menu shows for them (Sound test), in its
+ * order, the older games' versions of the stages' pieces after the new ones; the last three, which it doesn't list, by
+ * where the game plays them */
+static const adx_name ADX_CVSPRO[] = {
+    { "ADX_0000", "Ryu's stage: fist explosion" }, { "ADX_0100", "Sagat's stage: naked blow" },
+    { "ADX_0200", "Final Fight stage: needle" }, { "ADX_0300", "Capcom stage: keep my fire" },
+    { "ADX_0A00", "Osaka stage: o-s-a-k-a" }, { "ADX_0500", "Terry's stage: higher and higher" },
+    { "ADX_0600", "Pao Pao Cafe: sonic party" }, { "ADX_0700", "Sakazaki's stage: scrap beats" },
+    { "ADX_0800", "SNK stage: B.B" }, { "ADX_0400", "Vega's stage: sign" },
+    { "ADX_0900", "Geese's stage: vigor force" }, { "ADX_0C00", "Morrigan's stage: deserted chateau remix" },
+    { "ADX_0B00", "Nakoruru's stage: silent hill" }, { "ADX_0D00", "Gouki's stage: worth of my fist" },
+    { "ADX_1F00", "Ayutthaya ruins: S.F.2 Ryu's stage remix" }, { "ADX_0E00", "Final round: to the limit" },
+    { "ADX_0F00", "Hurry up!" }, { "ADX_1000", "Opening: future legend" }, { "ADX_1100", "Player select 1" },
+    { "ADX_1200", "Player select 2" }, { "ADX_1300", "Win" }, { "ADX_1400", "Ending 1" }, { "ADX_1500", "Ending 2" },
+    { "ADX_1700", "Staff roll" }, { "ADX_1800", "Ranking" }, { "ADX_1900", "Continue" }, { "ADX_1A00", "Game over" },
+    { "ADX_1B00", "Capcom logo" }, { "ADX_1C00", "Name entry" }, { "ADX_1D00", "Menu 1" }, { "ADX_1E00", "Menu 2" },
+    { "ADX_0001", "Ryu's stage, from S.F.2" }, { "ADX_0101", "Sagat's stage, from S.F.2" },
+    { "ADX_0201", "Final Fight stage, from Final Fight" }, { "ADX_0301", "Capcom stage, S.F.2's opening" },
+    { "ADX_0501", "Terry's stage, from Garou Densetsu Special" }, { "ADX_0601", "Pao Pao Cafe, from Garou Densetsu" },
+    { "ADX_0701", "Sakazaki's stage, from Ryuuko no Ken" }, { "ADX_0801", "SNK stage, from K.O.F. '94" },
+    { "ADX_0401", "Vega's stage, from S.F.2" }, { "ADX_0901", "Geese's stage, from Garou Densetsu" },
+    { "ADX_0C01", "Morrigan's stage, from Vampire" }, { "ADX_0B01", "Nakoruru's stage, from Samurai Spirits" },
+    { "ADX_0D01", "Gouki's stage, from S.S.F.2X" }, { "ADX_0302", "Capcom stage's demo" },
+    { "ADX_2100", "Network: rank up" }, { "ADX_2200", "Network: rank down" }, { NULL, NULL },
+};
 
 typedef struct {
     gd *g;
@@ -705,9 +730,6 @@ static void adx_found(const char *name, const gd_file *f, void *ctx)
     if (gd_read(s->g, f, 0, h, sizeof h) != sizeof h || h[0] != 0x80 || h[1] != 0 || h[4] != 3 || h[5] != 18 ||
         h[6] != 4 || (h[7] != 1 && h[7] != 2))
         return;
-    item *it = push(s->L);
-    if (!it)
-        return;
     char base[64];
     snprintf(base, sizeof base, "%s", name);
     char *dot = strrchr(base, '.');
@@ -718,6 +740,11 @@ static void adx_found(const char *name, const gd_file *f, void *ctx)
         nn++;
     for (k = 0; k < nn && strcasecmp(base, s->names[k].file); k++)
         ;
+    if (k == nn && s->names == ADX_CVSPRO)
+        return;                         /* the announcer's lines (ADX_VO00 and on), two pieces the game never plays */
+    item *it = push(s->L);
+    if (!it)
+        return;
     snprintf(it->t.label, sizeof it->t.label, "%s", k < nn ? s->names[k].label : base);
     snprintf(it->key, sizeof it->key, "%03d %s", k, base);
     snprintf(it->nm, sizeof it->nm, "%s", base);
@@ -741,7 +768,7 @@ static void scan_adx(const char *disc, const char *id, ilist *L)
     if (!g)
         return;
     int first = L->n;
-    adxscan s = { g, disc, L, !strcmp(id, "cvs2") ? ADX_CVS2 : ADX_MVC2 };
+    adxscan s = { g, disc, L, !strcmp(id, "cvs2") ? ADX_CVS2 : !strcmp(id, "cvspro") ? ADX_CVSPRO : ADX_MVC2 };
     gd_each(g, "", "ADX_*.BIN", adx_found, &s);
     gd_each(g, "", "*.ADX", adx_found, &s);
     gd_close(g);
@@ -1223,6 +1250,7 @@ static const struct { const char *id, *src; } SRC[] = {
     /* gibletto's ports (0.21.0): the Dreamcast disc's ADX files, in games/mvc2/disc */
     { "mvc2", "a disc" },
     { "cvs2", "a disc" },
+    { "cvspro", "a disc" },
     /* GLExcess (0.25.0): its original soundtrack, the MP3s of glexcess.com's full tracks in the data
      * folder's music/, where the demo plays them (ports/glexcess) */
     { "glexcess", "d music" },
