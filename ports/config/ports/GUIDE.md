@@ -172,8 +172,9 @@ common name needs more: `in`, the folder it lies in, or `beside`, a file next to
 The size is enough in most cases. The others read the file, so they don't take one that is still inside a setup file
 or a `.7z`.
 
-`install_code.inc` is the exception: a normal new title is data only. Only `cursedcastilla`, `cvs2` and `cvspro`
-have one. If none of the keys above can tell the right file, explain why in the pull request that adds the code.
+`install_code.inc` is the exception: a normal new title is data only. Only `cursedcastilla`, `cvs2`,
+`cvspro` and `pvz` have one. If none of the keys above can tell the right file, explain why in the pull request that adds
+the code.
 
 **Where it goes.** `target-folder` is a folder in the data folder. The SD card doesn't tell `A` from `a`, but a USB drive may: give
 the name the way the program opens it, with `case`, or with `target`, its new name, where it is mixed.
