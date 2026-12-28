@@ -65,6 +65,6 @@ are not used. The scores (noiz2sa.prf) are beside the files.
 | Pause | Start or Select | P |
 | Leave | MiSTer's menu | Esc |
 
-**Resolution** is 640 x 480 without a setting. **Vertical sync** is on by default. **Show FPS** is the driver's
-counter. The Music Player is not supported: the music lies in one folder with the sound effects. The picture is drawn
+**Resolution** offers 640 x 480, the size the picture is drawn at, and 240p for a 15 kHz CRT. **Vertical sync** is on
+by default. **Show FPS** is the driver's counter. The Music Player is not supported: the music lies in one folder with the sound effects. The picture is drawn
 by the processor: 59 to 60 a second at level 10, at 800 MHz and at 1000 MHz.

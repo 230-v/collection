@@ -3994,6 +3994,9 @@ static int res_ok(int g, int k)
     /* Cursed Castilla: the same (its world is 288 x 216 too) */
     if (!strcmp(GAMES[g].id, "cursedcastilla"))
         return !strcmp(RES[k], "640x480");
+    /* Noiz2sa: the processor draws its picture at 640 x 480 whatever the setting */
+    if (!strcmp(GAMES[g].id, "noiz2sa"))
+        return !strcmp(RES[k], "640x480");
     /* Donut Dodo and Cash Cow DX: their 320 x 240 picture enlarged in whole steps, twice and three times */
     if (!strcmp(GAMES[g].id, "donutdodo") || !strcmp(GAMES[g].id, "cashcowdx"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "960x720");
