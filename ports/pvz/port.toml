@@ -38,7 +38,7 @@ editions = [{ edition = "Game of the Year", file = "main.pak" }]
 source = "copy-only"
 prerequisites = """
 Plants vs. Zombies needs your own copy of the Game of the Year Edition, from Steam for example. The main.pak of the
-game's first edition or of another game is not taken and stays in the install folder.
+game's first edition or of another game is not taken and stays where it is.
 """
 prerequisites-short = "main.pak from the installed game's folder (Steam: 45,453,180 bytes), by itself or with the folder"
 
@@ -82,14 +82,15 @@ guide-entry = """
 guide = """
 Plants vs. Zombies needs `main.pak` from your own copy of the Game of the Year
 Edition, for example Steam's: copy the file from the installed game's folder
-into the install folder. The game's first edition does not work. The left stick
-or the D-pad moves the cursor, from square to square on the lawn. B clicks and
-plants, A takes the shovel, L and R choose a seed packet, and Y hits with the
-hammer and pulls the slot machine's lever. Start opens the menu and Select
-pauses. A mouse works too. The game loads for some 20 seconds. The level is saved
-when you leave through the OSD's Quit to Pinedra Collection, and the game offers
-to continue it. 640 x 480 is the smallest size its texts can be read at.
-PvZ-Portable: https://github.com/wszqkzqk/PvZ-Portable, the fork:
+into the install folder or to the top of a USB drive. The game's first edition
+does not work. The left stick or the D-pad moves the cursor, from square to
+square on the lawn. B clicks and plants, A takes the shovel, L and R choose a
+seed packet, and Y hits with the hammer and pulls the slot machine's lever.
+Start opens the menu and Select pauses. A mouse works too. The game loads for
+some 20 seconds. The level is saved when you leave through the OSD's Quit to
+Pinedra Collection, and the game offers to continue it. 640 x 480 is the
+smallest size its texts can be read at. PvZ-Portable:
+https://github.com/wszqkzqk/PvZ-Portable, the fork:
 https://github.com/nullptr97j/PvZ-PortMaster
 """
 

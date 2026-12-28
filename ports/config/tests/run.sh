@@ -3,7 +3,8 @@
 # the Resolution's offers (hztest, restest), GitHub's answers for a latest release (ghreltest), the background
 # check's reading of /proc (bgtest), the fade bands' cuts (fadetest), the dates that bring a theme (seasontest), a
 # screen on its side (turntest), the add-on lists (addons_test), the titles' own tests (ports/NAME/*_test.sh: their
-# install rules), the pins, the daemon's and the engine script's parts, what tools/titles.py makes (titles), the
+# install rules), game files on a USB drive (usb_install), the pins, the daemon's and the engine
+# script's parts, what tools/titles.py makes (titles), the
 # pictures (artfmt, scaletest, with STB=DIR's stb_image.h and stb_image_write.h, else a checkout at build.sh's pin,
 # which needs git), a Godot game's music (godottest, with stb too: its stb_vorbis.c decodes the Ogg file made, where
 # STB has one). Status 0 when every test passes. A test by itself: tools/titles.py first, then the test.
@@ -42,6 +43,8 @@ for t in ../*/*_test.sh; do
     n=${n%_test.sh}
     run "${n/\//_}" bash "$t"
 done
+run usb_install bash tests/usb_install.sh
+run proxy bash tests/proxy.sh
 run pilotwings64_display sh ../pilotwings64/test-display.sh
 run pinned bash tests/pinned.sh
 run sgd_storage bash tests/sgd_storage.sh
@@ -54,6 +57,7 @@ run position bash tests/position.sh
 run osd_lines bash tests/osd_lines.sh
 run gpu_trial bash tests/gpu_trial.sh
 run start_failed bash tests/start_failed.sh
+run right_core bash tests/right_core.sh
 run shots bash tests/shots.sh
 run engine_db bash tests/engine_db.sh
 run self_update bash tests/self_update.sh

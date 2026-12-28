@@ -5220,6 +5220,7 @@ static void art_frame(void)
 /* "Install game files" (install.c) */
 static int can_inst[NGAMES];        /* rules, the engine there, the full game not (nothing or a demo), or
                                      * the full game without its music, or without its add-ons (0.19.0) */
+static int found_usb[NGAMES];       /* ... some of them on a USB drive */
 static int found_inst[NGAMES];      /* the install folder holds the game's files */
 static int vr2_stray[NGAMES];       /* ... of a game whose versions are all there (install_state) */
 static int addon_inst[NGAMES];      /* the full game there, and add-ons for it in the install folder that
@@ -5377,7 +5378,7 @@ static const char *main_other(int g)
         snprintf(t, sizeof t, "The %s version is installed.", have[0]);
     else
         snprintf(t, sizeof t, "The %s and %s versions are installed.", have[0], have[1]);
-    snprintf(t + strlen(t), sizeof t - strlen(t), "%s Put the files into the install folder, then check again.", miss);
+    snprintf(t + strlen(t), sizeof t - strlen(t), "%s Put the files into the install folder or at the top of a USB drive, then check again.", miss);
     return t;
 }
 
@@ -5420,12 +5421,13 @@ static void install_state(void)
          * alone, no install folder */
         can_inst[g] = (install_known(GAMES[g].id) || install_demo(GAMES[g].id, NULL) || ext_game(g)) && engine_ok(g) &&
                       (gs[g].data < 0 || partial(g) || music_missing(g) || main_more(g) || vr2_more(g));
-        found_inst[g] = 0;
+        found_inst[g] = found_usb[g] = 0;
         addon_inst[g] = 0;
         if (can_inst[g] && install_known(GAMES[g].id)) {
             inst_plan p;
             install_scan(root, GAMES[g].id, GAMES[g].dir, &p);
             found_inst[g] = p.complete && (p.nfiles > 0 || *p.ps1_image);
+            found_usb[g] = p.usb > 0;
             install_free(&p);
         } else if (gs[g].data == 0 && engine_ok(g) && install_addons(GAMES[g].id)) {
             /* the full game installed before its add-ons were taken (before 0.19.0): GOG's setup file
@@ -9146,10 +9148,10 @@ static void game_buttons(int g, float x, float y, float w, float a, float dt)
             snprintf(help, sizeof help, "Install from GOG (about %d MB), or add optional USA PlayStation movies, music and loading screens (about %d MB total).",
                      INST_OPENLARA_PC_MB, INST_OPENLARA_HYBRID_MB);
         else if (kind == 1 && size_about(sz, sizeof sz, GAMES[g].id))
-            snprintf(help, sizeof help, "Installs its files (about %s) from the install folder, or shows how to get "
+            snprintf(help, sizeof help, "Installs its files (about %s) from the install folder or a USB drive, or shows how to get "
                 "them.", sz);
         else if (kind == 1)
-            snprintf(help, sizeof help, "Installs its files from the install folder, or shows how to get them.");
+            snprintf(help, sizeof help, "Installs its files from the install folder or a USB drive, or shows how to get them.");
         else if (gs[g].installed && gs[g].data >= 0)
             snprintf(help, sizeof help, "Needs %s's full game.", GAMES[base_of(g)].name);
         else
@@ -9208,7 +9210,8 @@ static float game_head(int g, float x, float y, float iw, float a, int *two_out)
     else if (!gs[g].installed && !gs[g].avail)
         snprintf(line, sizeof line, "Engine data missing: %s/%s", GAMES[g].dir, GAMES[g].engine);
     else if (gs[g].data < 0 && can_inst[g])
-        snprintf(line, sizeof line, "Data: %s", found_inst[g] ? "in the install folder, ready to install" : "missing");
+        snprintf(line, sizeof line, "Data: %s", !found_inst[g] ? "missing" : found_usb[g] ? "on a USB drive, ready to install"
+                 : "in the install folder, ready to install");
     else if (gs[g].data < 0)
         snprintf(line, sizeof line, "Data missing: put %s into %s", GAMES[g].needs, gdata[g]);
     else if (!base_ok(g))
@@ -9384,6 +9387,9 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     else if (res && !strcmp(GAMES[g].id, "sunstreak"))
         snprintf(help, sizeof help, "640 x 480 is the game's 4:3 picture, drawn at 320 x 200 (works on 15 kHz CRTs). "
                  "640 x 360 is its 16:9 picture, drawn at that size. 640 x 480 unless set here.");
+    else if (res && (!strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2")))
+        snprintf(help, sizeof help, "The game's picture is 16:9: 640 x 360 and 960 x 540 are all picture. 640 x 480 has "
+                 "bars above and below (works on 15 kHz CRTs). 640 x 480 unless set here.");
     else if (res && gsz[g].game)
         snprintf(help, sizeof help, "Stored in the game's own config (%s). Changing it in the game's own menu works "
                  "too.", strrchr(f, '/') ? strrchr(f, '/') + 1 : f);
@@ -9413,19 +9419,19 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
                      b > 0 ? " (" : "", b > 0 ? bt : "", b > 0 ? ")" : "");
     }
     else if (row == ri2 && addon_inst[g])
-        snprintf(help, sizeof help, "Add-ons for this game are in the install folder (from DOOM + DOOM II). Install puts "
+        snprintf(help, sizeof help, "Add-ons for this game are ready to install (from DOOM + DOOM II). Install puts "
                  "them where Selected Add-on finds them.");
     else if (row == ri2 && (main_game(g) || vr2_two(g) >= 0))
-        snprintf(help, sizeof help, "Another version's files: install them from the install folder, or see what "
+        snprintf(help, sizeof help, "Another version's files: install them from the install folder or a USB drive, or see what "
                  "they are.");
     else if (row == ri2 && music_missing(g))
-        snprintf(help, sizeof help, "The game's music: from the install folder (the files, or a CD image Pinedra Collection "
+        snprintf(help, sizeof help, "The game's music: from the install folder or a USB drive (the files, or a CD image Pinedra Collection "
                  "rips), or how to get it.");
     else if (row == ri2 && size_about(sz, sizeof sz, GAMES[g].id))
-        snprintf(help, sizeof help, "The full game (about %s on the card): install it from the install folder, or "
+        snprintf(help, sizeof help, "The full game (about %s on the card): install it from the install folder or a USB drive, or "
                  "see how to get it.", sz);
     else if (row == ri2)
-        snprintf(help, sizeof help, "The full game: install it from the install folder, or see how to get it.");
+        snprintf(help, sizeof help, "The full game: install it from the install folder or a USB drive, or see how to get it.");
     else if (set_at(g, row) == SET_HZ && atoi(SETTINGS[SET_HZ].val[setv[g][SET_HZ]]) >= 70 && gsz[g].w > 960)
         /* from 70 on the HDMI transmitter doubles 960 pixels a line (driver 0.5.12) */
         snprintf(help, sizeof help, "From 70 fps up, HDMI output is 960 pixels wide (each pixel doubled): wider "
@@ -9874,7 +9880,7 @@ static void install_dialog(float dt)
         dlg_rescan = 0;
         dlg_look();                     /* (dlg_row stays: the row keeps the focus) */
     }
-    static const char ps1_option[] = "Optional: put a USA Tomb Raider PlayStation CHD or CUE/BIN beside the GOG setup in the install folder for its movies, music and loading screens.";
+    static const char ps1_option[] = "Optional: put a USA Tomb Raider PlayStation CHD or CUE/BIN beside the GOG setup (install folder or USB drive) for its movies, music and loading screens.";
     int g = dlg, st = atomic_load(&iprog.state);
     /* the game's files are there and its program is being installed, or asked about (ini_dialog), or it failed; the
      * frame in which the files' install has just ended is part of it */
@@ -9944,7 +9950,7 @@ static void install_dialog(float dt)
         return;
     }
     if (st == 0 && dlg_wait) {
-        ui_text(F_BODY, px, cy0, "Checking the install folder ...", C(P_TEXT, a), 0);
+        ui_text(F_BODY, px, cy0, "Looking for the game's files ...", C(P_TEXT, a), 0);
         return;
     }
     if (st == 0 && dlg_ps1_launch && !ps1_media_in_plan(&plan)) {
@@ -10068,9 +10074,11 @@ static void install_dialog(float dt)
         yy += lh * 1.15f;
         if (plan.ninst) {
             const char *b = strrchr(plan.inst[0], '/');
-            snprintf(t, sizeof t, "From %s%s", b ? b + 1 : plan.inst[0], plan.ninst > 1 ? " and others" : "");
+            snprintf(t, sizeof t, "From %s%s%s", b ? b + 1 : plan.inst[0], plan.ninst > 1 ? " and others" : "",
+                     install_on_usb(plan.inst[0]) ? ", on a USB drive" : "");
         } else {
-            snprintf(t, sizeof t, "From the install folder");
+            snprintf(t, sizeof t, "From %s", !plan.usb ? "the install folder" : plan.usb == plan.nfiles ? "a USB drive"
+                     : "the install folder and a USB drive");
         }
         yy += ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.9f * a), iw);
         snprintf(t, sizeof t, "To %s", gdata[g]);
@@ -10089,7 +10097,7 @@ static void install_dialog(float dt)
         }
         if (openlara) {
             if (plan.ps1_multiple)
-                yy += ui_text_wrap(F_SMALL, px, yy, "Leave one verified Tomb Raider disc image in the install folder.", C(P_ACCENT, a), iw);
+                yy += ui_text_wrap(F_SMALL, px, yy, "Leave one verified Tomb Raider disc image in the install folder or on the USB drive.", C(P_ACCENT, a), iw);
             else if (*ps1_name) {
                 snprintf(t, sizeof t, "About %d MB installed with PlayStation media.", INST_OPENLARA_HYBRID_MB);
                 yy += ui_text_wrap(F_SMALL, px, yy, t, C(P_TEXT, 0.8f * a), iw);
@@ -10105,7 +10113,7 @@ static void install_dialog(float dt)
         }
         int bg = base_of(g);
         if (bg >= 0 && !base_ok(g) && !strstr(plan.also, GAMES[bg].name)) {
-            snprintf(t, sizeof t, "It also needs %s's full game, which isn't in the install folder.",
+            snprintf(t, sizeof t, "It also needs %s's full game, which isn't there yet.",
                      GAMES[bg].name);
             yy += ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.8f * a), iw);
         }
@@ -10130,12 +10138,22 @@ static void install_dialog(float dt)
         free_text(ft, sizeof ft, fr);
         if (*plan.ps1_image) {
             bytes_text(s2, sizeof s2, space);
-            snprintf(t, sizeof t, "Allow %s of temporary space%s. The staged PlayStation image%s will be removed after installation succeeds.",
-                     s2, ft, plan.ninst ? " and setup file" : "");
+            if (plan.usb || install_on_usb(plan.ps1_image))
+                snprintf(t, sizeof t, "Allow %s of temporary space%s. Files on a USB drive stay there, those in the card's "
+                         "install folder are removed after installation succeeds.", s2, ft);
+            else
+                snprintf(t, sizeof t, "Allow %s of temporary space%s. The staged PlayStation image%s will be removed after installation succeeds.",
+                         s2, ft, plan.ninst ? " and setup file" : "");
         } else if (plan.ninst) {
             bytes_text(s2, sizeof s2, plan.unpack);
-            snprintf(t, sizeof t, "The %s gets unpacked next to itself (%s for a moment), then deleted%s%s",
+            if (plan.usb)
+                snprintf(t, sizeof t, "The %s gets unpacked on the card (%s for a moment). What is on the USB drive stays "
+                         "there%s%s", plan_7z() ? "archive" : "setup file", s2, ft, low ? ": not enough." : ".");
+            else
+                snprintf(t, sizeof t, "The %s gets unpacked next to itself (%s for a moment), then deleted%s%s",
                      plan_7z() ? "archive" : "setup file", s2, ft, low ? ": not enough." : ".");
+        } else if (plan.usb) {
+            snprintf(t, sizeof t, "The files on the USB drive get copied and stay there.");
         } else {
             snprintf(t, sizeof t, "The files get moved out of the install folder, so there's no second copy on the "
                 "card%s.", ft);

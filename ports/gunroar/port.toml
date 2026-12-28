@@ -48,6 +48,12 @@ do = "place-folder"
 folder = "pinedra/gunroar/data"
 size = 4971940
 
+# Gunroar: up to 1280 x 720. From 1280 x 1024 on it ran at 30 to 38 frames a second
+[game.settings]
+sizes = [
+  "480x360", "640x360", "640x480", "720x540", "800x600", "960x540", "960x720", "1024x768", "1280x720",
+]
+
 # Gunroar: its name as the title screen shows it, white on black
 [[game.artwork.picture]]
 [[game.artwork.picture.layer]]

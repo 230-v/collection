@@ -33,7 +33,7 @@ editions = [
 ]
 
 # Lumines and Lumines II (ports/lumines, ports/lumines2): the image of the player's own PSP disc whatever its name,
-# taken only when the disc says that it is the US release (psp_disc): another game's image stays in the install folder
+# taken only when the disc says that it is the US release (psp_disc): another game's image stays where it is
 [game.install]
 source = "copy-only"
 prerequisites = "Lumines needs the image of your own PSP disc, the US release of Lumines: Puzzle Fusion (ULUS10002)."
@@ -54,9 +54,10 @@ do = "place-files"
 
 # no Textures row
 #
-# Lumines: a 4:3 picture whatever the size, drawn at it; a wider one would only have bars
+# Lumines: the PSP's picture, 480 x 272, as large as it fits into the size; 16:9 sizes have no bars. 640 x 480 has them
+# above and below, for 15 kHz CRTs; a larger 4:3 one would only draw more of them
 [game.settings]
-sizes = ["640x480", "720x540", "800x600", "960x720"]
+sizes = ["640x480", "640x360", "960x540"]
 paced = true
 vsync = "game"
 row = "none"
@@ -83,13 +84,12 @@ guide = """
 Lumines and Lumines II are Tourniquet's ports of Q Entertainment's PSP games.
 Each needs the image of your own disc, as `.iso` or `.cso`, whatever its name:
 the US releases of Lumines: Puzzle Fusion (ULUS10002) and of Lumines II
-(ULUS10183). Other releases do not work and stay in the install folder. The
-programs are downloaded when you install a game, so the MiSTer has to be online
-for it. The OSD has a page, Unlocks, that gives all skins, stages and
-characters, and another, Lock everything again, that takes them back. In
-Lumines II save with Start in the game's main menu to keep them. To leave, open
-the OSD and choose Quit to Pinedra Collection.
-https://gitlab.com/DecompRecomp/lumines-recomp
+(ULUS10183). Other releases do not work and stay where they are. The programs
+are downloaded when you install a game, so the MiSTer has to be online for it.
+The OSD has a page, Unlocks, that gives all skins, stages and characters, and
+another, Lock everything again, that takes them back. In Lumines II save with
+Start in the game's main menu to keep them. To leave, open the OSD and choose
+Quit to Pinedra Collection. https://gitlab.com/DecompRecomp/lumines-recomp
 """
 
 [[documents.notice]]
