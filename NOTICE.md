@@ -20,7 +20,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Duke Nukem 3D | EDuke32 | voidpoint.io/terminx/eduke32 | GPL 2, and the Build engine's licence (BUILDLIC.TXT, Ken Silverman: free copies only) |
 | Tomb Raider | OpenLara | github.com/XProger/OpenLara | BSD 2-Clause |
 | Abuse | Abuse 1.0.9 | github.com/metinc/abuse | Mixed per upstream COPYING, including GPL 2 or later, WTFPL and public domain code. toml11 under MIT. |
-| Maldita Castilla, Cursed Castilla, Undertale | gmloader-next | github.com/gmcnaught/gmloader-next | GPL 2. GameMaker's Android runner beside it comes from PortMaster's port of Cursed Castilla (github.com/PortsMaster/PortMaster-New), as it distributes it. Undertale's runner comes from PortMaster's port of Undertale, the same way |
+| Maldita Castilla, Cursed Castilla, Undertale, Bar Hop | gmloader-next, with JeodC's OpenSL ES layer from Ganimoth's gmloader-next | github.com/gmcnaught/gmloader-next, github.com/Ganimoth/gmloader-next | GPL 2; Khronos' OpenSL ES headers: MIT-style. GameMaker's Android runner beside it comes from PortMaster's port of Cursed Castilla (github.com/PortsMaster/PortMaster-New), as it distributes it; Undertale's comes from PortMaster's port of Undertale, the same way; Bar Hop's comes with the game's download |
 | Cursed Castilla's data patch | xdelta 3.0.11, and PortMaster's patch.xdelta | github.com/jmacd/xdelta, github.com/PortsMaster/PortMaster-New | xdelta: GPL 2, its liblzma: public domain. The patch as PortMaster distributes it |
 | Donut Dodo | Godot 3.5.2 with FRT 2.1.0 | github.com/godotengine/godot, github.com/efornara/frt | MIT |
 | Cash Cow DX | Godot 4.3 with gmcnaught's port | github.com/godotengine/godot, github.com/gmcnaught/cash.cow.dx-mister | MIT (Godot, and the port's code here: `ports/cashcowdx/LICENSE`); GPL 3 (the port's script patches, which `build.sh` downloads) |
@@ -68,7 +68,7 @@ The Pinedra SPEC VR2 core, which Crazy Taxi's two versions, Giga Wing 2, Zero Gu
 repository releases it (github.com/pinedra-collection/pinedra-gpu-spec-vr2, the core file pinned by SHA-256 in
 `ports/vr2core`), under that repository's terms.
 
-Pinedra GPU's core with the OpenGL ES 2 profile, which Abuse, Maldita Castilla, Cursed Castilla, Donut Dodo and Undertale run on, comes
+Pinedra GPU's core with the OpenGL ES 2 profile, which Abuse, Maldita Castilla, Cursed Castilla, Donut Dodo, Undertale and Bar Hop run on, comes
 with its driver as a release of its own (pinned by SHA-256 in `ports/es2core`): the core under GPL 3, the driver under
 LGPL 3, Mesa 21.3.9 around it mostly under MIT. Source: github.com/catallo/pinedra-gpu.
 
@@ -111,6 +111,8 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
   checked by SHA-256.
 - **Noiz2sa's files** (its pictures, music, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's
   release on GitHub, checked by SHA-256.
+- **Bar Hop** (free, Hypnotic Owl's) with GameMaker's Android runner, YoYo Games', and a picture of the game, from
+  PortMaster's port on GitHub, which has the author's permission to pass the game on. The game is checked by SHA-256.
 - **Sunstreak's files** (its rules, pictures, music and sounds), from its author's release on GitHub, checked by
   SHA-256. MIT, as the port.
 Commercial game data is never included or downloaded: it comes from the player's own copy.
