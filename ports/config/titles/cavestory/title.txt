@@ -1,4 +1,0 @@
-order=80
-core=p_Cave Story|cavestory|run
-programs=nxengine-evo
-get_game=Cave Story

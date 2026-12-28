@@ -1,4 +1,0 @@
-order=270
-core=p_Crazy Taxi|crazytaxi|run|pinedra/vr2core/Pinedra SPEC VR2
-programs=crzytaxi crazytaxi-dc
-no_music=the arcade version of Crazy Taxi

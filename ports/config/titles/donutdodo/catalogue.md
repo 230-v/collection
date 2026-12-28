@@ -1,1 +1,0 @@
-| [Donut Dodo](donutdodo/) (`donutdodo`) | `donutdodo` | Godot 3.5.2 with FRT 2.1.0, [gmcnaught's port](https://github.com/gmcnaught/donut.dodo-mister); on the ES2 profile's core | your copy of the RetroPie Edition (itch.io): `DonutDodo.pck`, one version (SHA-256 in `config/install.c`) |

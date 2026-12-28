@@ -1,1 +1,0 @@
-    { "cursedcastilla", "gm game.droid" },

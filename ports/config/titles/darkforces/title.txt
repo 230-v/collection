@@ -1,3 +1,0 @@
-order=260
-core=p_Dark Forces|darkforces|run
-programs=darkforces-mister

@@ -1,1 +1,0 @@
-| [Sunstreak](sunstreak/) (`sunstreak`) | `sunstreak` | [sukoshi1507's port](https://github.com/sukoshi1507/sunstreak-pinedra) 1.0.1 (commit `c38d44a8`), with quickjs-ng (commit `f7a7f074`): two programs, drawn at 320 x 200 and at 640 x 360 | free: Get the game downloads both editions' files from the port's release |

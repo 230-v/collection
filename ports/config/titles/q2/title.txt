@@ -1,5 +1,0 @@
-order=20
-core=p_Quake II|q2|run
-core=p_Q2 Reckoning|q2|reckoning
-core=p_Q2 Ground Zero|q2|groundzero
-programs=quake2

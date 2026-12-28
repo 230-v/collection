@@ -1,4 +1,0 @@
-order=240
-core=p_Lumines|lumines|run
-programs=lumines
-no_music=Lumines

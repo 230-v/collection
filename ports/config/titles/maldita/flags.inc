@@ -1,1 +1,0 @@
-    { "maldita", GF_PACED },

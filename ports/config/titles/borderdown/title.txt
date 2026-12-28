@@ -1,3 +1,0 @@
-order=320
-core=p_Border Down|borderdown|run|pinedra/vr2core/Pinedra SPEC VR2
-programs=borderdown-vr2 borderdown-naomi-vr2

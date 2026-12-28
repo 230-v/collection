@@ -1,3 +1,0 @@
-order=180
-core=p_Abuse|abuse|run
-get_game=Abuse

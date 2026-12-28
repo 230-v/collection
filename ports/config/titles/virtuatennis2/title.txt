@@ -1,4 +1,0 @@
-order=330
-core=p_Virtua Tennis 2|virtuatennis2|run|pinedra/vr2core/Pinedra SPEC VR2
-programs=vt2
-no_music=Virtua Tennis 2

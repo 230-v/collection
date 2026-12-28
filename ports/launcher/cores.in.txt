@@ -11,7 +11,7 @@
 # shared.txt).
 # "#program NAME": the file name of a title's program, which the daemon makes executable and by which the installer
 # sees that a game runs.
-# This file is made by tools/titles.sh, the titles' lines from ports/config/titles/NAME/title.txt.
+# This file is made by tools/titles.py, the titles' lines from ports/NAME/port.toml.
 Pinedra Collection|config|run
 @titles@
 # Not a game: the SPEC VR2 core's own adjust program (its picture's width on a CRT), which Pinedra Collection's

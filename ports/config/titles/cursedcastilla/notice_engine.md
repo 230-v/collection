@@ -1,1 +1,0 @@
-| Cursed Castilla's data patch | xdelta 3.0.11, and PortMaster's patch.xdelta | github.com/jmacd/xdelta, github.com/PortsMaster/PortMaster-New | xdelta: GPL 2, its liblzma: public domain. The patch as PortMaster distributes it |

@@ -1,2 +1,0 @@
-order=90
-core=MVC2 Pinedra|mvc2|main

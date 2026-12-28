@@ -1,1 +1,0 @@
-    { "lumines", GF_PACED },

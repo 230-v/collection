@@ -1,4 +1,0 @@
-order=290
-core=p_Zero Gunner 2|zerogunner2|run|pinedra/vr2core/Pinedra SPEC VR2
-programs=zg2
-no_music=Zero Gunner 2

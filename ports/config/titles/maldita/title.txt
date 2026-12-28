@@ -1,5 +1,0 @@
-order=360
-core=p_Maldita Castilla|maldita|run|pinedra/es2core/Pinedra ES2
-programs=gmloader
-shared=gmloader
-get_game=Maldita Castilla

@@ -1,1 +1,0 @@
-    { "cursedcastilla", GF_PACED },

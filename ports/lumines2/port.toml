@@ -1,0 +1,68 @@
+#:schema ../config/ports/port.schema.json
+id = "lumines2"
+programs = ["lumines2"]
+
+[port]
+authors = ["Tourniquet"]
+repo = ["https://gitlab.com/DecompRecomp/lumines-recomp"]
+installed-file = "port/lumines2"
+delivery = "download"
+
+[[game]]
+title = "Lumines II"
+platform = ["PSP"]
+developers = ["Q Entertainment"]
+publishers = ["Buena Vista Games", "Namco Bandai Games"]
+year = 2006
+blurb = """
+The 2006 sequel to Q Entertainment's puzzle game for the PSP, with music videos, missions and a sequencer. Cross
+and Circle turn a block, down drops it. The OSD's page Unlocks gives all skins, stages and characters; save with
+Start in the game's main menu. Port by Tourniquet: https://gitlab.com/DecompRecomp/lumines-recomp
+"""
+size-mb = 1140
+
+[game.data]
+missing-msg = "Your PSP disc's image (ULUS10183), .iso or .cso"
+editions = [
+  { edition = "USA", file = "lumines2.iso" },
+  { edition = "USA", file = "lumines2.cso" },
+]
+
+[game.install]
+source = "copy-only"
+prerequisites = "Lumines II needs the image of your own PSP disc, the US release (ULUS10183)."
+prerequisites-short = "the disc's image (.iso or .cso)"
+
+[[game.install.file]]
+match = "*.iso"
+target = "lumines2.iso"
+psp-disc = "ULUS-10183"
+
+[[game.install.file]]
+match = "*.cso"
+target = "lumines2.cso"
+psp-disc = "ULUS-10183"
+
+[[game.install.step]]
+do = "place-files"
+
+# no Textures row
+#
+# Lumines: a 4:3 picture whatever the size, drawn at it; a wider one would only have bars
+[game.settings]
+sizes = ["640x480", "720x540", "800x600", "960x720"]
+paced = true
+vsync = "game"
+row = "none"
+
+[game.artwork.thumbnail]
+url = "https://raw.githubusercontent.com/libretro-thumbnails/Sony_-_PlayStation_Portable/master/Named_Boxarts/Lumines%20II%20%28USA%29.png"
+fit = "cover"
+
+[game.music]
+unreadable = "Lumines II"
+
+[game.catalogue]
+linked = true
+description = "Tourniquet's port of the PSP game, its release"
+prerequisites = "your PSP disc's image, US release (ULUS10183), .iso or .cso"

@@ -234,7 +234,7 @@ static uint8_t *big_entry(FILE *f, const uint8_t *h, const char *name, size_t *n
     return r;
 }
 
-/* a title's own file format (titles/NAME/art_containers.inc), and how arc_entry knows it (art_container_dispatch.inc) */
+/* a title's own file format (ports/NAME/art_containers.inc), and how arc_entry knows it (art_container_dispatch.inc) */
 #include "gen/art_containers.inc"
 #ifdef PND_OVERLAY
 #include "overlay/art_containers.inc"

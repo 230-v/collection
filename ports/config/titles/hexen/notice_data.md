@@ -1,1 +1,0 @@
-- **Heretic**: the shareware episode.

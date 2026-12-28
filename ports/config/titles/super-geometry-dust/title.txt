@@ -1,4 +1,0 @@
-order=170
-core=p_Super Geometry Dust|super-geometry-dust|run
-programs=SuperGeometryDust-pinedra
-get_game=Super Geometry Dust

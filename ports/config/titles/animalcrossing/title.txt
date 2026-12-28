@@ -1,3 +1,0 @@
-order=150
-core=ACGC|animalcrossing|main
-no_music=Animal Crossing

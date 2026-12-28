@@ -1,3 +1,0 @@
-order=190
-core=p_Tyrian|tyrian|run
-get_game=Tyrian

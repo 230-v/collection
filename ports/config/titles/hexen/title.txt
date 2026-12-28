@@ -1,7 +1,0 @@
-order=50
-core=p_Heretic|hexen|heretic
-core=p_Hexen|hexen|run
-core=p_Hexen Deathkings|hexen|deathkings
-programs=dsda-doom
-shared=timidity
-get_demo=Heretic

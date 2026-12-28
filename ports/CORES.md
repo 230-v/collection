@@ -23,14 +23,14 @@ of its own and writes its interface level's word at 0xC0.
 
 ## What names a title's core
 
-One line of the title's own file, `ports/config/titles/NAME/title.txt`: `core=` with four fields.
+The `cores` of a game in the title's own file, `ports/NAME/port.toml`:
 
-```
-core=p_Crazy Taxi|crazytaxi|run|pinedra/vr2core/Pinedra SPEC VR2
+```toml
+cores = [{ gpu = "vr2" }]
 ```
 
-The fourth field is the core's file below `/media/fat`, without `.rbf`: a path, not a short name for a core. A title
-without it is on the shared core. `tools/titles.sh` makes three things of the line:
+`tools/titles.py` has the core's file for each `gpu` (`CORE_FILES` there), so a core none has yet takes a line there and
+one in `port.schema.json`. A game without it is on the shared core. Three things are made of it:
 
 1. **The line in `ports/launcher/cores.txt`**: the daemon loads the title with that file and runs no GPU clock trial on
    it.
@@ -153,8 +153,8 @@ video lines takes it out too.
    `VERSION` and `README.md`. Its line in `shared.txt` comes from its titles.
 2. **The title's folder** as for any title (`README.md`, "A folder"): `build.sh`, `run.sh`, `VERSION`,
    `README.md`. Its build folder is `WORKDIR/TITLE-mister`.
-3. **The core's file** as the fourth field of `core=` in the title's `title.txt`.
-4. **The rest of the title's folder in `ports/config/titles`**: the game, the description, the install rules and
+3. **The core** as the `gpu` of the game's `cores` in the title's `port.toml`.
+4. **The rest of the title's `port.toml`**: the game, the description, the install rules and
    their test, as for any title.
 5. **The page's rule**: the settings rows the title's driver honours (above, "A game's page").
 6. **`run.sh`**: source `settings.sh` for the data folder and the settings. Put the driver's libraries

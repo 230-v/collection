@@ -1,7 +1,0 @@
-    { "quake", "Quake", "quake", "run", "quakespasm", "QuakeSpasm 0.97.0",
-      { "id1/pak1.pak", "id1/pak0.pak" }, { "Full game", "Shareware episode" }, "id1",
-      "id1/pak0.pak and pak1.pak", NULL, "id1/music" },
-    { "armagon", "Quake Armagon", "quake", "armagon", "quakespasm", "QuakeSpasm 0.97.0",
-      { "hipnotic/pak0.pak" }, { "Mission pack" }, "hipnotic", "hipnotic/pak0.pak", "quake", "hipnotic/music" },
-    { "dissolution", "Quake Dissolution", "quake", "dissolution", "quakespasm", "QuakeSpasm 0.97.0",
-      { "rogue/pak0.pak" }, { "Mission pack" }, "rogue", "rogue/pak0.pak", "quake", "rogue/music" },

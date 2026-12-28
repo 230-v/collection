@@ -1,2 +1,0 @@
-order=140
-core=TH07|th07|main

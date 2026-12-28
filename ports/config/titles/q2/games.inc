@@ -1,7 +1,0 @@
-    { "q2", "Quake II", "q2", "run", "quake2", "Yamagi Quake II 8.60",
-      { "baseq2/pak0.pak", "q2demo/pak0.pak" }, { "Full game", "Demo" }, "baseq2", "baseq2/pak0.pak", NULL,
-      "music,baseq2/music" },
-    { "reckoning", "Q2 Reckoning", "q2", "reckoning", "quake2", "Yamagi Quake II 8.60",
-      { "xatrix/pak0.pak" }, { "Mission pack" }, "xatrix", "xatrix/pak0.pak", "q2", NULL },
-    { "groundzero", "Q2 Ground Zero", "q2", "groundzero", "quake2", "Yamagi Quake II 8.60",
-      { "rogue/pak0.pak" }, { "Mission pack" }, "rogue", "rogue/pak0.pak", "q2", NULL },

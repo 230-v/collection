@@ -1,3 +1,0 @@
-order=400
-core=p_Cash Cow DX|cashcowdx|run
-programs=cashcowdx

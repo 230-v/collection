@@ -1010,7 +1010,7 @@ started_as=$(self_stamp)
 newer() { [ -n "$started_as" ] && [ "$(self_stamp)" != "$started_as" ] && [ -z "$(programs)" ]; }
 
 # executable: the scripts, Pinedra Collection's programs and the engines (cores.txt's lines "#program NAME", from
-# the titles' folders: ports/config/titles); a development
+# the titles' ports/NAME/port.toml); a development
 # setup's own engines in overlay/executables beside, names separated by blanks or lines. Only where
 # the card's file system keeps the bit: on exFAT and FAT (their numbers in stat's %t) the mount gives
 # it to every file, and the walk through the folder found nothing there at every start

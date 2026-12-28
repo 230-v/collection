@@ -759,13 +759,15 @@ static int kimch_dir(const char *dir)
  * Ikaruga and Under Defeat the same way (their setups modelled on his), and kimchiman52's three */
 static int main_dir(const char *dir)
 {
-    return !strcmp(dir, "mvc2") || !strcmp(dir, "cvs2") || !strcmp(dir, "ikaruga") || !strcmp(dir, "underdefeat") ||
-           kimch_dir(dir);
+    return !strcmp(dir, "mvc2") || !strcmp(dir, "cvs2") || !strcmp(dir, "cvspro") || !strcmp(dir, "ikaruga") ||
+           !strcmp(dir, "underdefeat") || kimch_dir(dir);
 }
 static int main_game(int g) { return main_dir(GAMES[g].dir); }
 /* hust's: their releases on archive.org (source.txt's address in their item). The pinned one alone: gl_thread asks
  * nothing for them, a newer one comes with a new pin (main_older) */
 static int ia_dir(const char *dir) { return !strcmp(dir, "ikaruga") || !strcmp(dir, "underdefeat"); }
+/* gibletto's Capcom vs. SNK Pro: on his GitHub, the pinned release alone as well: gl_thread asks nothing for it */
+static int pin_dir(const char *dir) { return !strcmp(dir, "cvspro"); }
 
 /* a port its author releases with his own setup, which Pinedra Collection runs (0.29.0: Turbochop's Super
  * Geometry Dust): the package names his release (DIR/source.txt: "URL SHA256 SIZE SETUP FATVAR"), Get the
@@ -789,6 +791,8 @@ static const main_ver MAIN_VERS[] = {
     { "cvs2", "Arcade", "arcade", "roms/cvs2", "gdl-0007a.chd|snkgd_sl.bin" },
     { "cvs2", "Arcade USA", "arcade-0008", "roms/cvs2", "gdl-0008.chd|snkgd_sl_0008.bin" },
     { "cvs2", "Dreamcast", "dc", "disc", "1st_read.bin|*.chd|*.gdi|*.cue|*.iso" },
+    { "cvspro", "Arcade", "arcade", "roms/cvs", "gdl-0004.chd|snkgd_sl.bin" },
+    { "cvspro", "Dreamcast", "dc", "disc", "1st_read.bin|*.chd|*.gdi|*.cue|*.iso" },
     /* Ikaruga: MAME's set (the GD-ROM; its first start unpacks it into data/ beside roms/, after which
      * the GD-ROM is no longer needed: games/ikaruga/ikaruga-pinedra) */
     { "ikaruga", "Arcade", "arcade", "roms/ikaruga", "gdl-0010.chd" },
@@ -2793,7 +2797,7 @@ static const setting SETTINGS[] = {
      * Defeat's their OSD's line of the same name (bios_path) */
     { "NAOMI BIOS", "naomi_bios", "Starts through the arcade board's BIOS (from the game's zip or naomi.zip). Test "
       "during its logo opens the system menu.", 2, 0, { "Off", "On" }, { "0", "1" } },
-    /* the rows of one title each (titles/NAME/settings.inc): SETTING(its SET_ name, the row) */
+    /* the rows of one title each (setting in ports/NAME/port.toml): SETTING(its SET_ name, the row) */
 #define SETTING(id, ...) { __VA_ARGS__ },
 #include "gen/settings.inc"
 #undef SETTING
@@ -2851,6 +2855,7 @@ static int pw_rows(int g, int *rows)
     } else {
         rows[n++] = SET_PW_PRESET;
         rows[n++] = SET_PW_RATE;
+        rows[n++] = SET_PW_FILTER;
         if (setv[g][SET_PW_PRESET]) {
             rows[n++] = SET_PW_ASPECT;
             rows[n++] = SET_PW_PANEL;
@@ -3336,12 +3341,9 @@ static int fps_default(int g)
  * is not entered here. settings.sh has the same list for a game Config never saved (tests/title_lists.sh compares them) */
 static int vsync_default(int g)
 {
-    static const char *game[] = { "quake", "armagon", "dissolution", "q2", "reckoning", "groundzero", "q3",
-                                 "teamarena", "cavestory", "mvc2", "cvs2", "ikaruga", "underdefeat", "th06",
-                                 "th07", "animalcrossing", "glexcess", "abuse", "tyrian", "mdk", "pilotwings64",
-                                 "lumines", "lumines2", "darkforces", "crazytaxi", "gigawing2", "zerogunner2",
-                                 "kofneowave", "chaosfield", "borderdown", "virtuatennis2", "virtuafighter4",
-                                 "powerstone2" };
+    static const char *game[] = {
+#include "gen/vsync_game.inc"
+    };
     for (size_t i = 0; i < sizeof game / sizeof game[0]; i++)
         if (!strcmp(GAMES[g].id, game[i]))
             return 0;                   /* "Game's choice" */
@@ -3643,7 +3645,7 @@ static void osd_settle(unsigned held)
     osd_files(1);
 }
 
-/* what holds for some titles alone (titles/NAME/flags.inc) */
+/* what holds for some titles alone (low-resolution, paced in ports/NAME/port.toml) */
 enum { GF_OWN_240 = 1,                  /* its own picture has 240 lines or fewer (own_240) */
        GF_PACED = 2 };                  /* its logic takes one step a picture (paced_game) */
 static int game_flag(int g, int flag)
@@ -3681,7 +3683,7 @@ static gsize gsz[NGAMES];
 static void game_dir(int g, char *p, size_t n) { snprintf(p, n, "%.511s", gdata[g]); }
 
 /* every size for every game (640 x 360 and 960 x 540 were the Quake games' alone at first), but for the titles that name
- * the ones they have (titles/NAME/resolutions.inc: "640x480 960x720") */
+ * the ones they have (sizes in ports/NAME/port.toml) */
 static int res_ok(int g, int k)
 {
     static const struct { const char *id, *sizes; } SIZES[] = {
@@ -3742,7 +3744,7 @@ static void size_scan(int g)
 }
 
 /* a game's own setting, the row after the four every game has (-1: none), as the title names it
- * (titles/NAME/own_setting.inc). Every other game: Textures, a switch for every game that does not store its textures in
+ * (row in ports/NAME/port.toml). Every other game: Textures, a switch for every game that does not store its textures in
  * 16 bits anyway, but for the games on a core of their own (CORE_FILES): the ES2 profile's driver has no PND_TEX16 */
 static int set_own(int g)
 {
@@ -3889,7 +3891,9 @@ static void addon_load(int g)
  * -1 for a port of one version (Ikaruga), whose page has no Version row */
 static int main_set(int g)
 {
-    return !strcmp(GAMES[g].id, "mvc2") ? SET_VER_MVC2 : !strcmp(GAMES[g].id, "cvs2") ? SET_VER_CVS2 : -1;
+    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvspro"))
+        return SET_VER_MVC2;            /* (the same two versions) */
+    return !strcmp(GAMES[g].id, "cvs2") ? SET_VER_CVS2 : -1;
 }
 
 /* the version Launch starts: the row's, or the first whose data is there when the row's is not */
@@ -3966,11 +3970,12 @@ static const char *main_path(int g)
     return k >= 0 && k < n ? paths[k] : NULL;
 }
 
-/* gibletto's ports with a Frame rate row under their Version: Marvel vs. Capcom 2 (his rate=, 0.7.2) and
- * Capcom vs. SNK 2 (0.3) */
+/* gibletto's ports with a Frame rate row under their Version: Marvel vs. Capcom 2 (his rate=, 0.7.2),
+ * Capcom vs. SNK 2 (0.3) and Capcom vs. SNK Pro */
 static int rate_row(int g)
 {
-    return main_game(g) && (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2"));
+    return main_game(g) &&
+           (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2") || !strcmp(GAMES[g].id, "cvspro"));
 }
 
 /* the Frame rate setting of the version Launch starts: the Dreamcast's or the arcade game's */
@@ -3989,7 +3994,7 @@ static int main_rows(int g, int *rows)
         return 0;
     const char *p = main_path(g);
     int dc = p && !strcmp(p, "dc");
-    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2"))
+    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2") || !strcmp(GAMES[g].id, "cvspro"))
         rows[n++] = SET_RES_MAIN, rows[n++] = SET_SCAN;
     if (!strcmp(GAMES[g].id, "mvc2")) {
         rows[n++] = dc ? SET_RATE_DC : SET_RATE_ARCADE;
@@ -4002,6 +4007,11 @@ static int main_rows(int g, int *rows)
         rows[n++] = SET_UNLOCK_CVS2;
         if (!dc)
             rows[n++] = SET_FREEPLAY_CVS2;
+    } else if (!strcmp(GAMES[g].id, "cvspro")) {
+        /* no Unlock all: the arcade game has nothing to unlock, and his port has no such setting */
+        rows[n++] = dc ? SET_RATE_DC : SET_RATE_ARCADE;
+        if (!dc)
+            rows[n++] = SET_FREEPLAY;
     } else if (!strcmp(GAMES[g].id, "ikaruga")) {
         /* Ikaruga (0.35.0): its OSD's options as well, in its options.txt (ika_read): chosen here before a start,
          * where the OSD's take effect at the next (Reset game). On the SPEC VR2 core those that count there: the
@@ -4040,7 +4050,7 @@ static int invert_row(int g)
     return 0;
 }
 
-/* the rows a game on the SPEC VR2 core has of its own, after Analog video (titles/NAME/vr2_settings.inc: two, -1 none).
+/* the rows a game on the SPEC VR2 core has of its own, after Analog video (vr2-rows in ports/NAME/port.toml: two, -1 none).
  * hust's NAOMI ports have NAOMI BIOS (SET_BIOS): Chaos Field's and Border Down's is a line of Collection's file, which
  * their run.sh reads; Ikaruga's and Under Defeat's is their own OSD's (bios_path) */
 static int vr2_row(int g, int n)
@@ -4220,6 +4230,8 @@ static const struct { const char *id; int set, env; const char *key, *on, *off; 
     { "cvs2", SET_FREEPLAY_CVS2, 0, "freeplay", "on", "off" },
     { "mvc2", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
     { "cvs2", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
+    { "cvspro", SET_FREEPLAY, 0, "freeplay", "on", "off" },
+    { "cvspro", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
 };
 #define NMAIN_FILE ((int)(sizeof MAIN_FILE / sizeof MAIN_FILE[0]))
 
@@ -5334,6 +5346,9 @@ static const struct { const char *id, *path, *name, *need; } MAIN_NEED[] = {
     { "cvs2", "arcade-0008", "USA arcade", "MAME's gdl-0008.chd with cvs2gd.zip, the arcade's US GD-ROM" },
     { "cvs2", "dc", "Dreamcast", "the image of your own Japanese Dreamcast disc, as a .chd, a .gdi with its tracks, a "
       ".cue with its .bins or an .iso, with Capcom vs. SNK in its name" },
+    { "cvspro", "arcade", "arcade", "MAME's gdl-0004.chd with cvsgd.zip, the arcade's GD-ROM" },
+    { "cvspro", "dc", "Dreamcast", "the image of your own Japanese Dreamcast disc (T-1247M), as a .gdi with its tracks or "
+      "a .cue with its .bins, or as a .chd or an .iso with Capcom vs. SNK Pro in its name" },
 };
 static const char *main_other(int g)
 {
@@ -5804,6 +5819,10 @@ static void *gl_thread(void *arg)
                 continue;
             }
             char src[1100], url[600] = "", repo[200], api[300], out[300], prefix[64], want[300];
+            if (pin_dir(GAMES[g].dir)) {        /* the pinned release alone: a newer one comes with a new pin */
+                next[g] = -1;
+                continue;
+            }
             snprintf(src, sizeof src, "%s/%s/source.txt", root, GAMES[g].dir);
             if (access(src, F_OK) != 0 && gs[g].installed) {
                 /* set up by his setup, Pinedra's folder for it not there: put in first (gl_folder); again in a
@@ -9245,7 +9264,10 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     int advanced = pw_game(g) && pw_tab;
     int nrow = advanced ? nset(g) : row_files(g) + 1;
     float rh2 = compact ? (two ? 37 : 40) : 52;
-    float room = bottom - y - (compact ? 3 : 2) * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
+    /* The compact Pilotwings main tab keeps room for four lines of help below every row, its longest help
+     * (Analog video's); the other compact pages three. */
+    int help_lines = compact ? (pw_game(g) && !advanced ? 4 : 3) : 2;
+    float room = bottom - y - help_lines * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
     if (nrow * rh2 > room)
         rh2 = room / nrow;
     sm_row = sm(sm_row, (float)row, dt, 18);
@@ -9832,7 +9854,7 @@ static float eng_part(int g, float w)
     return most;
 }
 
-/* what Get the game's window says about where the files come from (titles/NAME/download_notes.inc), NULL: the general
+/* what Get the game's window says about where the files come from (note in ports/NAME/port.toml), NULL: the general
  * sentence */
 static const char *download_note(int g)
 {
@@ -11267,7 +11289,7 @@ static void guide_load(void)
 #define FLUSH() do { if (kind >= 0 && text[0]) guide_add(kind, text, mark); kind = -1; text[0] = 0; mark[0] = 0; } while (0)
     while (fgets(line, sizeof line, f)) {
         line[strcspn(line, "\r\n")] = 0;
-        if (!strncmp(line, "<!--", 4))      /* a mark of tools/titles.sh, a line of its own */
+        if (!strncmp(line, "<!--", 4))      /* a mark of tools/titles.py, a line of its own */
             continue;
         char c[1024];
         guide_clean(c, line, sizeof c);

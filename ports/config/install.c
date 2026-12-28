@@ -192,9 +192,93 @@ static int psp_disc(const char *path, const char *id)
     return ok;
 }
 
+/* Whether the disc a .gdi or .cue sheet describes is the Dreamcast disc of that product number and version ("" any;
+ * Power Stone 2, USA: "T1211N", "V1.000"): the first bytes of its high-density area's data track (LBA 45000; the
+ * .cue's track 3) are the disc's header, IP.BIN, which names the console ("SEGA SEGAKATANA"), the product number at
+ * 0x40, spaces after it, and the version at 0x4A. The track's file is looked for beside the sheet, its sectors raw
+ * (2352 bytes, the data 16 bytes in) or 2048 */
+static int dc_disc(const char *sheet, const char *product, const char *version)
+{
+    FILE *f = fopen(sheet, "r");
+    if (!f)
+        return 0;
+    char line[700], file[600] = "", cur[600] = "";
+    size_t sl = strlen(sheet);
+    int ss = 0, track = 0, cue = sl > 4 && !strcasecmp(sheet + sl - 4, ".cue");
+    long long off = -1;
+    while (off < 0 && fgets(line, sizeof line, f)) {
+        char *q = line;
+        while (*q == ' ' || *q == '\t')
+            q++;
+        if (!cue) {
+            int n, type, sz;
+            unsigned lba;
+            if (sscanf(q, "%d %u %d %d", &n, &lba, &type, &sz) != 4 || lba != 45000 || type != 4 ||
+                (sz != 2352 && sz != 2048))
+                continue;
+            for (int k = 0; k < 4; k++) {           /* past the four numbers */
+                while (*q == ' ' || *q == '\t')
+                    q++;
+                while (*q && *q != ' ' && *q != '\t')
+                    q++;
+            }
+            while (*q == ' ' || *q == '\t')
+                q++;
+            char *e = *q == '"' ? strchr(q + 1, '"') : NULL;
+            if (e)
+                snprintf(file, sizeof file, "%.*s", (int)(e - q - 1), q + 1);
+            else
+                sscanf(q, "%599s", file);
+            ss = sz, off = 0;
+        } else if (!strncasecmp(q, "FILE ", 5)) {
+            char *b = strchr(q, '"'), *e = b ? strchr(b + 1, '"') : NULL;
+            if (b && e)
+                snprintf(cur, sizeof cur, "%.*s", (int)(e - b - 1), b + 1);
+            else
+                sscanf(q + 5, "%599s", cur);
+        } else if (!strncasecmp(q, "TRACK ", 6)) {
+            char mode[32] = "";
+            if (sscanf(q + 6, "%d %31s", &track, mode) != 2)
+                track = 0;
+            ss = !strcasecmp(mode, "MODE1/2352") ? 2352 : !strcasecmp(mode, "MODE1/2048") ? 2048 : 0;
+        } else if (!strncasecmp(q, "INDEX 01", 8) && track == 3 && ss) {
+            int m, sec, fr;
+            if (sscanf(q + 8, "%d:%d:%d", &m, &sec, &fr) == 3) {
+                snprintf(file, sizeof file, "%s", cur);
+                off = ((long long)m * 60 * 75 + sec * 75 + fr) * ss;
+            }
+        }
+    }
+    fclose(f);
+    if (off < 0 || !file[0] || strchr(file, '/') || strchr(file, '\\'))
+        return 0;
+    char dir[PATHLEN], path[PATHLEN];
+    snprintf(dir, sizeof dir, "%s", sheet);
+    char *slash = strrchr(dir, '/');
+    if (!slash)
+        return 0;
+    *slash = 0;
+    DIR *d = opendir(dir);
+    struct dirent *de;
+    path[0] = 0;
+    while (d && !path[0] && (de = readdir(d)))
+        if (!strcasecmp(de->d_name, file))
+            snprintf(path, sizeof path, "%s/%s", dir, de->d_name);
+    if (d)
+        closedir(d);
+    uint8_t ip[0x50];
+    FILE *t = path[0] ? fopen(path, "rb") : NULL;
+    int ok = t && fseeko(t, off + (ss == 2352 ? 16 : 0), SEEK_SET) == 0 && fread(ip, 1, sizeof ip, t) == sizeof ip;
+    if (t)
+        fclose(t);
+    size_t pl = strlen(product);
+    return ok && !memcmp(ip, "SEGA SEGAKATANA", 15) && !memcmp(ip + 0x40, product, pl) && ip[0x40 + pl] == ' ' &&
+           !memcmp(ip + 0x4A, version, strlen(version));
+}
+
 #define G(id, rules, gog, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, gog, NULL }
 #define GS(id, rules, setup, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, 1, setup }
-/* the titles' rules (titles/NAME/install_rules.inc), with what only they need */
+/* the titles' rules (install in ports/NAME/port.toml), with what only they need */
 #include "gen/install_rules.inc"
 #ifdef PND_OVERLAY
 #include "overlay/install_rules.inc"
@@ -503,8 +587,9 @@ static int src_has(const char *dir, const char *name)
 /* the found files' directories that hold a file of that name (any case): a tree rule's bases,
  * looked up once per rule (searching every file at each level above every file took seconds on
  * the MiSTer with a setup file's 1590 files) */
-static int marker_dirs(const char *name, char ***out)
+static int marker_dirs(const rule *r, char ***out)
 {
+    const char *name = r->beside;
     int n = 0;
     *out = NULL;
     /* "FOLDER/FILE": a file matching FILE in a folder whose name matches FOLDER (a disc's .gdi named
@@ -525,6 +610,8 @@ static int marker_dirs(const char *name, char ***out)
                 continue;
         }
         if (b && b > fl[i].path && name_is(fpat, b + 1)) {
+            /* a title's own look at the marker (check) */
+#include "gen/install_folder_checks.inc"
             *out = realloc(*out, (size_t)(n + 1) * sizeof **out);
             (*out)[n++] = strndup(fl[i].path, (size_t)(b - fl[i].path));
         }
@@ -800,7 +887,7 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
             satisfied[k] = 1;
         char **bases = NULL;
         int nb = 0;
-        if (r->sub && !(nb = marker_dirs(r->beside, &bases)))
+        if (r->sub && !(nb = marker_dirs(r, &bases)))
             continue;
         /* twice through the files: what lies below a folder "rerelease" last, so that of two
          * files for one place the original's is taken (add() keeps the first) */
@@ -849,7 +936,7 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                     if (!*z)
                         continue;
                 }
-                /* a title's own look at the file (titles/NAME/install_checks.inc) */
+                /* a title's own look at the file (releases, psp-disc, dreamcast-disc, check) */
 #include "gen/install_checks.inc"
                 /* or by what it holds, wherever it lies */
                 if (!placed && !(r->holds && fl[i].inst < 0 && pak_holds(fl[i].path, r->holds)))

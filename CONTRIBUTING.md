@@ -38,15 +38,13 @@ open it when it runs, and we sort out the rest together.
 1. A folder `ports/<id>/` with `build.sh` (upstream, pinned commit, patches, the build in the
    `pinedra-arm` container), `run.sh` (reads the player's settings through `settings.sh`), `VERSION`
    and a README.
-2. A folder `ports/config/titles/<id>/` with everything Pinedra Collection and the documents say about it:
-   `title.txt` with the core line and the program's file name, a small file for each table that needs a row (the game
-   itself, its description, its install rules, its picture, its music), and its lines for the catalogue, the
-   player's guide and `NOTICE.md`. `ports/config/titles/README.md` lists the files and says which a title needs. The
-   guide's paragraph names the exact files a player needs, the versions that work and the ones that don't. The
-   install rules get a test of their own, `install_test.sh` in the same folder.
+2. In the same folder, `port.toml` with everything Pinedra Collection and the documents say about it: who made the game and the port, the description, the files to install and the steps, the picture,
+   the music, and its parts of the catalogue, the player's guide and `NOTICE.md`. `ports/config/ports/GUIDE.md` shows
+   how to write it, step by step, and lists every key. Its text for the player's guide names the exact files a player
+   needs, the versions that work and the ones that don't. The install rules get a test of their own, `install_test.sh`.
 
 A new title changes no file that other titles have entries in. The tables, `cores.txt` and `shared.txt` are put
-together by the build (`tools/titles.sh`), and the three documents are renewed for a release. So a pull request does not
+together by the build (`tools/titles.py`), and the three documents are renewed for a release. So a pull request does not
 need a rebase because another title was merged before it.
 
 If you can't do one of these, say so in the pull request and we add it.
@@ -101,7 +99,7 @@ Collection, and every game follows. The start script gets these settings by read
   most people don't know which one they have. Check the file by its size or checksum where only one
   version works, leave the wrong one in the install folder, and say which version is needed.
 - **A setting that does nothing is not shown.** Otherwise players try it, see no change and think that
-  something is broken. If the game has one fixed size, its `resolutions.inc` names only that.
+  something is broken. If the game has one fixed size, the `sizes` in its `port.toml` name only that.
 - **The description** on the game's page says what the game is, who ported it, the controls a player has
   to know and the port's address. It is your work, and players should know whom to thank and where to ask.
 
@@ -109,14 +107,14 @@ Four things are nice to have. A game without them is just as welcome:
 
 - **The game's settings in Pinedra Collection.** Many players sit on a sofa with a controller, and there
   the options are easy to find, on the game's page next to Resolution and Vertical sync. A row is an entry
-  in the title's `settings.inc`, and the start script passes the choice on to the game. Settings in the game's own menu
-  are fine too. The description then says how to open it.
+  in the title's `port.toml` (`setting`), and the start script passes the choice on to the game. Settings in the
+  game's own menu are fine too. The description then says how to open it.
 - **The game's music in the Music Player.** It plays the music of the installed games from the player's
   own files, and it is a nice way to remember a game. If the music lies there as Ogg Vorbis, MP3 or WAV
-  files, one line with the folder is enough (the title's `music_sources.inc`). MIDI and the formats of several games
-  work too, the table lists them. For a format of the game's own, tell us where the music is and how it is
+  files, one line with the folder is enough (`sources` under `music` in its `port.toml`). MIDI and the formats of
+  several games work too, the table lists them. For a format of the game's own, tell us where the music is and how it is
   stored. If the files have no titles of their own (`track02`, a map's name), the pieces' real titles go
-  into the title's `music_names.inc`, with a line that says where they come from.
+  into `tracks` there, with a comment that says where they come from.
 - **The game's own names for the buttons.** MiSTer's button dialog (OSD, Define buttons) asks every game
   for A, B, X and Y, and the player has to find out which one is the kick. With a file `buttons.txt` in
   the title's folder the dialog asks for "Light kick" instead. A line holds Pinedra's button and the
@@ -147,7 +145,7 @@ worry, move it to a USB drive, back it up, or delete it again with nothing left 
 - The core, the driver and the libraries are the ones Pinedra Collection installs. A game brings no copy
   of its own, because an old copy misses later fixes and is the first thing to break with a new core. If
   it needs something newer, say so in the pull request.
-- Pinedra Collection makes the game's entry in the MiSTer menu, from the `core=` line in its `title.txt`.
+- Pinedra Collection makes the game's entry in the MiSTer menu, from its `port.toml`.
 
 ### A standalone version
 

@@ -1,4 +1,0 @@
-order=380
-core=p_Sunstreak|sunstreak|run
-programs=sunstreak sunstreak-hd
-get_game=Sunstreak

@@ -1,3 +1,0 @@
-order=350
-core=p_Power Stone 2|powerstone2|run|pinedra/vr2core/Pinedra SPEC VR2
-programs=powerstone2

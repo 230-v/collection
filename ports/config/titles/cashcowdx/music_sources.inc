@@ -1,1 +1,0 @@
-    { "cashcowdx", "pck CashCowDX.pck" },

@@ -1,5 +1,0 @@
-order=30
-core=p_Quake III Arena|q3|run
-core=p_Q3 Team Arena|q3|teamarena
-programs=ioquake3
-get_demo=Quake III Arena

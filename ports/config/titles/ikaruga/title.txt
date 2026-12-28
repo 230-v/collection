@@ -1,5 +1,0 @@
-order=110
-# the first line is the one Pinedra Collection starts, on the SPEC VR2 core; the second hust's entry under _Other on
-# Pinedra GPU
-core=Ikaruga VR2|ikaruga|main|pinedra/vr2core/Pinedra SPEC VR2
-core=Ikaruga Pinedra|ikaruga|main

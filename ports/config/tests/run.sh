@@ -2,15 +2,15 @@
 # run.sh - Pinedra Collection's host tests, on a PC with a C compiler (CC, cc without): the Frame rate's and
 # the Resolution's offers (hztest, restest), GitHub's answers for a latest release (ghreltest), the background
 # check's reading of /proc (bgtest), the fade bands' cuts (fadetest), the dates that bring a theme (seasontest), a
-# screen on its side (turntest), the add-on lists (addons_test), the titles' own tests (titles/NAME/*_test.sh: their
-# install rules), the pins, the daemon's and the engine script's parts, what tools/titles.sh makes (titles), the
+# screen on its side (turntest), the add-on lists (addons_test), the titles' own tests (ports/NAME/*_test.sh: their
+# install rules), the pins, the daemon's and the engine script's parts, what tools/titles.py makes (titles), the
 # pictures (artfmt, scaletest, with STB=DIR's stb_image.h and stb_image_write.h, else a checkout at build.sh's pin,
 # which needs git), a Godot game's music (godottest, with stb too: its stb_vorbis.c decodes the Ogg file made, where
-# STB has one). Status 0 when every test passes. A test by itself: tools/titles.sh first, then the test.
+# STB has one). Status 0 when every test passes. A test by itself: tools/titles.py first, then the test.
 #
 # Not here: arttest, gdtest and musictest are tools for real game files and discs (see their headers).
 cd "$(dirname "$0")/.." || exit 1
-../../tools/titles.sh || exit 1          # the tables' rows (gen/), which the sources include
+../../tools/titles.py || exit 1          # the tables' rows (gen/), which the sources include
 T=$(mktemp -d "${TMPDIR:-/tmp}/collection-tests.XXXXXX")
 trap 'rm -rf "$T"' EXIT
 CC=${CC:-cc}
@@ -36,9 +36,9 @@ run entry_mra bash tests/entry_mra.sh
 run seasontest sh -c "$CC -std=gnu11 -Wall -Wextra -o '$T/seasontest' tests/seasontest.c season.c && '$T/seasontest'"
 run turntest sh -c "$CC -std=gnu11 -Wall -Wextra -o '$T/turntest' tests/turntest.c -lm && '$T/turntest'"
 run addons_test bash tests/addons_test.sh
-# the titles' own (titles/NAME/*_test.sh: install, prepare)
-for t in titles/*/*_test.sh; do
-    n=${t#titles/}
+# the titles' own (ports/NAME/*_test.sh: install, prepare)
+for t in ../*/*_test.sh; do
+    n=${t#../}
     n=${n%_test.sh}
     run "${n/\//_}" bash "$t"
 done

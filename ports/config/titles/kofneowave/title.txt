@@ -1,4 +1,0 @@
-order=300
-core=p_KOF Neowave|kofneowave|run|pinedra/vr2core/Pinedra SPEC VR2
-programs=kofnw
-no_music=KOF Neowave

@@ -1,4 +1,0 @@
-order=230
-core=p_Pilotwings 64|pilotwings64|run
-programs=pilotwings64
-no_music=Pilotwings 64

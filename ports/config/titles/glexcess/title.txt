@@ -1,4 +1,0 @@
-order=160
-core=p_GLExcess|glexcess|run
-programs=glexcess
-get_game=GLExcess

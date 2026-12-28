@@ -1,8 +1,0 @@
-order=40
-core=p_Doom|doom|run
-core=p_Doom II|doom|doom2
-core=p_Doom Plutonia|doom|plutonia
-core=p_Doom TNT|doom|tnt
-programs=prboom-plus
-shared=timidity
-get_demo=Doom
