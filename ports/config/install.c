@@ -2584,6 +2584,14 @@ static const demo_src DEMOS[] = {
       "github.com", "b8dfc216acf690ddc30e9f62a0706473971e25771992b04cb50ddb208001d003", "pinedra/tumiki/data", 5298346,
       { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 4713510, 1, NULL,
       { { NULL, NULL, NULL, 0 } }, NULL },
+    /* PARSEC47 (Kenta Cho, 2003; BSD 2-Clause), from the port's release v0.1.2 on GitHub: the folder with the
+     * author's picture, music, sounds and bullet patterns whole. The program is built here (ports/parsec47), so the
+     * zip's stays out */
+    { "parsec47", "https://github.com/sukoshi1507/parsec47-pinedra/releases/download/v0.1.2/"
+      "parsec47-pinedra-0.1.2.zip",
+      "github.com", "70f47c1a134a8eae6839267dd7e5a6d803e90d69a90c89625f4562238748801d", "pinedra/parsec47/data", 4789675,
+      { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 4309020, 1, NULL,
+      { { NULL, NULL, NULL, 0 } }, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/install_demos.inc"
 #endif

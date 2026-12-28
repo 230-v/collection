@@ -33,6 +33,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Gunroar | Kenta Cho's Gunroar in M-HT's version for D 2 and SDL2, with sukoshi1507's port | github.com/M-HT/gunroar | BSD 2-Clause (the game and the patch) (`ports/gunroar/LICENSES-libraries.txt`) |
 | Noiz2sa | Kenta Cho's Noiz2sa in ledyba's SDL2 version, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/ledyba/noiz2sa | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML and Boost's smart_ptr: their own (`ports/noiz2sa/LICENSES-libraries.txt`) |
 | TUMIKI Fighters | Kenta Cho's TUMIKI Fighters in M-HT's version for D 2 and SDL2, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/M-HT/tumiki_fighters, github.com/ledyba/noiz2sa (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister: their own (`ports/tumiki/LICENSES-libraries.txt`) |
+| PARSEC47 | Kenta Cho's PARSEC47 in M-HT's version for D 2 and SDL2, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/M-HT/parsec47, github.com/ledyba/noiz2sa (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister: their own (`ports/parsec47/LICENSES-libraries.txt`) |
 | MDK | MDK SDL with the MiSTer port | github.com/nautilusbits/mdk-sdl (built from the github.com/asturur/mdk-sdl fork) | GPL 3 |
 | Dark Forces | The Force Engine with the MiSTer port | github.com/asturur/TheForceEngine (pinedra-mister) | GPL 2. Droid Sans, Droid Sans Mono and Open Sans fonts under Apache 2.0. Noto Sans under SIL OFL 1.1. |
 | Homeworld | Gardens of Kadesh, the HomeworldSDL fork of Relic's source | gitlab.com/gardens-of-kadesh/gardens-of-kadesh | Relic End-User License Agreement (non-commercial use only), MIT on top for contributed code |
@@ -117,6 +118,8 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
   PortMaster's port on GitHub, which has the author's permission to pass the game on. The game is checked by SHA-256.
 - **TUMIKI Fighters' files** (its stages, toys, bullet patterns, music and sounds, Kenta Cho's, BSD 2-Clause), from
   the port's release on GitHub, checked by SHA-256.
+- **PARSEC47's files** (its picture, music, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's
+  release on GitHub, checked by SHA-256.
 - **Sunstreak's files** (its rules, pictures, music and sounds), from its author's release on GitHub, checked by
   SHA-256. MIT, as the port.
 Commercial game data is never included or downloaded: it comes from the player's own copy.

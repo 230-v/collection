@@ -355,6 +355,11 @@ static const game GAMES[] = {
     { "tumiki", "TUMIKI Fighters", "tumiki", "run", "tumiki", "sukoshi1507's port 0.1.2",
       { "sounds/we_are_tumiki_fighters.ogg" }, { "Free download" }, "", "the folders with its stages, toys, bullet patterns, music and sounds "
       "(Get the game downloads them)", NULL, NULL },
+    /* Kenta Cho's PARSEC47 (2003), free with its source, in sukoshi1507's port (ports/parsec47): Get the game takes
+     * the author's picture, music, sounds and bullet patterns out of the port's release (install.c's DEMOS) */
+    { "parsec47", "PARSEC47", "parsec47", "run", "parsec47", "sukoshi1507's port 0.1.2",
+      { "sounds/ptn0.ogg" }, { "Free download" }, "", "the folders with its picture, music, sounds and bullet patterns "
+      "(Get the game downloads them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core
      * with the OpenGL ES 2 profile (CORE_FILES): the player's own DonutDodo.pck, of the one version the port knows
      * (install.c) */
@@ -3736,7 +3741,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa", "tumiki", "undertale",
+                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa", "tumiki", "parsec47", "undertale",
                                 "barhop", "pvz" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
@@ -4115,6 +4120,9 @@ static int res_ok(int g, int k)
      * 960 x 720 and 1280 x 720 */
     if (!strcmp(GAMES[g].id, "tyrian"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "960x720") || !strcmp(RES[k], "1280x720");
+    /* PARSEC47: up to 1280 x 720, 59 frames a second there. From 1280 x 1024 on it ran at 39 to 52 */
+    if (!strcmp(GAMES[g].id, "parsec47"))
+        return strcmp(RES[k], "1280x1024") && strcmp(RES[k], "1440x1080") && strcmp(RES[k], "1920x1080");
     if (!strcmp(GAMES[g].id, "mdk") || !strcmp(GAMES[g].id, "darkforces"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "720x540") || !strcmp(RES[k], "800x600")
                || !strcmp(RES[k], "960x720") || !strcmp(RES[k], "640x360") || !strcmp(RES[k], "960x540")
@@ -4174,7 +4182,7 @@ static void size_scan(int g)
 static int set_own(int g)
 {
     static const char *none[] = { "duke3d", "cavestory", "abuse", "mdk", "darkforces", "pilotwings64", "lumines", "lumines2",
-                                  "sunstreak", "cashcowdx", "tumiki" };
+                                  "sunstreak", "cashcowdx", "tumiki", "parsec47" };
     const char *id = GAMES[g].id;
     if (!strcmp(id, "q3") || !strcmp(id, "teamarena"))
         return SET_DL;
@@ -9211,6 +9219,11 @@ static const struct { const char *id, *text; } DESCS[] = {
               "Y shoots, B or X slows down and pulls the pieces in, Start pauses, then Select goes back to "
               "the title. Get the game downloads its files from the port's GitHub: "
               "https://github.com/sukoshi1507/tumiki-pinedra" },
+    { "parsec47", "Kenta Cho's retromodern shooter of 2003 (ABA Games): endless stages made at random. In Roll "
+                "the special charges a shot and fires it when let go, in Lock it fires lasers that lock on. A "
+                "or Y shoots, B or X is the special and picks the mode in the title, Start pauses, then "
+                "Select goes back to the title. Get the game downloads its files from the port's GitHub: "
+                "https://github.com/sukoshi1507/parsec47-pinedra" },
     { "homeworld", "Relic's real-time strategy game of 1999 in full 3D space: the mothership's fleet, built and "
                    "researched on the way, crosses the galaxy back to its homeworld in sixteen missions, with "
                    "skirmishes against the computer. Gardens of Kadesh, the HomeworldSDL fork of Relic's released "
@@ -10724,6 +10737,12 @@ static void install_dialog(float dt)
             snprintf(t, sizeof t, "Its stages, toys, bullet patterns, music and sounds are Kenta Cho's own, free to pass "
                      "on, from the port's release: not part of the Pinedra package. The download is checked to "
                      "be the release the program was made for.");
+            ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
+        } else if (!strcmp(GAMES[g].id, "parsec47")) {
+            /* the author's files, from the release of the port */
+            snprintf(t, sizeof t, "Its picture, music, sounds and bullet patterns are Kenta Cho's own, free to pass on, "
+                     "from the port's release: not part of the Pinedra package. The download is checked to be "
+                     "the release the program was made for.");
             ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
         } else if (dl_full(g)) {
             snprintf(t, sizeof t, "%s is freeware, so it isn't part of the Pinedra package. The download is checked to be "
