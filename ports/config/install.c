@@ -685,6 +685,19 @@ static int cursed_win(const char *path)
            !memcmp(h + 108, BUILT, 8);
 }
 
+/* Undertale (ports/undertale): the player's own Windows version (data.win) or Linux version (game.unx, in its
+ * assets folder) with the music beside it, some 210 *.ogg files, all known by one of them beside them (another
+ * GameMaker game has a data.win too, and any game has *.ogg files). The port's run.sh names the data game.droid and
+ * packs the music into undertale.apk at the first start: that pair, made already, is taken as it is, each by the
+ * other beside it. Any of them is enough for the plan; run.sh says what is missing */
+static const rule UNDERTALE[] = {
+    R("", "data.win", "", 0, 0, PAK_ANY, "mus_zz_megalovania.ogg", NULL),
+    R("", "game.unx", "", 0, 0, PAK_ANY, "mus_zz_megalovania.ogg", NULL),
+    R("", "*.ogg", "", 0, 0, PAK_ANY, "mus_zz_megalovania.ogg", NULL),
+    R("", "game.droid", "", 0, 0, PAK_ANY, "undertale.apk", NULL),
+    R("", "undertale.apk", "", 0, 0, PAK_ANY, "game.droid", NULL),
+};
+
 #define G(id, rules, gog, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, gog, NULL }
 #define GS(id, rules, setup, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, 1, setup }
 /* GOG's setup files as they were installed here (a newer version's number differs): Quake II: Quad
@@ -841,6 +854,10 @@ static const game_rules GAMES[] = {
       "on Steam, and of it one build: open Steam's console (steam://open/console) and enter download_depot 534290 "
       "534291 8142126060031850682. The build Steam installs by itself does not work.",
       "data.win (103,818,127 bytes) from the folder Steam's console downloaded, by itself or with the folder"),
+    G("undertale", UNDERTALE, 2, "Undertale needs your own copy, which is sold on Steam and GOG: the Windows or the "
+      "Linux version, installed.",
+      "the installed game's folder (data.win and the *.ogg files beside it; the Linux version's assets folder, with "
+      "game.unx)"),
     G("donutdodo", DONUTDODO, -1, "Donut Dodo needs your own copy of Donut Dodo - RetroPie Edition, which Zapposh sells "
       "at zapposh.itch.io/donut-dodo-retropie-edition. Only version 1.39 works, which this port was made for: the "
       "file of another version or edition is not taken and stays in the install folder.",
@@ -2305,6 +2322,7 @@ int install_size_mb(const char *game_id)
         { "cursedcastilla", 210 },    /* data.win and the game.droid made from it, for the time of the first start */
         { "donutdodo", 35 },
         { "cashcowdx", 25 },
+        { "undertale", 260 },    /* the data and the music, 160 MB, and the music a second time while it is packed */
         { "kofneowave", 230 },    /* a set with other file names is written out a second time */
         { "virtuatennis2", 300 },
         { "virtuafighter4", 660 },
