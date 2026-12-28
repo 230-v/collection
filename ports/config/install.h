@@ -88,6 +88,13 @@ const char *install_cacert(void);
  * anything but letters, digits and '-' is not taken. Where a setup file has no file in the language asked
  * for, the scan takes the first it has and says so in the plan's `language` */
 void install_language(const char *code);
+/* which of the discs Capcom vs. SNK Pro's port plays an image is (its own sheet, or its name): Pro's or one of the
+ * first game's three; -1 another game's, or not to be told */
+enum { CVS_PRO, CVS_JAPAN, CVS_USA, CVS_EUROPE };
+int install_cvs_disc(const char *path);
+/* whether the image at PATH is the disc its game's picture and music come from (gd_choose): in Capcom vs. SNK Pro's
+ * folder, which holds the first game's discs too, Pro's alone (or an .iso that is not told: taken for Pro's) */
+int install_disc_own(const char *path);
 /* whether install.c has rules for the game */
 int install_known(const char *game_id);
 /* whether its rules take add-ons too: files for the game's addons/ that the game does not need

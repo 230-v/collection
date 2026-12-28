@@ -61,6 +61,8 @@ differ. A distributor is not a publisher.
 | Undertale (`undertale`) | `publishers` | Toby Fox | [steampowered.com](https://store.steampowered.com/app/391540/) | The PC version. The page has the name as tobyfox |
 | Plants vs. Zombies (`pvz`) | `publishers` | PopCap Games | [wikipedia.org](https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)) | [Steam](https://store.steampowered.com/app/3590/) lists Electronic Arts too, which bought PopCap later |
 | Bar Hop (`barhop`) | `publishers` | Hypnotic Owl | [itch.io](https://hypnoticowl.itch.io/bar-hop) | Released on the author's own page |
+| MechWarrior 2 (`mw2`) | `developers` | Activision | [wikipedia.org](https://en.wikipedia.org/wiki/MechWarrior_2:_31st_Century_Combat) |  |
+| MechWarrior 2 (`mw2`) | `publishers` | Activision | [wikipedia.org](https://en.wikipedia.org/wiki/MechWarrior_2:_31st_Century_Combat) |  |
 
 The platforms are from the titles' own texts and READMEs here, and from the pages above.
 

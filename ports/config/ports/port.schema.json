@@ -492,7 +492,7 @@
       }
     },
     "file": {
-      "description": "One file, or every file its pattern matches. Which file: match, in, beside, holds, pak. The right version: releases, psp-disc, dreamcast-disc, check. Where it goes: target-folder, target, prefix, case.",
+      "description": "One file, or every file its pattern matches. Which file: match, in, beside, holds, pak. The right version: releases, psp-disc, dreamcast-disc, check. Where it goes: target-folder, target, prefix, case, multi-disc.",
       "type": "object",
       "required": [
         "match"
@@ -614,6 +614,11 @@
               "pattern": "^V[0-9][.][0-9]{3}$"
             }
           }
+        },
+        "multi-disc": {
+          "description": "For a .gdi or .cue: the folder takes several discs. One whose tracks have the names of another disc's there stays in the install folder.",
+          "type": "boolean",
+          "default": false
         },
         "check": {
           "description": "A look into the file that only code can do: static int NAME(const char *path) in install_code.inc beside this file. For a file inside an archive it gets a path that does not exist.",

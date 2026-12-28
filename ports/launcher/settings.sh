@@ -163,7 +163,7 @@ case $1 in
 bench | quake | armagon | dissolution | q2 | reckoning | groundzero | q3 | teamarena | cavestory | mvc2 | \
     cvs2 | cvspro | ikaruga | underdefeat | th06 | th07 | animalcrossing | glexcess | abuse | tyrian | mdk | \
     pilotwings64 | lumines | lumines2 | darkforces | crazytaxi | gigawing2 | zerogunner2 | kofneowave | \
-    chaosfield | borderdown | virtuatennis2 | virtuafighter4 | powerstone2) _pnd_vsync= ;;
+    chaosfield | borderdown | virtuatennis2 | virtuafighter4 | powerstone2 | mw2) _pnd_vsync= ;;
 *) _pnd_vsync=1 ;;
 esac
 # A file written by hand counts as Config's does (the multisampling, which no row sets any more, is

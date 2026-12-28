@@ -61,8 +61,10 @@ This release has:
 - MDK (MDK SDL, ported by Andrea Bogazzi)
 - Marvel vs. Capcom 2 and Capcom vs. SNK 2 (gibletto's ports, which Pinedra
   Collection installs from his GitHub)
+- MechWarrior 2 (MW2-Port, drawn by the Pinedra SPEC VR2 core)
 - Noiz2sa (Kenta Cho's shooter of 2002, sukoshi1507's port)
 - Tomb Raider (OpenLara)
+- PARSEC47 (Kenta Cho's shooter of 2003, sukoshi1507's port)
 - Pilotwings 64 (Turbochop's port, which Pinedra Collection installs from
   their GitHub)
 - Power Stone 2 (kimchiman52's port: the Dreamcast game's own program, drawn
@@ -79,6 +81,8 @@ This release has:
   from their GitHub)
 - Touhou 6, Touhou 7 and Animal Crossing (kimchiman52's ports, which
   Pinedra Collection installs from their GitHub)
+- Torus Trooper (Kenta Cho's shooter of 2004, sukoshi1507's port)
+- TUMIKI Fighters (Kenta Cho's shooter of 2004, sukoshi1507's port)
 - Tyrian (OpenTyrian)
 - Undertale (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Virtua Fighter 4 - Final Tuned (Pinedra Edition) (Tourniquet's
@@ -101,7 +105,8 @@ it needs beside its port:
 
 <!-- titles: names get_game -->
 Abuse, Bar Hop, Cave Story, GLExcess, Gunroar, Maldita Castilla, Noiz2sa,
-rRootage, Sunstreak, Super Geometry Dust, Tyrian and Voodoo Lights.
+PARSEC47, rRootage, Sunstreak, Super Geometry Dust, Torus Trooper, TUMIKI
+Fighters, Tyrian and Voodoo Lights.
 <!-- /titles -->
 
 More games are coming in later releases.
@@ -314,17 +319,21 @@ jumps, and Start opens the game's menu. To leave, open the OSD and choose Quit
 to Pinedra Collection.
 
 Capcom vs. SNK Pro is gibletto's port, installed and started as his Marvel vs.
-Capcom 2 and Capcom vs. SNK 2 are. It needs the arcade's GD-ROM as MAME's
-cvsgd set has it, gdl-0004.chd and cvsgd.zip, or an image of your own Japanese
+Capcom 2 and Capcom vs. SNK 2 are. It needs the arcade's GD-ROM as MAME's cvsgd
+set has it, gdl-0004.chd and cvsgd.zip, or an image of your own Japanese
 Dreamcast disc (T-1247M): a .gdi or .cue with its track files, whatever its
-name, or a .chd or .iso with "Capcom vs. SNK" and "Pro" in its name. The first
-Capcom vs. SNK, without Pro, doesn't work, and the install leaves it where it
-is. For the Dreamcast version in English, put the .xdelta file of Justin
-Gibbins's English translation patch into the install folder or onto the USB
-drive too: the game applies it to your disc's files at its next start, which
-takes a few seconds once. The rest of its options (region, volume, custom
-colours, netplay) are in its OSD. gibletto's port:
-https://github.com/gibletto/cvs-naomi-dc
+name, or a .chd or .iso with "Capcom vs. SNK" and "Pro" in its name. It plays
+the first Capcom vs. SNK too: the arcade's, MAME's capsnk.zip, and your own
+Japanese, USA or European disc (T-1217M, T-1218N, T-7017D), a .chd or .iso of
+it named as dumps are ("Capcom vs. SNK (USA)"). Any one of the six is enough,
+and Version on its page picks the one to start. Two .gdi images whose tracks
+have the same names don't fit into its folder together, and the install then
+leaves the second where it is: use a .chd for it. For Pro's Dreamcast version
+in English, put the .xdelta file of Justin Gibbins's English translation patch
+into the install folder or onto the USB drive too: the game applies it to your
+disc's files at its next start, which takes a few seconds once. The rest of its
+options (region, volume, custom colours, netplay) are in its OSD. gibletto's
+port: https://github.com/gibletto/cvs-naomi-dc
 
 Dark Forces uses the original PC game's DARK.GOB, SOUNDS.GOB, SPRITES.GOB,
 TEXTURES.GOB and the complete LFD folder. Press Select for graphics and controls.
@@ -448,6 +457,18 @@ asked, no UPDATE shows and no title pictures are downloaded until you turn it
 on again. New versions of Capcom vs. SNK Pro, Ikaruga and Under Defeat come
 with an update of Pinedra instead.
 
+MechWarrior 2 is Activision's game of 1995 (31st Century Combat), played by
+BatMahn's MW2-Port and drawn by the Pinedra SPEC VR2 core with the look of the
+game's PowerVR edition. It needs the image of your own DOS CD, a `.cue` with
+its `.bin` files and with Mech and 2 in its name (`MECH2.CUE`), and two files
+of the PowerVR edition: `MW2.PRJ` (47,688,466 bytes) and `skygnd.par`. Every
+edition has an `MW2.PRJ`, and the DOS CD's own is not the one. Right after the
+install the game's files are taken out of the image, which takes about three
+minutes. The image stays, because the CD's music is played from it. The menus
+need a mouse, and a keyboard for the pilot's name. In a mission Ctrl+Q goes
+back to the menus. To leave, open the OSD and choose Quit to Pinedra
+Collection. The engine: https://github.com/BatMahn/MW2-Port
+
 Noiz2sa is Kenta Cho's (ABA Games) free shooter of 2002, in sukoshi1507's fan
 port. "Get the game" downloads its files from the port's release 0.1.3 (13
 MB), so the MiSTer has to be online for it. You need no files of your own. The
@@ -456,6 +477,17 @@ ship down, and Start or Select pauses. Level 10 runs at 59 to 60
 pictures a second with the processor at 800 MHz and at 1000 MHz. The
 scores (noiz2sa.prf) are in `games/pinedra/noiz2sa/`. The port:
 https://github.com/sukoshi1507/noiz2sa-pinedra
+
+PARSEC47 is Kenta Cho's (ABA Games) free shooter of 2003, in sukoshi1507's fan
+port. "Get the game" downloads its files from the port's release 0.1.2 (5 MB),
+so the MiSTer has to be online for it. You need no files of your own. The D-pad
+or the left stick moves and picks the difficulty, A or Y shoots, B or X slows
+down for the special and picks the mode (Roll or Lock) in the title, Start
+pauses, and Select then goes back to the title. In play it runs at 59 to 60
+pictures a second at every size offered, with the processor at 800 MHz. Its
+Resolution goes up to 1280 x 720. The scores (p47.prf) are in
+`games/pinedra/parsec47/`. The port:
+https://github.com/sukoshi1507/parsec47-pinedra
 
 Pilotwings 64 is Turbochop's port of Nintendo's flight game. It needs an
 unmodified dump of your own US cartridge, unpacked, as a `.z64`, `.v64` or
@@ -531,6 +563,29 @@ of your own USA disc (GAFE01, revision 0) as a .iso or .gcm. Their options are
 in their OSD. kimchiman52's ports: https://github.com/kimchiman52/th06-mister,
 https://github.com/kimchiman52/th07-mister and
 https://github.com/kimchiman52/animal-crossing-mister
+
+Torus Trooper is Kenta Cho's (ABA Games) free shooter of 2004, in sukoshi1507's
+fan port. "Get the game" downloads its files from the port's release 0.1.2 (6
+MB), so the MiSTer has to be online for it. You need no files of your own. The
+D-pad or the left stick steers and picks the grade and level, Up speeds up, A
+or Y shoots, B or X is the charge shot (hold it, let go), Start pauses, and
+Select then goes back to the title. In play with the processor at 800 MHz it
+runs at 56 to 60 pictures a second on average at every size offered. The course
+is made at random: one busy run averaged 46, and in the busiest parts it can
+fall below 40 for a moment; the game keeps its pace. Its Resolution goes up to
+1280 x 720. The scores (tt.prf) and the last replay (replay/) are in
+`games/pinedra/torustrooper/`. The port:
+https://github.com/sukoshi1507/torustrooper-pinedra
+
+TUMIKI Fighters is Kenta Cho's (ABA Games) free shooter of 2004, in
+sukoshi1507's fan port. "Get the game" downloads its files from the port's
+release 0.1.2 (5 MB), so the MiSTer has to be online for it. You need no files
+of your own. The D-pad or the left stick moves, A or Y shoots, B or X slows
+down and pulls the caught pieces in, Start pauses, and Select then goes back to
+the title. In play it runs at 60 pictures a second at every size up to 1440 x
+1080 and at 56 at 1920 x 1080, with the processor at 800 MHz. The scores
+(tf.prf) are in `games/pinedra/tumiki/`. The port:
+https://github.com/sukoshi1507/tumiki-pinedra
 
 Tyrian 2.1 is freeware: "Get the game" downloads it. Tyrian 2000 (GOG) works
 as well: put its folder into the install folder or at the top of a USB drive

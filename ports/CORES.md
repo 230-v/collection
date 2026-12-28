@@ -98,7 +98,7 @@ works only for a program that draws through that driver.
 | Resolution, 640 x 240 | `pnd_w`, `pnd_h`, `PND_240P` | Yes | `PND_240P` yes. The window's size is the start script's to pass on | No: the game's own 640 x 480 |
 | Vertical sync, Frame rate | `PND_VSYNC`, `PND_HZ` | Yes | Yes | No |
 | Textures, Mipmaps | `PND_TEX16`, `PND_MIPMAPS` | Yes | No | No |
-| Performance overlay | The driver reads `all.cfg`'s `overlay=` | Yes | Yes | A port's own, where it has one: both versions of Crazy Taxi, Giga Wing 2, Zero Gunner 2, KOF Neowave and Virtua Tennis 2 read the setting themselves. Chaos Field and Border Down show none |
+| Performance overlay | The driver reads `all.cfg`'s `overlay=` | Yes | Yes | A port's own, where it has one: both versions of Crazy Taxi, Giga Wing 2, Zero Gunner 2, KOF Neowave and Virtua Tennis 2 read the setting themselves. Chaos Field, Border Down and MechWarrior 2 show none |
 | Start animation | The driver plays it. `PND_SPLASH=0` turns it off | Yes | The core's program, `es2core/splash`, which the start script runs before the title's own. Off with the setting | The core's, off with the setting: Crazy Taxi's ports play it themselves, for a port without it the start script runs `vr2core/splash` before the program |
 | TV game mode | The driver reads `all.cfg`'s `tv_game=` | Yes | Yes | No |
 | Processor clock | The GL driver reads `all.cfg`'s `cpu_mhz=` | Yes | Yes: its driver reads it too | The start script sets it (`crazytaxi/run.sh`) |

@@ -28,14 +28,18 @@ folder. The patches are changes to those projects and are under the same licence
 | Homeworld's cutscenes | FFmpeg 7.1.1 (Bink's demuxer and decoders, libswscale; shared libraries in the package's lib/) | ffmpeg.org | LGPL 2.1 or later |
 | Maldita Castilla, Cursed Castilla, Undertale, Bar Hop | gmloader-next, with JeodC's OpenSL ES layer from Ganimoth's gmloader-next | github.com/gmcnaught/gmloader-next, github.com/Ganimoth/gmloader-next | GPL 2; Khronos' OpenSL ES headers: MIT-style. GameMaker's Android runner beside it comes from PortMaster's port of Cursed Castilla (github.com/PortsMaster/PortMaster-New), as it distributes it; Undertale's comes from PortMaster's port of Undertale, the same way; Bar Hop's comes with the game's download |
 | MDK | MDK SDL with the MiSTer port | github.com/nautilusbits/mdk-sdl (built from the github.com/asturur/mdk-sdl fork) | GPL 3 |
+| MechWarrior 2 | MW2-Port | github.com/BatMahn/MW2-Port | GPL 2 or later |
 | Noiz2sa | Kenta Cho's Noiz2sa in ledyba's SDL2 version, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/ledyba/noiz2sa | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML and Boost's smart_ptr: their own (`ports/noiz2sa/LICENSES-libraries.txt`) |
 | Tomb Raider | OpenLara | github.com/XProger/OpenLara | BSD 2-Clause |
+| PARSEC47 | Kenta Cho's PARSEC47 in M-HT's version for D 2 and SDL2, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/M-HT/parsec47, github.com/ledyba/noiz2sa (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister: their own (`ports/parsec47/LICENSES-libraries.txt`) |
 | Plants vs. Zombies | PvZ-Portable 0.2.7 in nullptr97j's fork, with libopenmpt 0.7.13, fmt 11.2.0, miniz and stb_image | github.com/wszqkzqk/PvZ-Portable, github.com/nullptr97j/PvZ-PortMaster, github.com/OpenMPT/openmpt, github.com/fmtlib/fmt | LGPL 3; its framework: PopCap Games Framework License 1.1. libopenmpt: BSD 3-Clause; fmt, miniz and stb_image: MIT. This product includes portions of the PopCap Games Framework, © 2005-2009 PopCap Games, Inc. All rights reserved. (http://popcapframework.sourceforge.net/) |
 | Quake II and its mission packs | Yamagi Quake II 8.60 | github.com/yquake2 | GPL 2 |
 | Quake III Arena, Team Arena | ioquake3 | github.com/ioquake/ioq3 | GPL 2 |
 | Quake and its mission packs | QuakeSpasm 0.97.0 | github.com/sezero/quakespasm | GPL 2 |
 | rRootage | Kenta Cho's rRootage with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/abagames/rrootage, github.com/senquack/rRootage-for-Handhelds (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister in them: their own (`ports/rrootage/LICENSES-libraries.txt`) |
 | Sunstreak | sukoshi1507's port of their own game, with quickjs-ng | github.com/sukoshi1507/sunstreak-pinedra, github.com/quickjs-ng/quickjs | MIT, both |
+| Torus Trooper | Kenta Cho's Torus Trooper in M-HT's version for D 2 and SDL2, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/M-HT/torus_trooper, github.com/ledyba/noiz2sa (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister: their own (`ports/torustrooper/LICENSES-libraries.txt`) |
+| TUMIKI Fighters | Kenta Cho's TUMIKI Fighters in M-HT's version for D 2 and SDL2, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/M-HT/tumiki_fighters, github.com/ledyba/noiz2sa (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister: their own (`ports/tumiki/LICENSES-libraries.txt`) |
 | Voodoo Lights | Sérgio Duarte's screensaver of 1997, its sources as released | discmaster.textfiles.com (the CD "The Best of Down Under Games") | as stated there |
 <!-- /titles -->
 
@@ -117,6 +121,8 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
 - **Maldita Castilla**: the whole game (freeware, Locomalito's, CC BY-NC-ND 4.0).
 - **Noiz2sa's files** (its pictures, music, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's
   release on GitHub, checked by SHA-256.
+- **PARSEC47's files** (its picture, music, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's
+  release on GitHub, checked by SHA-256.
 - **Quake II's demo** comes with Pinedra GPU's package (id Software's demo licence: free copies with
   its licence beside them).
 - **Quake III Arena**: the demo.
@@ -125,6 +131,10 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
   on GitHub, checked by SHA-256.
 - **Sunstreak's files** (its rules, pictures, music and sounds), from its author's release on GitHub, checked by
   SHA-256. MIT, as the port.
+- **Torus Trooper's files** (its picture, music, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the
+  port's release on GitHub, checked by SHA-256.
+- **TUMIKI Fighters' files** (its stages, toys, bullet patterns, music and sounds, Kenta Cho's, BSD 2-Clause), from
+  the port's release on GitHub, checked by SHA-256.
 - **Voodoo Lights' five textures** (the draft above), from discmaster.textfiles.com's archive of the CD
   it came on, each checked by SHA-256. They are the author's, license as stated there.
 <!-- /titles -->

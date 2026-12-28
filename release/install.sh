@@ -87,9 +87,11 @@ GAMES="
     lumines
     lumines2
     mdk
+    mw2
     noiz2sa
     nxengine-evo
     OpenLara
+    parsec47
     pilotwings64
     pinedra-config
     powerstone2
@@ -100,6 +102,8 @@ GAMES="
     rrootage
     sunstreak
     sunstreak-hd
+    torustrooper
+    tumiki
     SuperGeometryDust-pinedra
     vf4
     vf4image

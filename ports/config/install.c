@@ -276,6 +276,63 @@ static int dc_disc(const char *sheet, const char *product, const char *version)
            !memcmp(ip + 0x4A, version, strlen(version));
 }
 
+/* a name of Capcom vs. SNK 2's: a 2 of its own after "SNK" or "CvS" ("Capcom vs. SNK 2 - Millionaire Fighting 2001",
+ * not "Capcom vs. SNK 2000") */
+static int names_cvs2(const char *name)
+{
+    const char *q = strcasestr(name, "snk");
+    if (!q)
+        q = strcasestr(name, "cvs");
+    if (!q)
+        return 0;
+    for (q += 3; *q && !isalnum((unsigned char)*q); q++)
+        ;
+    return *q == '2' && !isdigit((unsigned char)q[1]);
+}
+
+/* the first game's disc of a region by the name dumps have ("Capcom vs. SNK (USA)"; the Japanese one's is "Capcom vs.
+ * SNK - Millennium Fight 2000 (Japan)", and "Capcom vs. SNK (Japan)" is taken for it as well) */
+static int cvs_named(const char *name)
+{
+    int snk = !fnmatch("*capcom*snk*", name, FNM_CASEFOLD);
+    if (names_cvs2(name) || (!snk && fnmatch("*cvs*", name, FNM_CASEFOLD)))
+        return -1;
+    if (!fnmatch(snk ? "*capcom*snk*pro*" : "*cvs*pro*", name, FNM_CASEFOLD))
+        return CVS_PRO;
+    if (!snk)
+        return -1;
+    return !fnmatch("*snk*usa*", name, FNM_CASEFOLD)      ? CVS_USA
+           : !fnmatch("*snk*europe*", name, FNM_CASEFOLD) ? CVS_EUROPE
+           : !fnmatch("*snk*millennium*fight*", name, FNM_CASEFOLD) || !fnmatch("*snk*japan*", name, FNM_CASEFOLD)
+               ? CVS_JAPAN : -1;
+}
+
+/* a sheet by its disc's header, whatever its name; an image that is one file by its name */
+int install_cvs_disc(const char *path)
+{
+    static const char *const PRODUCTS[] = { "T1247M", "T1217M", "T1218N", "T7017D" };       /* CVS_PRO and on */
+    const char *name = strrchr(path, '/'), *dot = strrchr(path, '.');
+    name = name ? name + 1 : path;
+    if (!dot || (strcasecmp(dot, ".gdi") && strcasecmp(dot, ".cue")))
+        return cvs_named(name);
+    for (int k = CVS_PRO; k <= CVS_EUROPE; k++)
+        if (dc_disc(path, PRODUCTS[k], ""))
+            return k;
+    return -1;
+}
+
+int install_disc_own(const char *path)
+{
+    static const char DISC[] = "/cvspro/disc/";
+    const char *name = strrchr(path, '/');
+    size_t n = sizeof DISC - 1, l = name ? (size_t)(name + 1 - path) : 0;
+    if (l < n || strncasecmp(name + 1 - n, DISC, n))
+        return 1;
+    const char *dot = strrchr(name, '.');
+    int k = install_cvs_disc(path);
+    return k == CVS_PRO || (k < 0 && dot && !strcasecmp(dot, ".iso"));
+}
+
 #define G(id, rules, gog, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, gog, NULL }
 #define GS(id, rules, setup, sold, folder) { id, rules, (int)(sizeof rules / sizeof rules[0]), sold, folder, 1, setup }
 /* the titles' rules (install in ports/NAME/port.toml), with what only they need */
@@ -918,6 +975,63 @@ static void sheet_tracks(inst_plan *p, const char *sheet, const char *from, cons
         snprintf(dst, sizeof dst, "%s/%s", ddir, strrchr(fl[take].path, '/') + 1);
         add(p, &fl[take], dst);
     }
+}
+
+/* two files that begin alike, of one size (a disc's track 3 begins with its header) */
+static int same_start(const char *a, const char *b)
+{
+    char x[4096], y[4096];
+    struct stat sa, sb;
+    FILE *f = fopen(a, "rb"), *h = fopen(b, "rb");
+    int r = f && h && fstat(fileno(f), &sa) == 0 && fstat(fileno(h), &sb) == 0 && sa.st_size == sb.st_size;
+    if (r) {
+        size_t n = fread(x, 1, sizeof x, f);
+        r = n == fread(y, 1, sizeof y, h) && !memcmp(x, y, n);
+    }
+    if (f)
+        fclose(f);
+    if (h)
+        fclose(h);
+    return r;
+}
+
+/* Several discs into one folder (Capcom vs. SNK Pro's port's): a file of the sheet's (itself, or a track beside it in
+ * FROM) would go where another disc's lies or is about to go, as every .gdi may call its tracks track01.bin and so on.
+ * Such a disc stays in the install folder whole: the sheet alone would name the other disc's tracks */
+static int tracks_taken(const inst_plan *p, const char *sheet, const char *from, const char *ddir)
+{
+    static char names[SHEET_MAX + 1][256];
+    int n = sheet_names(sheet, names, SHEET_MAX);
+    snprintf(names[n++], sizeof names[0], "%s", strrchr(sheet, '/') + 1);
+    for (int t = 0; t < n; t++) {
+        const char *src = NULL;
+        size_t dl = strlen(from);
+        for (int i = 0; i < nfl && !src; i++)
+            if (fl[i].inst < 0 && !strncasecmp(fl[i].path, from, dl) && fl[i].path[dl] == '/' &&
+                !strcasecmp(fl[i].path + dl + 1, names[t]))
+                src = fl[i].path;
+        if (!src)
+            continue;                   /* (moved already, by an install that was stopped) */
+        char dst[2300];
+        for (int i = 0; i < p->nfiles; i++) {
+            snprintf(dst, sizeof dst, "%s/%s", ddir, names[t]);
+            if (!strcasecmp(p->files[i].dst, dst) && !same_start(p->files[i].src, src))
+                return 1;
+        }
+        DIR *d = opendir(ddir);
+        struct dirent *e;
+        int other = 0;
+        while (d && !other && (e = readdir(d)))
+            if (!strcasecmp(e->d_name, names[t])) {
+                snprintf(dst, sizeof dst, "%s/%s", ddir, e->d_name);
+                other = !same_start(dst, src);
+            }
+        if (d)
+            closedir(d);
+        if (other)
+            return 1;
+    }
+    return 0;
 }
 
 static void scan_game(const char *root, const game_rules *g, const char *dir, inst_plan *p, const char *only,

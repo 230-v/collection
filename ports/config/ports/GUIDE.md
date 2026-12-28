@@ -172,8 +172,8 @@ common name needs more: `in`, the folder it lies in, or `beside`, a file next to
 The size is enough in most cases. The others read the file, so they don't take one that is still inside a setup file
 or a `.7z`.
 
-`install_code.inc` is the exception: a normal new title is data only. Only `cursedcastilla` and `cvs2` have one. If none
-of the keys above can tell the right file, explain why in the pull request that adds the code.
+`install_code.inc` is the exception: a normal new title is data only. Only `cursedcastilla`, `cvs2` and `cvspro`
+have one. If none of the keys above can tell the right file, explain why in the pull request that adds the code.
 
 **Where it goes.** `target-folder` is a folder in the data folder. The SD card doesn't tell `A` from `a`, but a USB drive may: give
 the name the way the program opens it, with `case`, or with `target`, its new name, where it is mixed.
@@ -571,7 +571,7 @@ Install game files: the player puts their own copy into the install folder. What
 
 ### `[[game.install.file]]`
 
-One file, or every file its pattern matches. Which file: match, in, beside, holds, pak. The right version: releases, psp-disc, dreamcast-disc, check. Where it goes: target-folder, target, prefix, case.
+One file, or every file its pattern matches. Which file: match, in, beside, holds, pak. The right version: releases, psp-disc, dreamcast-disc, check. Where it goes: target-folder, target, prefix, case, multi-disc.
 
 | Key | Value | What |
 |---|---|---|
@@ -589,6 +589,7 @@ One file, or every file its pattern matches. Which file: match, in, beside, hold
 | `releases` | tables | The versions that are accepted. A file that is none of them stays in the install folder. |
 | `psp-disc` | text | The image must be of the PSP disc with this id. |
 | `dreamcast-disc` | table | A .gdi or .cue must be of this Dreamcast disc, by the header of its data track. Its tracks come along. |
+| `multi-disc` | true or false | For a .gdi or .cue: the folder takes several discs. One whose tracks have the names of another disc's there stays in the install folder. |
 | `check` | text | A look into the file that only code can do: static int NAME(const char \*path) in install_code.inc beside this file. For a file inside an archive it gets a path that does not exist. |
 
 ### `[[game.install.file.releases]]`

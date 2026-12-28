@@ -384,7 +384,7 @@ class Package:
         for places, check in merged:
             which = ' || '.join('r == ' + p for p in places)
             # (a title's own function sees a file inside an archive too, by its name)
-            unread = '!%s' % check[1] if check[0] else '(fl[i].inst >= 0 || !%s)' % check[1]
+            unread = check[1] if check[0] else '(fl[i].inst >= 0 || %s)' % check[1]
             out.row('install_checks', '                if (%s && %s)\n                    continue;' % (
                 '(%s)' % which if len(places) > 1 else which, unread))
 
@@ -419,19 +419,21 @@ class Package:
             if any(sums) and not all(sums):
                 f.fail('a sha256 for some releases only')
             if any(sums):
-                checks.append((place, (False, self.sums(out, key, releases, len(distinct) == len(releases)))))
+                checks.append((place, (False, '!' + self.sums(out, key, releases, len(distinct) == len(releases)))))
             for r in releases:
                 r[0].done()
         disc = f.get('psp-disc')
         if disc:
-            checks.append((place, (False, 'psp_disc(fl[i].path, %s)' % c(disc))))
+            checks.append((place, (False, '!psp_disc(fl[i].path, %s)' % c(disc))))
         disc = f.table('dreamcast-disc', False)
         if disc:
-            checks.append((place, (False, 'dc_disc(fl[i].path, %s, %s)' % (c(disc.need('product')), c(disc.get('version', str, ''))))))
+            checks.append((place, (False, '!dc_disc(fl[i].path, %s, %s)' % (c(disc.need('product')), c(disc.get('version', str, ''))))))
             disc.done()
         function = self.function(f)
         if function:
-            checks.append((place, (True, function)))
+            checks.append((place, (True, '!' + function)))
+        if f.flag('multi-disc'):
+            checks.append((place, (False, 'tracks_taken(p, fl[i].path, parent, ddir)')))
         first = [c(f.get('in', str, '')), c(f.need('match')), c(f.get('target-folder', str, '')), str(int(f.flag('required'))),
                  str(f.pick('case', {'keep': 0, 'lower': 1, 'upper': 2}, 'keep')),
                  f.pick('pak', {'': 'PAK_ANY', 'quake': 'PAK_Q1', 'quake2': 'PAK_Q2'}, ''), c(f.get('beside')), 'NULL']
