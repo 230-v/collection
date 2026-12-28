@@ -215,7 +215,7 @@ static const game GAMES[] = {
      * data folder on the SD card; the package's run.sh starts his */
     { "super-geometry-dust", "Super Geometry Dust", "super-geometry-dust", "run", "source.txt", "Turbochop's port",
       { "SuperGeometryDust-pinedra" }, { "Free download" }, "", "Turbochop's release, from GitHub", NULL, NULL },
-    { "abuse", "Abuse", "abuse", "run", "abuse-full", "Abuse 1.0.9",
+    { "abuse", "Abuse", "abuse", "run", "abuse-es2", "Abuse 1.0.9",
       { "abuse.lsp", "data/abuse.lsp" }, { "Full game", "Full game" }, "",
       "abuse.lsp and the rest of the 1.0.9 game files", NULL, NULL },
     /* Eclipse Software's Tyrian (1995), freeware since 2004 (2.1): Get the game downloads it (install.c's
@@ -386,6 +386,7 @@ static const struct { const char *id, *core; } CORE_FILES[] = {
     { "ikaruga", VR2_CORE },            /* (these two with their own MiSTer main: main_vr2) */
     { "underdefeat", VR2_CORE },
     { "powerstone2", VR2_CORE },
+    { "abuse", ES2_CORE },
     { "maldita", ES2_CORE },
     { "cursedcastilla", ES2_CORE },
     { "donutdodo", ES2_CORE },

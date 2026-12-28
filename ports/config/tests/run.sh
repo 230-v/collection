@@ -53,6 +53,7 @@ run cvspro_install bash tests/cvspro_install.sh
 run pilotwings64_install bash tests/pilotwings64_install.sh
 run lumines_install bash tests/lumines_install.sh
 run pilotwings64_display sh ../pilotwings64/test-display.sh
+run abuse_es2 bash tests/abuse_es2.sh
 run maldita_install bash tests/maldita_install.sh
 run cursedcastilla_install bash tests/cursedcastilla_install.sh
 run donutdodo_install bash tests/donutdodo_install.sh

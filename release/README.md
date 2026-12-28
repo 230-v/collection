@@ -55,7 +55,7 @@ This release has:
   Pinedra SPEC VR2 core)
 - Pilotwings 64 (Turbochop's port, which Pinedra Collection installs from
   their GitHub)
-- Abuse (Abuse 1.0.9, ported by Turbochop)
+- Abuse (Abuse 1.0.9, ported by Turbochop, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Cave Story (NXEngine-evo)
 - Maldita Castilla (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Cursed Castilla, which is Maldita Castilla EX (gmloader-next, drawn by
@@ -87,6 +87,11 @@ and in-game settings with the game. **Delete** removes them too. To keep them, u
 [standalone uninstall script](https://github.com/Turbochop/super-geometry-dust-pinedra/releases/latest/download/uninstall_super_geometry_dust.sh)
 from the port's release instead.
 More games are coming in later releases.
+
+**Abuse** now uses the ES2 core from both Collection and the MiSTer menu.
+An update keeps your existing game files, saves, settings, effects and music cache.
+For a new installation, choose Get the game or put the contents of the 1.0.9
+release's `share/abuse` directory in `games/pinedra/abuse` or its `data` subfolder.
 
 This is a beta: please report anything that breaks (see "When something goes
 wrong"). News and new versions: https://www.patreon.com/pinedragpu
