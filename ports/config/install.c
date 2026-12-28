@@ -2592,6 +2592,14 @@ static const demo_src DEMOS[] = {
       "github.com", "70f47c1a134a8eae6839267dd7e5a6d803e90d69a90c89625f4562238748801d", "pinedra/parsec47/data", 4789675,
       { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 4309020, 1, NULL,
       { { NULL, NULL, NULL, 0 } }, NULL },
+    /* Torus Trooper (Kenta Cho, 2004; BSD 2-Clause), from the port's release v0.1.2 on GitHub: the folder with the
+     * author's picture, music, sounds and bullet patterns whole. The program is built here (ports/torustrooper), so
+     * the zip's stays out */
+    { "torustrooper", "https://github.com/sukoshi1507/torustrooper-pinedra/releases/download/v0.1.2/"
+      "torustrooper-pinedra-0.1.2.zip",
+      "github.com", "529790121c75a9d8890afe579e33d209c4f286997703ac65680502b6331b33d3", "pinedra/torustrooper/data", 6325659,
+      { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 5727222, 1, NULL,
+      { { NULL, NULL, NULL, 0 } }, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/install_demos.inc"
 #endif
