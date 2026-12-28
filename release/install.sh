@@ -94,6 +94,7 @@ GAMES="
     pinedra-config
     powerstone2
     prboom-plus
+    pvz
     quake2
     quakespasm
     rrootage

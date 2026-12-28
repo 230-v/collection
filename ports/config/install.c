@@ -1989,9 +1989,9 @@ static int fetch_one(const char *stage, const demo_src *d, long long before)
         return 1;
     }
     size_t zl = strlen(d->url);
-    if (zl > 4 && !strcmp(d->url + zl - 4, ".zip")) {
+    if ((zl > 4 && !strcmp(d->url + zl - 4, ".zip")) || (zl > 5 && !strcmp(d->url + zl - 5, ".port"))) {
         /* a zip whose files are listed (a release of a game's port: its game files out of it, at their paths
-         * below `dir`) */
+         * below `dir`). PortMaster's .port files are zips too */
         un[a++] = "unzip";
         un[a++] = "-o";
         un[a++] = "-q";

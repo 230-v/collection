@@ -14,6 +14,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 |---|---|---|---|
 | [Abuse](abuse/) (`abuse`) | `abuse` | metinc/abuse 1.0.9 (`fc0aa17`) on the ES2 profile's core | Get the game downloads the data from the upstream release |
 | Animal Crossing (`animalcrossing`) | `animalcrossing` | kimchiman52's port, its release | your copy: the USA GameCube disc's image |
+| [Bar Hop](barhop/) (`barhop`) | `barhop` | gmloader-next ([`gmloader`](gmloader/), shared) with the game's own GameMaker runner; on the ES2 profile's core | free: Get the game takes the game and GameMaker's runner from PortMaster's port |
 | [Border Down](borderdown/) (`borderdown`) | `borderdown` | hust's port for the SPEC VR2 core, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's GD-ROM (MAME's `bdrdown` set) |
 | [Cash Cow DX](cashcowdx/) (`cashcowdx`) | `cashcowdx` | Godot 4.3 with [gmcnaught's port](https://github.com/gmcnaught/cash.cow.dx-mister)'s changes | your copy of the GOG release or of Steam's: `CashCowDX.pck`, one version (SHA-256 in `config/install.c`) |
 | Cave Story (`cavestory`) | `cavestory` | NXEngine-evo (commit `decfe24`) | freeware: Get the game downloads it |
@@ -47,6 +48,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 | Tomb Raider (`openlara`) | `openlara` | OpenLara (commit `3b268ca4`) | your copy (GOG, Steam, or the CD) |
 | Pilotwings 64 (`pilotwings64`) | `pilotwings64` | [Turbochop's native port](https://github.com/Turbochop/pilotwings64-pinedra) 0.1.2 | your US Nintendo 64 cartridge dump (.z64, .v64 or .n64) |
 | [Power Stone 2](powerstone2/) (`powerstone2`) | `powerstone2` | kimchiman52's port for the SPEC VR2 core, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the USA Dreamcast disc's image (T-1211N, version 1.000) |
+| [Plants vs. Zombies](pvz/) (`pvz`) | `pvz` | [PvZ-Portable](https://github.com/wszqkzqk/PvZ-Portable) 0.2.7 in [nullptr97j's fork](https://github.com/nullptr97j/PvZ-PortMaster) (`0aace1e`); on the ES2 profile's core | your copy of the Game of the Year Edition: `main.pak` |
 | Quake II (`q2`) | `quake2` | Yamagi Quake II 8.60 (`QUAKE2_8_60`) | your copy, or the demo that comes with Pinedra GPU |
 | Q2 Reckoning (`reckoning`) | `quake2` | the same, xatrix `XATRIX_2_17` | your copy (comes with Quake II) |
 | Q2 Ground Zero (`groundzero`) | `quake2` | the same, rogue `ROGUE_2_16` | your copy (comes with Quake II) |
@@ -62,6 +64,7 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 | Touhou 7 (`th07`) | `th07` | kimchiman52's port, its release | your copy: the Windows game, version 1.00b |
 | Tyrian (`tyrian`) | `tyrian` | OpenTyrian (commit `26e40a2`) | freeware: Get the game downloads Tyrian 2.1, or your copy of Tyrian 2000 (GOG) |
 | Under Defeat (`underdefeat`) | `underdefeat` | hust's port for the SPEC VR2 core, its release | your copy: the arcade's GD-ROM (MAME's `undefeat` set) |
+| [Undertale](undertale/) (`undertale`) | `undertale` | gmloader-next ([`gmloader`](gmloader/), shared) with the GameMaker runner of PortMaster's port of the game; on the ES2 profile's core | your copy (Steam or GOG, Windows or Linux): `data.win` or `game.unx` and the `*.ogg` files beside it |
 | [Virtua Fighter 4 - Final Tuned (Pinedra Edition)](virtuafighter4/) (`virtuafighter4`) | `virtuafighter4` | Tourniquet's port of the arcade game for the SPEC VR2 core, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's GD-ROM (MAME's `vf4tuned` set) |
 | [Virtua Tennis 2](virtuatennis2/) (`virtuatennis2`) | `virtuatennis2` | Tourniquet's port of the arcade game for the SPEC VR2 core, its release (`VERSION`, SHA-256 in `build.sh`) | your copy: the arcade's GD-ROM (MAME's `vtennis2` set) |
 | Voodoo Lights (`voodoo-lights`) | `voodoo-lights` | Voodoo Lights 1997 (its sources as released), a Glide shim of ours. | the author's textures: Get the game downloads them from the CD's archive |

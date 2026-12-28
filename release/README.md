@@ -25,6 +25,7 @@ This release has:
 
 <!-- titles: guide_list -->
 - Abuse (Abuse 1.0.9, ported by Turbochop, drawn by Pinedra GPU's OpenGL ES 2 core)
+- Bar Hop (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Border Down (hust's port: the arcade game's own program, drawn by the
   Pinedra SPEC VR2 core)
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
@@ -66,6 +67,8 @@ This release has:
   their GitHub)
 - Power Stone 2 (kimchiman52's port: the Dreamcast game's own program, drawn
   by the Pinedra SPEC VR2 core)
+- Plants vs. Zombies (PvZ-Portable in nullptr97j's fork, drawn by Pinedra
+  GPU's OpenGL ES 2 core)
 - Quake II (Yamagi Quake II) with The Reckoning, Ground Zero and the
   Quake II demo
 - Quake III Arena (ioquake3) with Team Arena
@@ -77,6 +80,7 @@ This release has:
 - Touhou 6, Touhou 7 and Animal Crossing (kimchiman52's ports, which
   Pinedra Collection installs from their GitHub)
 - Tyrian (OpenTyrian)
+- Undertale (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Virtua Fighter 4 - Final Tuned (Pinedra Edition) (Tourniquet's
   port: the arcade game's own program, drawn by the Pinedra SPEC VR2 core)
 - Virtua Tennis 2 (Tourniquet's port: the arcade game's own program, drawn
@@ -96,8 +100,8 @@ Doom, Duke Nukem 3D, Heretic, Quake III Arena and Quake.
 it needs beside its port:
 
 <!-- titles: names get_game -->
-Abuse, Cave Story, GLExcess, Gunroar, Maldita Castilla, Noiz2sa, rRootage,
-Sunstreak, Super Geometry Dust, Tyrian and Voodoo Lights.
+Abuse, Bar Hop, Cave Story, GLExcess, Gunroar, Maldita Castilla, Noiz2sa,
+rRootage, Sunstreak, Super Geometry Dust, Tyrian and Voodoo Lights.
 <!-- /titles -->
 
 More games are coming in later releases.
@@ -231,6 +235,13 @@ Mission packs need the full version of their game.
 What each game needs, and what to know about it:
 
 <!-- titles: guide -->
+Bar Hop is Hypnotic Owl's free rhythm game of 2022 after Frogger: hop to the
+bar and back home on seven days, in time with the music. "Get the game"
+downloads it from PortMaster's port (17 MB), so the MiSTer has to be online for
+it. The D-pad or the left stick hops, and A, B or Start confirms. Select goes
+from a game back to the title, and from the title out of the game. The game's
+site: https://hypnoticowl.itch.io/bar-hop
+
 Border Down is hust's port of G.rev's arcade game, on the Pinedra SPEC VR2
 core. It needs the arcade's GD-ROM as MAME's bdrdown set has it (Rev A):
 `gdl-0023a.chd` and `bdrdown.zip`, both. It installs as Chaos Field does: its
@@ -460,6 +471,18 @@ minute or two. Pads work as Dreamcast pads; set the buttons once in the OSD.
 To leave, open the OSD and choose Quit to Pinedra Collection. kimchiman52's
 port: https://github.com/kimchiman52/powerstone2-mister
 
+Plants vs. Zombies needs `main.pak` from your own copy of the Game of the Year
+Edition, for example Steam's: copy the file from the installed game's folder
+into the install folder. The game's first edition does not work. The left stick
+or the D-pad moves the cursor, from square to square on the lawn. B clicks and
+plants, A takes the shovel, L and R choose a seed packet, and Y hits with the
+hammer and pulls the slot machine's lever. Start opens the menu and Select
+pauses. A mouse works too. The game loads for some 20 seconds. The level is saved
+when you leave through the OSD's Quit to Pinedra Collection, and the game offers
+to continue it. 640 x 480 is the smallest size its texts can be read at.
+PvZ-Portable: https://github.com/wszqkzqk/PvZ-Portable, the fork:
+https://github.com/nullptr97j/PvZ-PortMaster
+
 The Quake II demo comes with Pinedra: "Get the demo" on Quake II's page
 installs it, and it plays the demo's three levels until you add the full game
 (with update_all it's there right away).
@@ -509,6 +532,16 @@ undefeat.zip. Its first start unpacks the GD-ROM, which takes a minute or two.
 The Pinedra SPEC VR2 core draws for it too, and it has the NAOMI BIOS option
 as Ikaruga has. Its other options are in its OSD. hust's port:
 https://archive.org/details/underdefeat-mister
+
+Undertale is Toby Fox's role-playing game of 2015, which is sold on Steam and
+GOG. It needs the files of your own installed copy, the Windows or the Linux
+version: copy the game's folder (`data.win` and the `.ogg` files beside it;
+the Linux version's `assets` folder) into the install folder. The game's first
+start packs the music, which takes some 20 seconds. The left stick or the
+D-pad moves, the lower button confirms, the right one cancels, the upper or
+left one opens the game's menu, and Start confirms too. For a 15 kHz CRT the
+game's settings have 15 kHz lines, "240p and 480i": steady 240 lines, and all
+480 in battles. To leave, open the OSD and choose Quit to Pinedra Collection.
 
 Virtua Fighter 4 - Final Tuned (Pinedra Edition): Sega's 2004 fighting game for
 the NAOMI 2 board, the last version of Virtua Fighter 4. Originally decompiled
@@ -578,8 +611,8 @@ Some games keep their music in a form the Music Player cannot read:
 
 <!-- titles: names no_music -->
 Animal Crossing, the arcade version of Crazy Taxi, Giga Wing 2, KOF Neowave,
-Lumines, Lumines II, Pilotwings 64, Virtua Fighter 4 FT, Virtua Tennis 2 and
-Zero Gunner 2.
+Lumines, Lumines II, Pilotwings 64, Plants vs. Zombies, Virtua Fighter 4 FT,
+Virtua Tennis 2 and Zero Gunner 2.
 <!-- /titles -->
 
 Pinedra Collection's Settings, General, Processor clock sets how fast the

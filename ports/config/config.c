@@ -4066,9 +4066,10 @@ static int vr2_row(int g, int n)
 static int vr2_own(int g) { return vr2_row(g, 0); }
 static int vr2_own2(int g) { return vr2_row(g, 1); }
 
-/* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla and Cursed Castilla
- * (GameMaker). Faster without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh
- * sets both. Lumines and Lumines II the same: their steps are the PSP's display's */
+/* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla, Cursed Castilla and
+ * Bar Hop (GameMaker). Faster without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh
+ * sets both. Lumines and Lumines II the same: their steps are the PSP's display's. Undertale (GameMaker) takes 30
+ * steps a second, one a picture: its run.sh sets vertical sync and a frame rate of 30 */
 static int paced_game(int g)
 {
     return game_flag(g, GF_PACED);

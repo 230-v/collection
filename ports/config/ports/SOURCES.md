@@ -58,6 +58,9 @@ differ. A distributor is not a publisher.
 | Cursed Castilla (`cursedcastilla`) | `publishers` | Abylight Studios | [steampowered.com](https://store.steampowered.com/app/534290/) |  |
 | Donut Dodo (`donutdodo`) | `publishers` | pixel games SARL-S | [steampowered.com](https://store.steampowered.com/app/1779560/) | Flynn's Arcade published the Switch version |
 | Cash Cow DX (`cashcowdx`) | `publishers` | pixel games SARL-S | [steampowered.com](https://store.steampowered.com/app/2225830/) | Sebastian Kostka's studio |
+| Undertale (`undertale`) | `publishers` | Toby Fox | [steampowered.com](https://store.steampowered.com/app/391540/) | The PC version. The page has the name as tobyfox |
+| Plants vs. Zombies (`pvz`) | `publishers` | PopCap Games | [wikipedia.org](https://en.wikipedia.org/wiki/Plants_vs._Zombies_(video_game)) | [Steam](https://store.steampowered.com/app/3590/) lists Electronic Arts too, which bought PopCap later |
+| Bar Hop (`barhop`) | `publishers` | Hypnotic Owl | [itch.io](https://hypnoticowl.itch.io/bar-hop) | Released on the author's own page |
 
 The platforms are from the titles' own texts and READMEs here, and from the pages above.
 

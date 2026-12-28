@@ -490,7 +490,7 @@ class Package:
             node.fail('its steps need "fetch", and "place-files" or "place-folder"')
         n = steps['fetch'][0]
         url, size, total, alone = n.need('url'), n.need('size', int), n.need('sha256'), n.get('target')
-        host = re.sub(r'^www\.', '', url.split('/')[2])
+        host = re.sub(r'^www\.', '', url.split('/')[2]).replace('raw.githubusercontent.com', 'github.com')
         behind = steps['skip'][0].need('bytes', int) if 'skip' in steps else 0
         lha, first, second = None, None, None
         if 'unpack-inner' in steps:

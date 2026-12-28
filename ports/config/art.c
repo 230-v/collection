@@ -1063,10 +1063,11 @@ int art_known(const char *id) { return recipe_of(id) != NULL; }
 
 /* where libretro-thumbnails keeps a game's title screen (its own name for the arcade set Pinedra Collection
  * installs), NULL none: the games whose own files may give no picture (gibletto's ports with their arcade
- * version alone, Ikaruga before its first start, Under Defeat, Animal Crossing, Cursed Castilla, whose logo it
- * is), and MDK and Dark Forces
+ * version alone, Ikaruga before its first start, Under Defeat, Animal Crossing, Cursed Castilla and Undertale,
+ * whose logo it is), and MDK and Dark Forces
  * (art_thumb_first). Voodoo Lights': this repository's ports/voodoo-lights/title.png, as no file of the game
- * gives one, and Sunstreak's ports/sunstreak/title.png, which its author made for it */
+ * gives one, and Sunstreak's ports/sunstreak/title.png, which its author made for it. Bar Hop's: PortMaster's picture
+ * of the game, at the commit its files come from (install.c) */
 const char *art_thumb(const char *id)
 {
     static const struct { const char *id, *url; } T[] = {

@@ -26,10 +26,11 @@ folder. The patches are changes to those projects and are under the same licence
 | Hexen, Deathkings, Heretic | dsda-doom 0.25.6 | github.com/kraflab/dsda-doom | GPL 2 |
 | Homeworld | Gardens of Kadesh, the HomeworldSDL fork of Relic's source | gitlab.com/gardens-of-kadesh/gardens-of-kadesh | Relic End-User License Agreement (non-commercial use only), MIT on top for contributed code |
 | Homeworld's cutscenes | FFmpeg 7.1.1 (Bink's demuxer and decoders, libswscale; shared libraries in the package's lib/) | ffmpeg.org | LGPL 2.1 or later |
-| Maldita Castilla, Cursed Castilla | gmloader-next | github.com/gmcnaught/gmloader-next | GPL 2. GameMaker's Android runner beside it comes from PortMaster's port of Cursed Castilla (github.com/PortsMaster/PortMaster-New), as it distributes it |
+| Maldita Castilla, Cursed Castilla, Undertale, Bar Hop | gmloader-next, with JeodC's OpenSL ES layer from Ganimoth's gmloader-next | github.com/gmcnaught/gmloader-next, github.com/Ganimoth/gmloader-next | GPL 2; Khronos' OpenSL ES headers: MIT-style. GameMaker's Android runner beside it comes from PortMaster's port of Cursed Castilla (github.com/PortsMaster/PortMaster-New), as it distributes it; Undertale's comes from PortMaster's port of Undertale, the same way; Bar Hop's comes with the game's download |
 | MDK | MDK SDL with the MiSTer port | github.com/nautilusbits/mdk-sdl (built from the github.com/asturur/mdk-sdl fork) | GPL 3 |
 | Noiz2sa | Kenta Cho's Noiz2sa in ledyba's SDL2 version, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/ledyba/noiz2sa | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML and Boost's smart_ptr: their own (`ports/noiz2sa/LICENSES-libraries.txt`) |
 | Tomb Raider | OpenLara | github.com/XProger/OpenLara | BSD 2-Clause |
+| Plants vs. Zombies | PvZ-Portable 0.2.7 in nullptr97j's fork, with libopenmpt 0.7.13, fmt 11.2.0, miniz and stb_image | github.com/wszqkzqk/PvZ-Portable, github.com/nullptr97j/PvZ-PortMaster, github.com/OpenMPT/openmpt, github.com/fmtlib/fmt | LGPL 3; its framework: PopCap Games Framework License 1.1. libopenmpt: BSD 3-Clause; fmt, miniz and stb_image: MIT. This product includes portions of the PopCap Games Framework, © 2005-2009 PopCap Games, Inc. All rights reserved. (http://popcapframework.sourceforge.net/) |
 | Quake II and its mission packs | Yamagi Quake II 8.60 | github.com/yquake2 | GPL 2 |
 | Quake III Arena, Team Arena | ioquake3 | github.com/ioquake/ioq3 | GPL 2 |
 | Quake and its mission packs | QuakeSpasm 0.97.0 | github.com/sezero/quakespasm | GPL 2 |
@@ -104,6 +105,8 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
   first time a MIDI game or tune plays. EAWPats is free to use and pass on but not to sell; some of its
   instruments are derived from Gravis patches, whose own terms are unclear. Pinedra does not host it.
 <!-- titles: notice_data -->
+- **Bar Hop** (free, Hypnotic Owl's) with GameMaker's Android runner, YoYo Games', and a picture of the game, from
+  PortMaster's port on GitHub, which has the author's permission to pass the game on. The game is checked by SHA-256.
 - **Cave Story**: the whole game (freeware).
 - **Doom**: the shareware episode.
 - **Duke Nukem 3D**: the shareware episode.
