@@ -235,8 +235,8 @@ static const game GAMES[] = {
       NULL, NULL },
     { "mdk", "MDK", "mdk", "run", "mdk", "MDK SDL",
       { "TRAVERSE/TRAVSPRT.BNI" }, { "Full game" }, "", "TRAVERSE, FALL3D, STREAM and MISC from MDK", NULL, NULL },
-    { "openxw", "Star Wars: X-Wing", "openxw", "run", "openxw", "OpenXW",
-      { "1998/IVFiles/XWING.OPT", "1994", "1993/RESOURCE/BMISSION.LFD" }, { "1998", "1994 CD", "1993" }, "",
+    { "openxw", "Star Wars - X-Wing", "openxw", "run", "openxw", "OpenXW",
+      { "1998/XWINGCD/TALK/ACKBAR/ACKBAR.P02", "1994/game.gog", "1993/TOUR5.XID" }, { "1998", "1994 CD", "1993" }, "",
       "One or more X-Wing folders named 1993 (B-Wing), 1994 (CD) or 1998 (Windows)", NULL, NULL },
     { "pilotwings64", "Pilotwings 64", "pilotwings64", "run", "pilotwings64", "Turbochop's native port",
       { "pilotwings64.rom" }, { "USA" }, "", "Your USA cartridge dump (.z64, .v64 or .n64)", NULL, NULL },
@@ -747,8 +747,11 @@ static void games_scan(void)
         snprintf(gdata[i], sizeof gdata[i], "%s", data_path(GAMES[i].dir));
         ggone[i] = data_offline(GAMES[i].dir, gdata[i]);
         gs[i].data = -1;
+        int xw = !strcmp(GAMES[i].id, "openxw");
+        if (xw)
+            gmask[i] = install_openxw_versions(gdata[i]);
         for (int k = 0; k < 3 && GAMES[i].data[k]; k++)
-            if (data_exists(i, GAMES[i].data[k])) {
+            if (xw ? (gmask[i] & (1u << k)) != 0 : data_exists(i, GAMES[i].data[k])) {
                 gs[i].data = k;
                 break;
             }
@@ -2311,6 +2314,8 @@ static int del_spawn(int go)
  * shareware episode or Quake II's demo) */
 static int data_in_folder(int h)
 {
+    if (!strcmp(GAMES[h].id, "openxw"))
+        return gmask[h] != 0;   /* the CD can also be installed as extracted files */
     char p[1100];
     for (int k = 0; k < 3 && GAMES[h].data[k]; k++) {
         snprintf(p, sizeof p, "%.511s/%s", gdata[h], GAMES[h].data[k]);
@@ -4094,7 +4099,8 @@ static int res_ok(int g, int k)
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "960x540") || !strcmp(RES[k], "960x720")
                || !strcmp(RES[k], "1280x720");
     if (!strcmp(GAMES[g].id, "openxw"))
-        return !strcmp(RES[k], "640x480");
+        return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "720x540") || !strcmp(RES[k], "800x600")
+               || !strcmp(RES[k], "960x720") || !strcmp(RES[k], "1440x1080");
     if (!strcmp(GAMES[g].id, "abuse"))
         return !strcmp(RES[k], "640x480");
     /* Maldita Castilla: drawn at 320 x 240 (its world is 288 x 216) whatever the setting, enlarged by the core */
@@ -4943,6 +4949,12 @@ static int save_game(int g)
     return save_file_x(GAMES[g].id, GAMES[g].name, SETTINGS, NSET, v, addon_want(g) && addon_sel[g][0] ? extra : NULL);
 }
 
+static int fixed_modes(int g)
+{
+    const char *id = GAMES[g].id;
+    return !strcmp(id, "mdk") || !strcmp(id, "darkforces") || !strcmp(id, "openxw");
+}
+
 /* the size RES[n] (p240: as 640 x 240) into the game's file or Pinedra's settings (the Resolution
  * row's menu) */
 static int size_set(int g, int n, int p240)
@@ -4953,8 +4965,8 @@ static int size_set(int g, int n, int p240)
     char d[1024];
     game_dir(g, d, sizeof d);
     int rw = w, rh = h;
-    /* MDK and Dark Forces offer fixed modes. Let the driver scale its full 640 x 480 window into the visible area. */
-    if (strcmp(GAMES[g].id, "mdk") && strcmp(GAMES[g].id, "darkforces"))
+    /* Let the driver scale fixed modes into the visible area. */
+    if (!fixed_modes(g))
         pnd_area_window(&rw, &rh, area_pct());
     int r = z->game ? gamecfg_write(d, GAMES[g].id, gs[g].data, rw, rh) : 0;
     if (r < 0)
@@ -4974,7 +4986,7 @@ static void area_games(void)
 {
     for (int g = 0; g < NGAMES; g++) {
         gsize *z = &gsz[g];
-        if (!strcmp(GAMES[g].id, "mdk") || !strcmp(GAMES[g].id, "darkforces"))
+        if (fixed_modes(g))
             continue;
         int rw = z->w, rh = z->h;
         pnd_area_window(&rw, &rh, area_pct());
@@ -5884,7 +5896,8 @@ static void install_state(void)
         /* a game whose data a download brings and nothing else (Cave Story, GLExcess: 0.25.0): Get the game
          * alone, no install folder */
         can_inst[g] = (install_known(GAMES[g].id) || install_demo(GAMES[g].id, NULL) || ext_game(g)) && engine_ok(g) &&
-                      (gs[g].data < 0 || partial(g) || music_missing(g) || main_more(g) || vr2_more(g));
+                      (gs[g].data < 0 || partial(g) || music_missing(g) || main_more(g) || vr2_more(g) ||
+                       (!strcmp(GAMES[g].id, "openxw") && gmask[g] != 7u));
         found_inst[g] = found_usb[g] = 0;
         addon_inst[g] = 0;
         if (can_inst[g] && install_known(GAMES[g].id)) {
@@ -9989,6 +10002,14 @@ static float game_head(int g, float x, float y, float iw, float a, int *two_out)
     /* what its data is; gibletto's ports: the versions there */
     char kinds[128];
     const char *kd = gs[g].data >= 0 ? GAMES[g].kind[gs[g].data] : "";
+    if (!strcmp(GAMES[g].id, "openxw") && gmask[g]) {
+        kinds[0] = 0;
+        for (int k = 0; k < 3; k++)
+            if (gmask[g] & (1u << k))
+                snprintf(kinds + strlen(kinds), sizeof kinds - strlen(kinds), "%s%s",
+                         *kinds ? ", " : "", GAMES[g].kind[k]);
+        kd = kinds;
+    }
     if (vr2_two(g) >= 0 && gmask[g] == 3u)
         kd = "Arcade (NAOMI) and Dreamcast";
     if (main_game(g) && gs[g].data >= 0) {

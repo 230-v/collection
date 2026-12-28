@@ -348,7 +348,9 @@ keeps Bilinear. In Enhanced, select Show advanced to change the resolution,
 detail distances, mipmaps, MSAA or analogue camera. Turbochop's port:
 https://github.com/Turbochop/pilotwings64-pinedra
 
-X-Wing accepts one or more installed editions under separate year folders
+X-Wing needs a keyboard for pilot registration. Place GOG's 1998 Windows
+setup file or the 1994 CD's `game.gog` directly in `pinedra/install/`.
+For extracted files, X-Wing accepts one or more editions in year folders
 in `pinedra/install/`. Use `1993/` for the DOS game with B-Wing, `1994/`
 for the Collector's CD files or GOG's game.gog (89,526,528 bytes), and
 `1998/` for the Windows game's IVFiles, X-Wing Data and XWINGCD folders.

@@ -850,9 +850,12 @@ static const rule MDK[] = {
 static const long long xw_cd_sizes[] = { 89526528, 0 };
 enum { XW_CD_IMAGE = 0 };
 static const rule OPENXW[] = {
-    [XW_CD_IMAGE] = RS(xw_cd_sizes, "1994", "game.gog", "1994", 0, 1, PAK_ANY, NULL, NULL),
+    [XW_CD_IMAGE] = RS(xw_cd_sizes, "", "game.gog", "1994", 0, 1, PAK_ANY, NULL, NULL),
     XW_DOS("1993"),
     XW("1993", "SMALL.FNT", 0),
+    XW("1993", "SHIP1.XID", 1), XW("1993", "SHIP2.XID", 1),
+    XW("1993", "SHIP3.XID", 1), XW("1993", "SHIP4.XID", 1),
+    XW("1993", "TOUR1.XID", 1), XW("1993", "TOUR2.XID", 1), XW("1993", "TOUR3.XID", 1),
     XW("1993/RESOURCE", "BMISSION.LFD", 1), XW("1993", "TOUR5.XID", 1),
     XW_DOS("1994"),
     XW("1994/RESOURCE", "BLAST.LFD", 1), XW("1994/RESOURCE", "SFX.LFD", 1),
@@ -862,14 +865,23 @@ static const rule OPENXW[] = {
     XW("1994/RESOURCE", "INMUSIC.LFD", 1), XW("1994/RESOURCE", "MISSIONS.LFD", 1),
     XW("1994/RESOURCE", "MAINMENU.LFD", 1), XW("1994/CLASSIC", "*.*", 1),
     XW("1998/IVFiles", "XWING.OPT", 1), XW("1998/IVFiles", "*.OPT", 0),
-    XW("1998/IVFiles", "*.ACT", 0), XW("1998/IVFiles", "*.LST", 1),
+    XW("1998/IVFiles", "*.ACT", 0), XW("1998/IVFiles", "*.LST", 0),
+    XW("1998/IVFiles", "SPEC320.LST", 1), XW("1998/IVFiles", "SPEC640.LST", 1),
+    XW("1998/IVFiles", "SPEC2320.LST", 1), XW("1998/IVFiles", "SPEC2640.LST", 1),
+    XW("1998/IVFiles", "SPEC3320.LST", 1), XW("1998/IVFiles", "SPEC3640.LST", 1),
+    XW("1998/IVFiles", "DSTAR320.LST", 1), XW("1998/IVFiles", "DSTAR640.LST", 1),
     XW("1998/X-Wing Data", "*.XID", 1), XW("1998/X-Wing Data", "*.FNT", 1),
-    XW("1998/X-Wing Data", "VGA.PAC", 1), XW("1998/X-Wing Data/CP640", "*.PNL", 1),
+    XW("1998/X-Wing Data", "VGA.PAC", 1), XW("1998/X-Wing Data/CP640", "*.PNL", 0),
+    XW("1998/X-Wing Data/CP640", "XWINGP.PNL", 1), XW("1998/X-Wing Data/CP640", "YWINGP.PNL", 1),
+    XW("1998/X-Wing Data/CP640", "AWINGP.PNL", 1), XW("1998/X-Wing Data/CP640", "BWINGP.PNL", 1),
+    XW("1998/X-Wing Data/CP640", "PARTS.PNL", 1),
     XW("1998/X-Wing Data/CP640", "*.LFD", 0), XW("1998/X-Wing Data/CP640", "*.INT", 0),
-    XW("1998/X-Wing Data/RESOURCE", "*.ICO", 0),
-    XW("1998/X-Wing Data/RESOURCE", "*.LFD", 1), XW("1998/X-Wing Data/MISSION", "*.*", 1),
-    XW("1998/X-Wing Data/CLASSIC", "*.*", 1), XW("1998/XWINGCD/MUSIC", "*.WAV", 1),
-    XW("1998/XWINGCD/TALK/ACKBAR", "*.*", 1), XW("1998/XWINGCD/TALK/DODONNA", "*.*", 0),
+    XW("1998/X-Wing Data/RESOURCE", "*.ICO", 0), XW("1998/X-Wing Data/RESOURCE", "*.LFD", 0),
+    XW("1998/X-Wing Data/RESOURCE", "MAINMENU.LFD", 1), XW("1998/X-Wing Data/RESOURCE", "XWING.LFD", 1),
+    XW("1998/X-Wing Data/RESOURCE", "BLAST.LFD", 1), XW("1998/X-Wing Data/MISSION", "*.*", 1),
+    XW("1998/X-Wing Data/CLASSIC", "*.*", 1), XW("1998/XWINGCD/MUSIC", "*.WAV", 0),
+    XW("1998/XWINGCD/MUSIC", "MAINMENU.WAV", 1), XW("1998/XWINGCD/TALK/ACKBAR", "ACKBAR.P02", 1),
+    XW("1998/XWINGCD/TALK/ACKBAR", "*.*", 0), XW("1998/XWINGCD/TALK/DODONNA", "*.*", 0),
     XW("1998/XWINGCD/X-WING DATA/RESOURCE", "*.LFD", 0),
 };
 #undef XW_DOS
@@ -1015,8 +1027,9 @@ static const game_rules GAMES[] = {
       "main.pak from the installed game's folder (Steam: 45,453,180 bytes), by itself or with the folder"),
     GS("mdk", MDK, "setup_mdk_1.0_hotfix_(56405).exe", "The original MDK is on GOG.",
       "the TRAVERSE, FALL3D, STREAM and MISC folders from the installed game"),
-    G("openxw", OPENXW, 2, "X-Wing Special Edition on GOG and Steam includes three editions.",
-      "one or more folders named 1993 (B-Wing), 1994 (game.gog or CD files) or 1998 (Windows)"),
+    GS("openxw", OPENXW, "setup_star_warstm_x-wing_(1998)_1.0_(46351).exe",
+      "X-Wing Special Edition on GOG and Steam includes three editions.",
+      "the 1994 game.gog or folders named 1993 (B-Wing), 1994 (CD files) or 1998 (Windows)"),
     G("darkforces", DARKFORCES, 0, "Use your installed copy of the original PC release of Star Wars: Dark Forces.",
       "DARK.GOB, SOUNDS.GOB, SPRITES.GOB, TEXTURES.GOB and the LFD folder"),
 #ifdef PND_OVERLAY
@@ -1426,6 +1439,54 @@ static int dst_has(const char *dir, const char *name)
     return r;
 }
 
+/* Use the same requirements for Launch and Install. A directory or the first
+ * file copied during an interrupted install does not make an edition playable. */
+static unsigned xw_bit(const rule *r)
+{
+    return r->dest[3] == '8' ? 1u : r->dest[3] == '4' ? 2u : 4u;
+}
+
+static int xw_has(const char *dir, const rule *r)
+{
+    struct stat st;
+    char path[PATHLEN + 300];
+    if (!strchr(r->pattern, '*')) {
+        snprintf(path, sizeof path, "%s/%s", dir, r->pattern);
+        return !stat(path, &st) && S_ISREG(st.st_mode) && (!r->sizes || st.st_size == r->sizes[0]);
+    }
+    DIR *d = opendir(dir);
+    if (!d)
+        return 0;
+    struct dirent *e;
+    int found = 0;
+    while (!found && (e = readdir(d))) {
+        if (fnmatch(r->pattern, e->d_name, FNM_CASEFOLD | FNM_PERIOD))
+            continue;
+        snprintf(path, sizeof path, "%s/%s", dir, e->d_name);
+        found = !stat(path, &st) && S_ISREG(st.st_mode);
+    }
+    closedir(d);
+    return found;
+}
+
+unsigned install_openxw_versions(const char *dir)
+{
+    unsigned mask = 7u;
+    char path[PATHLEN];
+    snprintf(path, sizeof path, "%s/1994", dir);
+    int image = xw_has(path, &OPENXW[XW_CD_IMAGE]);
+    for (size_t i = 0; i < sizeof OPENXW / sizeof OPENXW[0]; i++) {
+        const rule *r = &OPENXW[i];
+        unsigned bit = xw_bit(r);
+        if (!r->need || !(mask & bit) || (image && bit == 2u))
+            continue;
+        snprintf(path, sizeof path, "%s/%s", dir, r->dest);
+        if (!xw_has(path, r))
+            mask &= ~bit;
+    }
+    return mask;
+}
+
 /* whether the directory path ends in the anchor's components (any case) */
 static int ends_with_ci(const char *dir, const char *anchor)
 {
@@ -1720,13 +1781,23 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
 {
     char gdir[PATHLEN];
     game_path(gdir, sizeof gdir, root, dir);
+    unsigned xw_supplied = 0;
+    int xw_setup[MAXSETUP] = {0};
+    /* Other space sims also have IVFiles. Only relax the year prefix for
+     * an installer that contains X-Wing's own data directory. */
+    if (g->r == OPENXW)
+        for (int i = 0; i < nfl; i++)
+            if (fl[i].inst >= 0 && !strncasecmp(fl[i].inner, "X-Wing Data/", 12))
+                xw_setup[fl[i].inst] = 1;
     int satisfied[g->n + 1];
     memset(satisfied, 0, sizeof satisfied);
     for (int k = 0; k < g->n; k++) {
         const rule *r = &g->r[k];
         char ddir[PATHLEN];
         snprintf(ddir, sizeof ddir, "%s%s%s", gdir, *r->dest ? "/" : "", r->dest);
-        if (r->pattern && r->need && dst_has(ddir, r->pattern))
+        if (g->r == OPENXW)
+            satisfied[k] = (r->need || k == XW_CD_IMAGE) && xw_has(ddir, r);
+        else if (r->pattern && r->need && dst_has(ddir, r->pattern))
             satisfied[k] = 1;
         char **bases = NULL;
         int nb = 0;
@@ -1772,6 +1843,15 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                 int placed = ends_with_ci(parent, r->anchor) && (!r->beside || beside_ok(parent, r->beside)) &&
                              (r->pak == PAK_ANY ||
                               (fl[i].inst >= 0 ? setups[fl[i].inst].kind : pak_kind(fl[i].path)) == r->pak);
+                /* Match GOG's top-level directories exactly. XWINGCD has its own
+                 * X-WING DATA/RESOURCE/MAINMENU.LFD beside the game's copy. */
+                if (g->r == OPENXW && fl[i].inst >= 0 && xw_setup[fl[i].inst] && !strncmp(r->anchor, "1998/", 5)) {
+                    const char *dir98 = r->anchor + 5;
+                    const char *last = strrchr(fl[i].inner, '/');
+                    if (last && (size_t)(last - fl[i].inner) == strlen(dir98) &&
+                        !strncasecmp(fl[i].inner, dir98, strlen(dir98)))
+                        placed = 1;
+                }
                 if (r->sizes) {         /* a file of the name and another size is not the rule's at all */
                     const long long *z = r->sizes;
                     while (*z && *z != fl[i].size)
@@ -1822,6 +1902,8 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                 continue;
             int had = p->nfiles;
             add(p, &fl[i], dst);
+            if (g->r == OPENXW && p->nfiles > had)
+                xw_supplied |= xw_bit(r);
             if (r->shared && p->nfiles > had && fl[i].inst < 0)
                 p->files[had].keep = 1;
             if (pass && p->nfiles > had)
@@ -1847,20 +1929,26 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
     }
     if (keep)
         return;
+    /* An interrupted edition must not block adding an unrelated one.
+     * A CD image stands alone and needs none of the extracted CD files. */
+    if (g->r == OPENXW) {
+        p->complete = xw_supplied != 0;
+        for (int k = 0; k < g->n; k++) {
+            const rule *r = &g->r[k];
+            unsigned bit = xw_bit(r);
+            if (!r->need || satisfied[k] || !(xw_supplied & bit) || (bit == 2u && satisfied[XW_CD_IMAGE]))
+                continue;
+            p->complete = 0;
+            size_t len = strlen(p->missing);
+            if (len + strlen(r->dest) + strlen(r->pattern) + 4 <= sizeof p->missing)
+                snprintf(p->missing + len, sizeof p->missing - len, "%s%s/%s",
+                         len ? ", " : "", r->dest, r->pattern);
+        }
+        return;
+    }
     p->complete = 1;
     int needs = 0, any = 0;
     for (int k = 0; k < g->n; k++) {
-        /* Only check editions the player supplied. A CD image stands
-         * alone and needs none of the extracted CD files. */
-        if (g->r == OPENXW && g->r[k].need) {
-            const char *year = g->r[k].dest;
-            int present = 0;
-            for (int j = 0; j < g->n; j++)
-                if (satisfied[j] && !strncmp(year, g->r[j].dest, 4))
-                    present = 1;
-            if (!present || (satisfied[XW_CD_IMAGE] && !strncmp(year, "1994", 4)))
-                continue;
-        }
         needs += g->r[k].need;
         any |= satisfied[k];
         if (g->r[k].need && !satisfied[k]) {
@@ -2726,7 +2814,7 @@ int install_size_mb(const char *game_id)
         { "duke3d", 50 }, { "doom", 20 }, { "doom2", 20 }, { "plutonia", 25 },
         { "tnt", 25 }, { "hexen", 25 }, { "deathkings", 10 }, { "heretic", 20 }, { "cavestory", 6 }, { "tyrian", 12 },
         { "abuse", 170 }, { "homeworld", 320 },
-        { "mdk", 155 }, { "openxw", 800 },
+        { "mdk", 155 }, { "openxw", 262 },
         { "darkforces", 70 }, { "pilotwings64", 20 }, { "lumines", 210 }, { "lumines2", 1140 },
         { "crazytaxi", 1320 }, { "gigawing2", 150 }, { "zerogunner2", 150 }, { "chaosfield", 530 }, { "maldita", 120 },
         { "cursedcastilla", 210 },    /* data.win and the game.droid made from it, for the time of the first start */
