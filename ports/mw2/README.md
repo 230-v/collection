@@ -154,6 +154,8 @@ that a full texture memory never waits for the frame that is still being recorde
   read from the image during it, the processor's clock set for the game and put back, a start with each of the files missing.
 - The release package played by hand for about 20 minutes with a keyboard and a mouse: sound by ear, Clan Jade Falcon's hall
   and its history texts, 480p and 640x480, and MiSTer's menu core loaded while the game ran (status 75, nothing left running).
+- On core 0.3.0, with a virtual keyboard and mouse: Clan Wolf's hall, the briefing, a campaign mission, its debriefing, and
+  the mission again from there. 15 s of walking, turning and firing in it: 59.9 pictures a second, one over 25 ms (32 ms).
 - Not tried: the install in Pinedra Collection's window and a start by its daemon, a controller, changes to a 'Mech in the
   Mech Lab, Quit to Pinedra Collection from the OSD itself, an image with a file a track.
 
