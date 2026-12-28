@@ -439,7 +439,7 @@ the brake, Start pauses and Select goes back. The port:
 https://github.com/sukoshi1507/sunstreak-pinedra
 
 rRootage is Kenta Cho's (ABA Games) free shooter of 2003, in sukoshi1507's fan
-port. "Get the game" downloads its files from the port's release 0.1.3 (4 MB),
+port. "Get the game" downloads its files from the port's release 0.1.4 (4 MB),
 so the MiSTer has to be online for it. You need no files of your own. The
 D-pad or the left stick moves, A or Y fires the laser, B or X is the special
 of the mode you picked, and Start or Select pauses. In the menu, B or X picks

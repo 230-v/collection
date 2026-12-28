@@ -48,7 +48,7 @@ Out: `WORKDIR/rrootage-mister/`, for `/media/fat/pinedra/rrootage/`.
 
 ## On the MiSTer
 
-Get the game downloads the zip of the port's release 0.1.3 (4 MB), checks its SHA-256 and takes the folder
+Get the game downloads the zip of the port's release 0.1.4 (4 MB), checks its SHA-256 and takes the folder
 `pinedra/rrootage/data` out of it into the data folder, `/media/fat/games/pinedra/rrootage/` unless the player moved
 it. These are the author's files as his repository has them. The program and start script in that zip belong to the
 port's standalone package and are not used. The scores are in `rr.prf` beside the files.

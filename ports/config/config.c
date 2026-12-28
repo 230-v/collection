@@ -332,7 +332,7 @@ static const game GAMES[] = {
       NULL },
     /* Kenta Cho's rRootage (2003), free with its source, in sukoshi1507's port (ports/rrootage): Get the game takes the
      * author's pictures, sounds and bullet patterns out of the port's release (install.c's DEMOS) */
-    { "rrootage", "rRootage", "rrootage", "run", "rrootage", "sukoshi1507's port 0.1.3",
+    { "rrootage", "rRootage", "rrootage", "run", "rrootage", "sukoshi1507's port 0.1.4",
       { "sounds/stg_a.ogg" }, { "Free download" }, "", "images/, sounds/ and the bullet patterns (Get the game downloads "
       "them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core
