@@ -690,6 +690,31 @@ static const adx_name ADX_CVS2[] = {
     { "ADX_DM01", "Story 1" }, { "ADX_DM02", "Story 2" }, { "ADX_NEWS", "News" }, { "ADX_NOIS", "Win screen noise" },
     { NULL, NULL },
 };
+/* Capcom vs. SNK Pro's (its Japanese disc, T-1247M): the names its own options menu shows for them (Sound test), in its
+ * order, the older games' versions of the stages' pieces after the new ones; the last three, which it doesn't list, by
+ * where the game plays them */
+static const adx_name ADX_CVSPRO[] = {
+    { "ADX_0000", "Ryu's stage: fist explosion" }, { "ADX_0100", "Sagat's stage: naked blow" },
+    { "ADX_0200", "Final Fight stage: needle" }, { "ADX_0300", "Capcom stage: keep my fire" },
+    { "ADX_0A00", "Osaka stage: o-s-a-k-a" }, { "ADX_0500", "Terry's stage: higher and higher" },
+    { "ADX_0600", "Pao Pao Cafe: sonic party" }, { "ADX_0700", "Sakazaki's stage: scrap beats" },
+    { "ADX_0800", "SNK stage: B.B" }, { "ADX_0400", "Vega's stage: sign" },
+    { "ADX_0900", "Geese's stage: vigor force" }, { "ADX_0C00", "Morrigan's stage: deserted chateau remix" },
+    { "ADX_0B00", "Nakoruru's stage: silent hill" }, { "ADX_0D00", "Gouki's stage: worth of my fist" },
+    { "ADX_1F00", "Ayutthaya ruins: S.F.2 Ryu's stage remix" }, { "ADX_0E00", "Final round: to the limit" },
+    { "ADX_0F00", "Hurry up!" }, { "ADX_1000", "Opening: future legend" }, { "ADX_1100", "Player select 1" },
+    { "ADX_1200", "Player select 2" }, { "ADX_1300", "Win" }, { "ADX_1400", "Ending 1" }, { "ADX_1500", "Ending 2" },
+    { "ADX_1700", "Staff roll" }, { "ADX_1800", "Ranking" }, { "ADX_1900", "Continue" }, { "ADX_1A00", "Game over" },
+    { "ADX_1B00", "Capcom logo" }, { "ADX_1C00", "Name entry" }, { "ADX_1D00", "Menu 1" }, { "ADX_1E00", "Menu 2" },
+    { "ADX_0001", "Ryu's stage, from S.F.2" }, { "ADX_0101", "Sagat's stage, from S.F.2" },
+    { "ADX_0201", "Final Fight stage, from Final Fight" }, { "ADX_0301", "Capcom stage, S.F.2's opening" },
+    { "ADX_0501", "Terry's stage, from Garou Densetsu Special" }, { "ADX_0601", "Pao Pao Cafe, from Garou Densetsu" },
+    { "ADX_0701", "Sakazaki's stage, from Ryuuko no Ken" }, { "ADX_0801", "SNK stage, from K.O.F. '94" },
+    { "ADX_0401", "Vega's stage, from S.F.2" }, { "ADX_0901", "Geese's stage, from Garou Densetsu" },
+    { "ADX_0C01", "Morrigan's stage, from Vampire" }, { "ADX_0B01", "Nakoruru's stage, from Samurai Spirits" },
+    { "ADX_0D01", "Gouki's stage, from S.S.F.2X" }, { "ADX_0302", "Capcom stage's demo" },
+    { "ADX_2100", "Network: rank up" }, { "ADX_2200", "Network: rank down" }, { NULL, NULL },
+};
 
 typedef struct {
     gd *g;
@@ -705,9 +730,6 @@ static void adx_found(const char *name, const gd_file *f, void *ctx)
     if (gd_read(s->g, f, 0, h, sizeof h) != sizeof h || h[0] != 0x80 || h[1] != 0 || h[4] != 3 || h[5] != 18 ||
         h[6] != 4 || (h[7] != 1 && h[7] != 2))
         return;
-    item *it = push(s->L);
-    if (!it)
-        return;
     char base[64];
     snprintf(base, sizeof base, "%s", name);
     char *dot = strrchr(base, '.');
@@ -718,6 +740,11 @@ static void adx_found(const char *name, const gd_file *f, void *ctx)
         nn++;
     for (k = 0; k < nn && strcasecmp(base, s->names[k].file); k++)
         ;
+    if (k == nn && s->names == ADX_CVSPRO)
+        return;                         /* the announcer's lines (ADX_VO00 and on), two pieces the game never plays */
+    item *it = push(s->L);
+    if (!it)
+        return;
     snprintf(it->t.label, sizeof it->t.label, "%s", k < nn ? s->names[k].label : base);
     snprintf(it->key, sizeof it->key, "%03d %s", k, base);
     snprintf(it->nm, sizeof it->nm, "%s", base);
@@ -741,7 +768,7 @@ static void scan_adx(const char *disc, const char *id, ilist *L)
     if (!g)
         return;
     int first = L->n;
-    adxscan s = { g, disc, L, !strcmp(id, "cvs2") ? ADX_CVS2 : ADX_MVC2 };
+    adxscan s = { g, disc, L, !strcmp(id, "cvs2") ? ADX_CVS2 : !strcmp(id, "cvspro") ? ADX_CVSPRO : ADX_MVC2 };
     gd_each(g, "", "ADX_*.BIN", adx_found, &s);
     gd_each(g, "", "*.ADX", adx_found, &s);
     gd_close(g);
@@ -1223,6 +1250,7 @@ static const struct { const char *id, *src; } SRC[] = {
     /* gibletto's ports (0.21.0): the Dreamcast disc's ADX files, in games/mvc2/disc */
     { "mvc2", "a disc" },
     { "cvs2", "a disc" },
+    { "cvspro", "a disc" },
     /* GLExcess (0.25.0): its original soundtrack, the MP3s of glexcess.com's full tracks in the data
      * folder's music/, where the demo plays them (ports/glexcess) */
     { "glexcess", "d music" },
@@ -1637,6 +1665,43 @@ static const mname N_CASHCOWDX[] = {
     { "zipwire_zany_loop", "Zipwire Zany" }, { "boss_loop", "Payback Time" }, { "bonus_level", "Extra Bonus" },
     { "score_loop", "Initials Please" }, { "game_won", "Game Won" },
     { NULL, NULL } };
+/* Cursed Castilla: the titles of Gryzor87's soundtrack (Cursed Castilla (Maldita Castilla EX) Original Soundtrack,
+ * 2023, 56 pieces), spelled as it has them, in its order, which is the game's. The game's data names its pieces by
+ * the place alone (msc_forest_1, msc_hell_2), so each was matched to its title: the jingles and the last stages'
+ * pieces by their length, which is the soundtrack's to the second; the older stages' by the game's own numbering
+ * and by their repeats (the game's file is a long take of several repeats or a single one, the soundtrack has one
+ * repeat with the lead-in or the file twice, and a fade of some eight seconds), the rest by what the name says
+ * (Battle 2 the skirmish, Town 2 the cellars, Four Continues the devil's offer, Troubadour the feast). Five pieces
+ * keep the game's names, at the list's end: Torch, Pentacle, Hell 3 and Rumbling, of which three should be the
+ * soundtrack's The Bu, Witchcraft and Death warns but which their lengths do not tell apart, and Defeated, which
+ * is not on it */
+static const mname N_CURSEDCASTILLA[] = {
+    { "msc_prologue", "Prologue" }, { "msc_main_title", "Headboard" }, { "msc_codex", "Codex Daemonia" },
+    { "msc_trailer", "Trailer's music" }, { "msc_the_king", "The King commands" }, { "msc_map", "Map" },
+    { "msc_town_1", "Tolomera del Rey" }, { "msc_battle_2", "Una escaramuza" },
+    { "msc_town_2", "The wine cellars" }, { "msc_battle_1", "Fight to the death" },
+    { "msc_fanfare", "For Castilla" }, { "msc_road_1", "Asedio en el carro" },
+    { "msc_road_2", "Pasodoble molinero" }, { "msc_bonus", "A por puntos" }, { "msc_alcazar_1", "El Alcazar" },
+    { "msc_alcazar_2", "Fire" }, { "msc_swamp_1", "Pantano de Malaventura" }, { "msc_swamp_2", "The cave" },
+    { "msc_dame_of_the_cave", "The Great Dame" }, { "msc_catacombs_1", "Catacombs I" },
+    { "msc_catacombs_2", "Catacombs II" }, { "msc_catacombs_3", "Entrance hall" },
+    { "msc_decrepit_king", "The shadow of a King" }, { "msc_aqueduct_1", "Aqueduct I" },
+    { "msc_aqueduct_3", "Ascent" }, { "msc_aqueduct_2", "Aqueduct II" },
+    { "msc_forest_1", "The Enchanted Forest" }, { "msc_sepulture", "In Memoriam" },
+    { "msc_forest_2", "Where the Witch resides" }, { "msc_hell_1", "The Kingdom of Suffering" },
+    { "msc_hell_2", "The Kingdom of Suffering II" }, { "msc_luzfarel", "Luzfarel" },
+    { "msc_game_over_1", "Game Over A" }, { "msc_game_over_2", "Game Over B" },
+    { "msc_game_over_3", "Game Over C" }, { "msc_game_over_4", "Game Over D" },
+    { "msc_game_over_5", "Game Over E" }, { "msc_continue", "Continue" }, { "msc_new_high_score", "New Record" },
+    { "msc_four_continues", "Diabolus Continue" }, { "msc_lost_soul", "Wandering Spirit" },
+    { "msc_fanfare_final", "For Castilla and to the end" }, { "msc_mouras_love", "Endless Love" },
+    { "msc_ending_credits", "Final Credits" }, { "msc_the_king_welcome", "The King gifts" },
+    { "msc_troubadour", "Celebration" }, { "msc_lucha_a_morir_demo", "Fight to death (demo)" },
+    { "msc_continue_b", "Continue B" }, { "msc_por_castilla_b", "For Castilla B" },
+    { "msc_por_castilla_c", "For Castilla C" }, { "msc_tolomera_aprox_a", "Tolomera (Aprox. A)" },
+    { "msc_tolomera_aprox_b", "Tolomera (Aprox. B)" },
+    { "msc_tolomera_original_px_tone", "Tolomera Original (PX tone)" },
+    { NULL, NULL } };
 #ifdef PND_OVERLAY
 #include "overlay/music_names_defs.inc"
 #endif
@@ -1670,6 +1735,7 @@ static const struct { const char *id; const mname *names; int flags; } NAMES[] =
     { "homeworld", N_HOMEWORLD, MN_ORDER },
     { "donutdodo", N_DONUTDODO, MN_ORDER | MN_ONLY },
     { "cashcowdx", N_CASHCOWDX, MN_ORDER | MN_ONLY },
+    { "cursedcastilla", N_CURSEDCASTILLA, MN_ORDER },
 #ifdef PND_OVERLAY
 #include "overlay/music_names_rows.inc"
 #endif

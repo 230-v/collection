@@ -186,6 +186,9 @@ static const game GAMES[] = {
     { "cvs2", "Capcom vs. SNK 2", "cvs2", "main", "source.txt", "gibletto's port",
       { NULL }, { "Arcade or Dreamcast" }, "", "gdl-0007a.chd with cvs2gd.zip, or your Japanese disc's image",
       NULL, NULL },
+    { "cvspro", "Capcom vs. SNK Pro", "cvspro", "main", "source.txt", "gibletto's port",
+      { NULL }, { "Arcade or Dreamcast" }, "", "gdl-0004.chd with cvsgd.zip, or your Japanese disc's image",
+      NULL, NULL },
     /* hust's port of Treasure's NAOMI shooter, its C turned back from the game's machine code, carried as
      * gibletto's are (its author's release, downloaded from its archive.org item at the install: source.txt; its
      * own setup and MiSTer main). One version, the arcade game's: no Version row (main_set) */
@@ -346,7 +349,7 @@ static const game GAMES[] = {
  * shown in Collection), but where this table names another */
 static const struct { const char *id, *core; } CORE_NAMES[] = {
     /* gibletto's ports: his shortcuts' setname, the name his MiSTer.ini section and main go by */
-    { "mvc2", "MVC2 Pinedra" }, { "cvs2", "CVS2 Pinedra" },
+    { "mvc2", "MVC2 Pinedra" }, { "cvs2", "CVS2 Pinedra" }, { "cvspro", "CVSPRO Pinedra" },
     /* hust's Ikaruga: the setname its setup's MiSTer.ini section has for its program on the SPEC VR2 core (from its
      * 0.5; "Ikaruga Pinedra" is its program on Pinedra GPU, which its own entry under _Other still starts) */
     { "ikaruga", "Ikaruga VR2" },
@@ -989,13 +992,15 @@ static int kimch_dir(const char *dir)
  * Ikaruga and Under Defeat the same way (their setups modelled on his), and kimchiman52's three */
 static int main_dir(const char *dir)
 {
-    return !strcmp(dir, "mvc2") || !strcmp(dir, "cvs2") || !strcmp(dir, "ikaruga") || !strcmp(dir, "underdefeat") ||
-           kimch_dir(dir);
+    return !strcmp(dir, "mvc2") || !strcmp(dir, "cvs2") || !strcmp(dir, "cvspro") || !strcmp(dir, "ikaruga") ||
+           !strcmp(dir, "underdefeat") || kimch_dir(dir);
 }
 static int main_game(int g) { return main_dir(GAMES[g].dir); }
 /* hust's: their releases on archive.org (source.txt's address in their item). The pinned one alone: gl_thread asks
  * nothing for them, a newer one comes with a new pin (main_older) */
 static int ia_dir(const char *dir) { return !strcmp(dir, "ikaruga") || !strcmp(dir, "underdefeat"); }
+/* gibletto's Capcom vs. SNK Pro: on his GitHub, the pinned release alone as well: gl_thread asks nothing for it */
+static int pin_dir(const char *dir) { return !strcmp(dir, "cvspro"); }
 
 /* a port its author releases with his own setup, which Pinedra Collection runs (0.29.0: Turbochop's Super
  * Geometry Dust): the package names his release (DIR/source.txt: "URL SHA256 SIZE SETUP FATVAR"), Get the
@@ -1019,6 +1024,8 @@ static const main_ver MAIN_VERS[] = {
     { "cvs2", "Arcade", "arcade", "roms/cvs2", "gdl-0007a.chd|snkgd_sl.bin" },
     { "cvs2", "Arcade USA", "arcade-0008", "roms/cvs2", "gdl-0008.chd|snkgd_sl_0008.bin" },
     { "cvs2", "Dreamcast", "dc", "disc", "1st_read.bin|*.chd|*.gdi|*.cue|*.iso" },
+    { "cvspro", "Arcade", "arcade", "roms/cvs", "gdl-0004.chd|snkgd_sl.bin" },
+    { "cvspro", "Dreamcast", "dc", "disc", "1st_read.bin|*.chd|*.gdi|*.cue|*.iso" },
     /* Ikaruga: MAME's set (the GD-ROM; its first start unpacks it into data/ beside roms/, after which
      * the GD-ROM is no longer needed: games/ikaruga/ikaruga-pinedra) */
     { "ikaruga", "Arcade", "arcade", "roms/ikaruga", "gdl-0010.chd" },
@@ -3057,6 +3064,8 @@ static const setting SETTINGS[] = {
       "original detail distances and MSAA.", 2, 0, { "Normal", "Enhanced" }, { "normal", "enhanced" } },
     { "Frame rate", "pw_rate", "Draw 60 or 30 frames per second. Flight controls, time and replays run at the same speed.",
       2, 0, { "60 fps", "30 fps" }, { "60", "30" } },
+    { "Texture filter", "pw_filter", "Bilinear blends four texels. Three-point blends three, as on the Nintendo 64.",
+      2, 0, { "Bilinear", "Three-point" }, { "bilinear", "three" } },
     { "Aspect ratio", "pw_aspect", "4:3 suits a CRT. 16:9 shows more to either side on HDMI. Both outputs share this view.",
       2, 0, { "4:3", "16:9" }, { "4:3", "16:9" } },
     { "Advanced", "pw_panel", "Open the Enhanced settings. Back closes this tab and keeps your choices.",
@@ -3109,7 +3118,7 @@ static const setting SETTINGS[] = {
 #define SET_DETAIL 29                   /* Virtua Fighter 4 FT's Detail */
 #define SET_VFNET 30                    /* ... its VF.NET */
 #define SET_DONUT_CRT 31                /* Donut Dodo's CRT layout */
-enum { SET_PW_PRESET = SET_DONUT_CRT + 1, SET_PW_RATE, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
+enum { SET_PW_PRESET = SET_DONUT_CRT + 1, SET_PW_RATE, SET_PW_FILTER, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
        SET_PW_LOD, SET_PW_MIPS, SET_PW_MSAA, SET_PW_CAMERA, SET_PW_RESET };
 #define SET_LAST SET_PW_RESET            /* the last public row */
 #define MAX_ROWS 12                     /* rows a game's page shows at most */
@@ -3133,6 +3142,7 @@ static int pw_rows(int g, int *rows)
     } else {
         rows[n++] = SET_PW_PRESET;
         rows[n++] = SET_PW_RATE;
+        rows[n++] = SET_PW_FILTER;
         if (setv[g][SET_PW_PRESET]) {
             rows[n++] = SET_PW_ASPECT;
             rows[n++] = SET_PW_PANEL;
@@ -4193,7 +4203,9 @@ static void addon_load(int g)
  * -1 for a port of one version (Ikaruga), whose page has no Version row */
 static int main_set(int g)
 {
-    return !strcmp(GAMES[g].id, "mvc2") ? SET_VER_MVC2 : !strcmp(GAMES[g].id, "cvs2") ? SET_VER_CVS2 : -1;
+    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvspro"))
+        return SET_VER_MVC2;            /* (the same two versions) */
+    return !strcmp(GAMES[g].id, "cvs2") ? SET_VER_CVS2 : -1;
 }
 
 /* the version Launch starts: the row's, or the first whose data is there when the row's is not */
@@ -4270,11 +4282,12 @@ static const char *main_path(int g)
     return k >= 0 && k < n ? paths[k] : NULL;
 }
 
-/* gibletto's ports with a Frame rate row under their Version: Marvel vs. Capcom 2 (his rate=, 0.7.2) and
- * Capcom vs. SNK 2 (0.3) */
+/* gibletto's ports with a Frame rate row under their Version: Marvel vs. Capcom 2 (his rate=, 0.7.2),
+ * Capcom vs. SNK 2 (0.3) and Capcom vs. SNK Pro */
 static int rate_row(int g)
 {
-    return main_game(g) && (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2"));
+    return main_game(g) &&
+           (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2") || !strcmp(GAMES[g].id, "cvspro"));
 }
 
 /* the Frame rate setting of the version Launch starts: the Dreamcast's or the arcade game's */
@@ -4293,7 +4306,7 @@ static int main_rows(int g, int *rows)
         return 0;
     const char *p = main_path(g);
     int dc = p && !strcmp(p, "dc");
-    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2"))
+    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2") || !strcmp(GAMES[g].id, "cvspro"))
         rows[n++] = SET_RES_MAIN, rows[n++] = SET_SCAN;
     if (!strcmp(GAMES[g].id, "mvc2")) {
         rows[n++] = dc ? SET_RATE_DC : SET_RATE_ARCADE;
@@ -4306,6 +4319,11 @@ static int main_rows(int g, int *rows)
         rows[n++] = SET_UNLOCK_CVS2;
         if (!dc)
             rows[n++] = SET_FREEPLAY_CVS2;
+    } else if (!strcmp(GAMES[g].id, "cvspro")) {
+        /* no Unlock all: the arcade game has nothing to unlock, and his port has no such setting */
+        rows[n++] = dc ? SET_RATE_DC : SET_RATE_ARCADE;
+        if (!dc)
+            rows[n++] = SET_FREEPLAY;
     } else if (!strcmp(GAMES[g].id, "ikaruga")) {
         /* Ikaruga (0.35.0): its OSD's options as well, in its options.txt (ika_read): chosen here before a start,
          * where the OSD's take effect at the next (Reset game). On the SPEC VR2 core those that count there: the
@@ -4517,6 +4535,8 @@ static const struct { const char *id; int set, env; const char *key, *on, *off; 
     { "cvs2", SET_FREEPLAY_CVS2, 0, "freeplay", "on", "off" },
     { "mvc2", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
     { "cvs2", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
+    { "cvspro", SET_FREEPLAY, 0, "freeplay", "on", "off" },
+    { "cvspro", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
 };
 #define NMAIN_FILE ((int)(sizeof MAIN_FILE / sizeof MAIN_FILE[0]))
 
@@ -5631,6 +5651,9 @@ static const struct { const char *id, *path, *name, *need; } MAIN_NEED[] = {
     { "cvs2", "arcade-0008", "USA arcade", "MAME's gdl-0008.chd with cvs2gd.zip, the arcade's US GD-ROM" },
     { "cvs2", "dc", "Dreamcast", "the image of your own Japanese Dreamcast disc, as a .chd, a .gdi with its tracks, a "
       ".cue with its .bins or an .iso, with Capcom vs. SNK in its name" },
+    { "cvspro", "arcade", "arcade", "MAME's gdl-0004.chd with cvsgd.zip, the arcade's GD-ROM" },
+    { "cvspro", "dc", "Dreamcast", "the image of your own Japanese Dreamcast disc (T-1247M), as a .gdi with its tracks or "
+      "a .cue with its .bins, or as a .chd or an .iso with Capcom vs. SNK Pro in its name" },
 };
 static const char *main_other(int g)
 {
@@ -6101,6 +6124,10 @@ static void *gl_thread(void *arg)
                 continue;
             }
             char src[1100], url[600] = "", repo[200], api[300], out[300], prefix[64], want[300];
+            if (pin_dir(GAMES[g].dir)) {        /* the pinned release alone: a newer one comes with a new pin */
+                next[g] = -1;
+                continue;
+            }
             snprintf(src, sizeof src, "%s/%s/source.txt", root, GAMES[g].dir);
             if (access(src, F_OK) != 0 && gs[g].installed) {
                 /* set up by his setup, Pinedra's folder for it not there: put in first (gl_folder); again in a
@@ -9075,6 +9102,15 @@ static const struct { const char *id, *text; } DESCS[] = {
               "quit. The game's picture here and its music in the Music Player come from the Dreamcast disc, as a "
               ".gdi, .cue or .iso image or its files (not a .chd). gibletto's port: "
               "https://github.com/gibletto/cvs2-naomi-dc" },
+    { "cvspro", "Capcom's 2001 update of its first crossover fighter against SNK's fighters for the NAOMI arcade "
+                "board: teams of up to four by ratio, with Dan and Joe Higashi new in it. gibletto's byte-matching "
+                "decompilation, ported to the MiSTer and drawn by Pinedra GPU. It plays the arcade's GD-ROM or your "
+                "own Japanese Dreamcast disc, two players with two pads. For the Dreamcast version in English, put "
+                "the .xdelta file of Justin Gibbins's English translation patch into the install folder with your "
+                "disc's image. The game applies the patch itself at its next start. Set the buttons once in the OSD, "
+                "as for any core. Hold Start and Coin for two seconds to quit. The game's picture here and its music "
+                "in the Music Player come from the Dreamcast disc, as a .gdi, .cue or .iso image or its files (not a "
+                ".chd). gibletto's port: https://github.com/gibletto/cvs-naomi-dc" },
     { "ikaruga", "Treasure's 2001 vertical shooter for the NAOMI arcade board: switch your ship between light and "
                  "dark to absorb bullets of your own colour and chain kills of three of a kind. hust's port turns the "
                  "arcade game's program back into C, run natively on the MiSTer, and the Pinedra SPEC VR2 core draws "
@@ -9812,7 +9848,10 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     int advanced = pw_game(g) && pw_tab;
     int nrow = advanced ? nset(g) : row_files(g) + 1;
     float rh2 = compact ? (two ? 37 : 40) : 52;
-    float room = bottom - y - (compact ? 3 : 2) * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
+    /* The compact Pilotwings main tab keeps room for four lines of help below every row, its longest help
+     * (Analog video's); the other compact pages three. */
+    int help_lines = compact ? (pw_game(g) && !advanced ? 4 : 3) : 2;
+    float room = bottom - y - help_lines * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
     if (nrow * rh2 > room)
         rh2 = room / nrow;
     sm_row = sm(sm_row, (float)row, dt, 18);
