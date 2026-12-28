@@ -186,6 +186,9 @@ static const game GAMES[] = {
     { "cvs2", "Capcom vs. SNK 2", "cvs2", "main", "source.txt", "gibletto's port",
       { NULL }, { "Arcade or Dreamcast" }, "", "gdl-0007a.chd with cvs2gd.zip, or your Japanese disc's image",
       NULL, NULL },
+    { "cvspro", "Capcom vs. SNK Pro", "cvspro", "main", "source.txt", "gibletto's port",
+      { NULL }, { "Arcade or Dreamcast" }, "", "gdl-0004.chd with cvsgd.zip, capsnk.zip or your disc's image",
+      NULL, NULL },
     /* hust's port of Treasure's NAOMI shooter, its C turned back from the game's machine code, carried as
      * gibletto's are (its author's release, downloaded from its archive.org item at the install: source.txt; its
      * own setup and MiSTer main). One version, the arcade game's: no Version row (main_set) */
@@ -212,7 +215,7 @@ static const game GAMES[] = {
      * data folder on the SD card; the package's run.sh starts his */
     { "super-geometry-dust", "Super Geometry Dust", "super-geometry-dust", "run", "source.txt", "Turbochop's port",
       { "SuperGeometryDust-pinedra" }, { "Free download" }, "", "Turbochop's release, from GitHub", NULL, NULL },
-    { "abuse", "Abuse", "abuse", "run", "abuse-full", "Abuse 1.0.9",
+    { "abuse", "Abuse", "abuse", "run", "abuse-es2", "Abuse 1.0.9",
       { "abuse.lsp", "data/abuse.lsp" }, { "Full game", "Full game" }, "",
       "abuse.lsp and the rest of the 1.0.9 game files", NULL, NULL },
     /* Eclipse Software's Tyrian (1995), freeware since 2004 (2.1): Get the game downloads it (install.c's
@@ -318,6 +321,10 @@ static const game GAMES[] = {
     { "cursedcastilla", "Cursed Castilla", "cursedcastilla", "run", "../gmloader/gmloader", "gmloader-next",
       { "game.droid", "data.win" }, { "Steam version", "Steam version" }, "",
       "data.win from your Steam copy (depot 534291, manifest 8142126060031850682)", NULL, NULL },
+    /* Hypnotic Owl's Bar Hop (2022, free) through gmloader-next (ports/barhop), on the same core: the game's data,
+     * game.droid, and GameMaker's runner beside it, which Get the game takes from PortMaster's port (install.c) */
+    { "barhop", "Bar Hop", "barhop", "run", "../gmloader/gmloader", "gmloader-next",
+      { "game.droid" }, { "Free game" }, "", "game.droid and the folder lib (Get the game downloads them)", NULL, NULL },
     /* sukoshi1507's Sunstreak (2026), their own racing game for the browser in their native port (ports/sunstreak).
      * Its picture's size is fixed when it is compiled: two programs of the same source, one entry. The Resolution
      * row picks the program (run.sh): a 16:9 size the one drawn at 640 x 360, any other the one drawn at 320 x 200
@@ -327,6 +334,21 @@ static const game GAMES[] = {
     { "sunstreak", "Sunstreak", "sunstreak", "run", "sunstreak", "sukoshi1507's port 1.0.1",
       { "sd/game.dat.gz" }, { "Free download" }, "", "the folders sd/ and hd/ (Get the game downloads them)", NULL,
       NULL },
+    /* Kenta Cho's rRootage (2003), free with its source, in sukoshi1507's port (ports/rrootage): Get the game takes the
+     * author's pictures, sounds and bullet patterns out of the port's release (install.c's DEMOS) */
+    { "rrootage", "rRootage", "rrootage", "run", "rrootage", "sukoshi1507's port 0.1.4",
+      { "sounds/stg_a.ogg" }, { "Free download" }, "", "images/, sounds/ and the bullet patterns (Get the game downloads "
+      "them)", NULL, NULL },
+    /* Kenta Cho's Gunroar (2005), free with its source, in sukoshi1507's port (ports/gunroar): Get the game takes the
+     * author's picture, music and sounds out of the port's release (install.c's DEMOS) */
+    { "gunroar", "Gunroar", "gunroar", "run", "gunroar", "sukoshi1507's port 0.1.2",
+      { "sounds/musics/gr0.ogg" }, { "Free download" }, "", "the folders with its picture, music and sounds "
+      "(Get the game downloads them)", NULL, NULL },
+    /* Kenta Cho's Noiz2sa (2002), free with its source, in sukoshi1507's port (ports/noiz2sa): Get the game takes the
+     * author's pictures, music, sounds and bullet patterns out of the port's release (install.c's DEMOS) */
+    { "noiz2sa", "Noiz2sa", "noiz2sa", "run", "noiz2sa", "sukoshi1507's port 0.1.3",
+      { "sounds/stg0.ogg" }, { "Free download" }, "", "the folders with its pictures, music, sounds and bullet patterns "
+      "(Get the game downloads them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core
      * with the OpenGL ES 2 profile (CORE_FILES): the player's own DonutDodo.pck, of the one version the port knows
      * (install.c) */
@@ -343,6 +365,17 @@ static const game GAMES[] = {
     { "mw2", "MechWarrior 2", "mw2", "run", "mw2", "MW2-Port",
       { "disc", "cd" }, { "Full game", "Full game" }, "",
       "the DOS CD's image (.cue with its .bin) and the PowerVR edition's MW2.PRJ and skygnd.par", NULL, NULL },
+    /* Undertale (Toby Fox, 2015, sold) through gmloader-next (ports/undertale), on the same core, with the GameMaker
+     * runner of its own version (in its package): the player's own data of the Windows or the Linux version,
+     * data.win or game.unx with the music files (*.ogg) beside it. Its run.sh names the data game.droid and packs
+     * the music into the runner's file, undertale.apk, at the first start (install.c). The saves lie beside the data */
+    { "undertale", "Undertale", "undertale", "run", "../gmloader/gmloader", "gmloader-next",
+      { "game.droid", "data.win", "game.unx" }, { "Steam or GOG version", "Steam or GOG version", "Steam or GOG version" },
+      "", "data.win (the Linux version's game.unx) and the *.ogg files beside it, from your copy", NULL, NULL },
+    /* Plants vs. Zombies, the Game of the Year Edition, through PvZ-Portable in nullptr97j's fork (ports/pvz), on
+     * Pinedra GPU's core with the OpenGL ES 2 profile (CORE_FILES): the player's own main.pak (install.c) */
+    { "pvz", "Plants vs. Zombies", "pvz", "run", "pvz", "PvZ-Portable 0.2.7 (nullptr97j's fork)",
+      { "main.pak" }, { "Game of the Year" }, "", "main.pak from your copy of the Game of the Year Edition", NULL, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/config_games.inc"
 #endif
@@ -353,12 +386,14 @@ static const game GAMES[] = {
  * shown in Collection), but where this table names another */
 static const struct { const char *id, *core; } CORE_NAMES[] = {
     /* gibletto's ports: his shortcuts' setname, the name his MiSTer.ini section and main go by */
-    { "mvc2", "MVC2 Pinedra" }, { "cvs2", "CVS2 Pinedra" },
+    { "mvc2", "MVC2 Pinedra" }, { "cvs2", "CVS2 Pinedra" }, { "cvspro", "CVSPRO Pinedra" },
     /* hust's Ikaruga: the setname its setup's MiSTer.ini section has for its program on the SPEC VR2 core (from its
      * 0.5; "Ikaruga Pinedra" is its program on Pinedra GPU, which its own entry under _Other still starts) */
     { "ikaruga", "Ikaruga VR2" },
     /* the title is longer than the name MiSTer keeps for a core */
     { "virtuafighter4", "p_Virtua Fighter 4 FT" },
+    /* no dot in a core's name: MiSTer's files for it go by the name */
+    { "pvz", "p_Plants vs Zombies" },
     /* hust's Under Defeat: the same, its setup's [Under Defeat VR2] (from its 0.4) */
     { "underdefeat", "Under Defeat VR2" },
     /* kimchiman52's ports: their shortcuts' setname, as their setups' MiSTer.ini sections name them */
@@ -391,9 +426,13 @@ static const struct { const char *id, *core; } CORE_FILES[] = {
     { "ikaruga", VR2_CORE },            /* (these two with their own MiSTer main: main_vr2) */
     { "underdefeat", VR2_CORE },
     { "powerstone2", VR2_CORE },
+    { "abuse", ES2_CORE },
     { "maldita", ES2_CORE },
     { "cursedcastilla", ES2_CORE },
+    { "barhop", ES2_CORE },
     { "donutdodo", ES2_CORE },
+    { "undertale", ES2_CORE },
+    { "pvz", ES2_CORE },
     { "virtuatennis2", VR2_CORE },
     { "virtuafighter4", VR2_CORE },
 #ifdef PND_OVERLAY
@@ -996,13 +1035,15 @@ static int kimch_dir(const char *dir)
  * Ikaruga and Under Defeat the same way (their setups modelled on his), and kimchiman52's three */
 static int main_dir(const char *dir)
 {
-    return !strcmp(dir, "mvc2") || !strcmp(dir, "cvs2") || !strcmp(dir, "ikaruga") || !strcmp(dir, "underdefeat") ||
-           kimch_dir(dir);
+    return !strcmp(dir, "mvc2") || !strcmp(dir, "cvs2") || !strcmp(dir, "cvspro") || !strcmp(dir, "ikaruga") ||
+           !strcmp(dir, "underdefeat") || kimch_dir(dir);
 }
 static int main_game(int g) { return main_dir(GAMES[g].dir); }
 /* hust's: their releases on archive.org (source.txt's address in their item). The pinned one alone: gl_thread asks
  * nothing for them, a newer one comes with a new pin (main_older) */
 static int ia_dir(const char *dir) { return !strcmp(dir, "ikaruga") || !strcmp(dir, "underdefeat"); }
+/* gibletto's Capcom vs. SNK Pro: on his GitHub, the pinned release alone as well: gl_thread asks nothing for it */
+static int pin_dir(const char *dir) { return !strcmp(dir, "cvspro"); }
 
 /* a port its author releases with his own setup, which Pinedra Collection runs (0.29.0: Turbochop's Super
  * Geometry Dust): the package names his release (DIR/source.txt: "URL SHA256 SIZE SETUP FATVAR"), Get the
@@ -1026,6 +1067,14 @@ static const main_ver MAIN_VERS[] = {
     { "cvs2", "Arcade", "arcade", "roms/cvs2", "gdl-0007a.chd|snkgd_sl.bin" },
     { "cvs2", "Arcade USA", "arcade-0008", "roms/cvs2", "gdl-0008.chd|snkgd_sl_0008.bin" },
     { "cvs2", "Dreamcast", "dc", "disc", "1st_read.bin|*.chd|*.gdi|*.cue|*.iso" },
+    /* Capcom vs. SNK Pro's two, and since his 1.2.0 the first Capcom vs. SNK's four. The discs of both share a
+     * folder: which are there cvs_disc_there tells (NULL) */
+    { "cvspro", "Pro Arcade", "arcade", "roms/cvs", "gdl-0004.chd|snkgd_sl.bin" },
+    { "cvspro", "Pro Dreamcast", "dc", "disc", NULL },
+    { "cvspro", "CvS Arcade", "cvs-arcade", "roms/cvs", "capsnk.zip|capsnk.bin" },
+    { "cvspro", "CvS Japan", "cvs-japan", "disc", NULL },
+    { "cvspro", "CvS USA", "cvs-usa", "disc", NULL },
+    { "cvspro", "CvS Europe", "cvs-europe", "disc", NULL },
     /* Ikaruga: MAME's set (the GD-ROM; its first start unpacks it into data/ beside roms/, after which
      * the GD-ROM is no longer needed: games/ikaruga/ikaruga-pinedra) */
     { "ikaruga", "Arcade", "arcade", "roms/ikaruga", "gdl-0010.chd" },
@@ -1040,12 +1089,13 @@ static const main_ver MAIN_VERS[] = {
     { "animalcrossing", "GameCube", "gc", "disc", "*.iso|*.gcm|where.txt" },
 };
 #define NMAIN_VERS ((int)(sizeof MAIN_VERS / sizeof MAIN_VERS[0]))
+#define MAX_VERS 6                      /* versions a game can have (main_list) */
 
 /* the game's versions in order (their Version row's options), PATHS[k] their <file path>; their number */
 static int main_list(const char *id, const char **labels, const char **paths)
 {
     int n = 0;
-    for (int i = 0; i < NMAIN_VERS; i++) {
+    for (int i = 0; i < NMAIN_VERS && n < MAX_VERS; i++) {
         if (strcmp(MAIN_VERS[i].id, id))
             continue;
         int seen = 0;
@@ -1075,11 +1125,40 @@ static int dir_has(const char *dir, const char *pats)
     return r;
 }
 
+/* Capcom vs. SNK Pro's folder D of discs: whether the one PATH names (its <file path>) is there. Its image, told as
+ * the install tells it (install_cvs_disc), or its files: Pro's in D itself, the first game's in a folder of the
+ * version's name, where the port unpacks them. An image that says nothing of itself is taken for Pro's */
+static int cvs_disc_there(const char *d, const char *path)
+{
+    static const char *const DISCS[] = { "dc", "cvs-japan", "cvs-usa", "cvs-europe" };      /* CVS_PRO and on */
+    int want = 0, r;
+    while (strcmp(DISCS[want], path))
+        want++;
+    char own[900];
+    snprintf(own, sizeof own, "%s%s%s", d, want ? "/" : "", want ? path : "");
+    r = dir_has(own, "1st_read.bin");
+    DIR *o = r ? NULL : opendir(d);
+    struct dirent *e;
+    while (o && !r && (e = readdir(o))) {
+        const char *dot = strrchr(e->d_name, '.');
+        if (e->d_name[0] == '.' || !dot || (strcasecmp(dot, ".chd") && strcasecmp(dot, ".iso") &&
+                                            strcasecmp(dot, ".gdi") && strcasecmp(dot, ".cue")))
+            continue;
+        char p[1300];
+        snprintf(p, sizeof p, "%s/%s", d, e->d_name);
+        int k = install_cvs_disc(p);
+        r = k == want || (k < 0 && want == CVS_PRO && (!strcasecmp(dot, ".chd") || !strcasecmp(dot, ".iso")));
+    }
+    if (o)
+        closedir(o);
+    return r;
+}
+
 /* the versions whose data is on a drive, as a mask of main_list's order: games/DIR on the drives
  * Collection knows (the SD card, the USB drives, the network share), as his launchers look there */
 static unsigned main_versions_at(const char *id, const char *base)
 {
-    const char *labels[4], *paths[4];
+    const char *labels[MAX_VERS], *paths[MAX_VERS];
     int n = main_list(id, labels, paths);
     unsigned m = 0;
     for (int i = 0; i < NMAIN_VERS; i++) {
@@ -1087,6 +1166,12 @@ static unsigned main_versions_at(const char *id, const char *base)
             continue;
         char d[800], all[160], *save;
         snprintf(d, sizeof d, "%.600s/%s", base, MAIN_VERS[i].dir);
+        if (!MAIN_VERS[i].files) {
+            for (int k = 0; k < n; k++)
+                if (!strcmp(paths[k], MAIN_VERS[i].path) && cvs_disc_there(d, paths[k]))
+                    m |= 1u << k;
+            continue;
+        }
         snprintf(all, sizeof all, "%s", MAIN_VERS[i].files);
         int has = 1;
         for (char *t = strtok_r(all, "&", &save); t && has; t = strtok_r(NULL, "&", &save))
@@ -3059,11 +3144,21 @@ static const setting SETTINGS[] = {
     { "CRT layout", "crt_layout", "On moves the score bar down and the whole picture up a little, so that a CRT that hides "
       "the picture's edges (overscan) shows the scores and a level's floor. Nothing is scaled. Leave it Off for HDMI.",
       2, 0, { "Off", "On" }, { "0", "1" } },
+    /* Undertale's own row: its run.sh hands gmloader the rooms drawn at 480 lines for it (ports/undertale) */
+    { "15 kHz lines", "crt_switch", "For a 15 kHz CRT: 240p and 480i is 240 steady lines, and all 480 in battles. Needs "
+      "640 x 480 here and Auto in Settings. HDMI may go black at a change.",
+      2, 0, { "As in Settings", "240p and 480i" }, { "0", "1" } },
+    /* Bar Hop's own row: its run.sh hides the overlay's object (ports/barhop) */
+    { "CRT overlay", "crt_overlay", "The scanlines, dark edges and rounded corners that the game draws over its picture. Off "
+      "for a real CRT, which has its own. At 640 x 240 they are always off.",
+      2, 0, { "On", "Off" }, { "1", "0" } },
     /* The native Pilotwings launcher understands these rows when display.sh is installed. */
     { "Graphics", "pw_preset", "Enhanced gives you a sharper picture and more distant detail. Normal uses 640 x 480, "
       "original detail distances and MSAA.", 2, 0, { "Normal", "Enhanced" }, { "normal", "enhanced" } },
     { "Frame rate", "pw_rate", "Draw 60 or 30 frames per second. Flight controls, time and replays run at the same speed.",
       2, 0, { "60 fps", "30 fps" }, { "60", "30" } },
+    { "Texture filter", "pw_filter", "Bilinear blends four texels. Three-point blends three, as on the Nintendo 64.",
+      2, 0, { "Bilinear", "Three-point" }, { "bilinear", "three" } },
     { "Aspect ratio", "pw_aspect", "4:3 suits a CRT. 16:9 shows more to either side on HDMI. Both outputs share this view.",
       2, 0, { "4:3", "16:9" }, { "4:3", "16:9" } },
     { "Advanced", "pw_panel", "Open the Enhanced settings. Back closes this tab and keeps your choices.",
@@ -3080,6 +3175,15 @@ static const setting SETTINGS[] = {
       2, 0, { "On", "Off" }, { "1", "0" } },
     { "Restore defaults", "pw_reset", "Restore the five Advanced choices. Keep the current aspect ratio and frame rate.",
       1, 0, { "" }, { "" } },
+    /* Capcom vs. SNK Pro's Version, with the first game's (his 1.2.0; named as his OSD's Change game names them), and
+     * the first game's Unlock all (Pro has nothing to unlock) */
+    { "Version", "version", "Which game Launch starts: Pro, or the first Capcom vs. SNK (CvS). Only those whose files "
+      "are installed are listed.", 6, 0,
+      { "Pro: Arcade", "Pro: Dreamcast", "CvS: Arcade", "CvS: Dreamcast Japan", "CvS: Dreamcast USA",
+        "CvS: Dreamcast Europe" },
+      { "arcade", "dc", "cvs-arcade", "cvs-japan", "cvs-usa", "cvs-europe" } },
+    { "Unlock all", "unlock_cvs", "The first game's hidden fighters, EX forms and colours, and its discs' stages and "
+      "options. The saves stay as they are.", 2, 0, { "Off", "On" }, { "0", "1" } },
 #ifdef PND_OVERLAY
 #include "overlay/config_settings.inc"
 #endif
@@ -3116,9 +3220,13 @@ static const setting SETTINGS[] = {
 #define SET_DETAIL 29                   /* Virtua Fighter 4 FT's Detail */
 #define SET_VFNET 30                    /* ... its VF.NET */
 #define SET_DONUT_CRT 31                /* Donut Dodo's CRT layout */
-enum { SET_PW_PRESET = SET_DONUT_CRT + 1, SET_PW_RATE, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
-       SET_PW_LOD, SET_PW_MIPS, SET_PW_MSAA, SET_PW_CAMERA, SET_PW_RESET };
-#define SET_LAST SET_PW_RESET            /* the last public row */
+#define SET_UNDERTALE_LINES 32          /* Undertale's 15 kHz lines */
+#define SET_BARHOP_CRT 33               /* Bar Hop's CRT overlay */
+enum { SET_PW_PRESET = SET_BARHOP_CRT + 1, SET_PW_RATE, SET_PW_FILTER, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
+       SET_PW_LOD, SET_PW_MIPS, SET_PW_MSAA, SET_PW_CAMERA, SET_PW_RESET,
+       SET_VER_CVSPRO,                  /* Capcom vs. SNK Pro's Version row */
+       SET_UNLOCK_CVSPRO };             /* ... its Unlock all (the first game's versions') */
+#define SET_LAST SET_UNLOCK_CVSPRO       /* the last public row */
 #define MAX_ROWS 12                     /* rows a game's page shows at most */
 /* (rows after the last: the overlay's titles' own, numbered in overlay/config_set_defs.inc) */
 #ifdef PND_OVERLAY
@@ -3140,6 +3248,7 @@ static int pw_rows(int g, int *rows)
     } else {
         rows[n++] = SET_PW_PRESET;
         rows[n++] = SET_PW_RATE;
+        rows[n++] = SET_PW_FILTER;
         if (setv[g][SET_PW_PRESET]) {
             rows[n++] = SET_PW_ASPECT;
             rows[n++] = SET_PW_PANEL;
@@ -3629,7 +3738,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla" };
+                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa", "undertale", "barhop", "pvz" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
             return 2;                   /* "On" */
@@ -3976,13 +4085,28 @@ static int res_ok(int g, int k)
     /* Cursed Castilla: the same (its world is 288 x 216 too) */
     if (!strcmp(GAMES[g].id, "cursedcastilla"))
         return !strcmp(RES[k], "640x480");
+    /* Noiz2sa: the processor draws its picture at 640 x 480 whatever the setting */
+    if (!strcmp(GAMES[g].id, "noiz2sa"))
+        return !strcmp(RES[k], "640x480");
+    /* Gunroar: up to 1280 x 720. From 1280 x 1024 on it ran at 30 to 38 frames a second */
+    if (!strcmp(GAMES[g].id, "gunroar"))
+        return strcmp(RES[k], "1280x1024") && strcmp(RES[k], "1440x1080") && strcmp(RES[k], "1920x1080");
+    /* Bar Hop: drawn at its own 640 x 480 */
+    if (!strcmp(GAMES[g].id, "barhop"))
+        return !strcmp(RES[k], "640x480");
     /* Donut Dodo and Cash Cow DX: their 320 x 240 picture enlarged in whole steps, twice and three times */
     if (!strcmp(GAMES[g].id, "donutdodo") || !strcmp(GAMES[g].id, "cashcowdx"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "960x720");
-    /* Lumines: a 4:3 picture whatever the size, drawn at it; a wider one would only have bars */
+    /* Undertale: its picture is 640 x 480, drawn as it is */
+    if (!strcmp(GAMES[g].id, "undertale"))
+        return !strcmp(RES[k], "640x480");
+    /* Plants vs. Zombies: a 4:3 picture made for 800 x 600; at 240 lines its small texts can't be read */
+    if (!strcmp(GAMES[g].id, "pvz"))
+        return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "800x600") || !strcmp(RES[k], "960x720");
+    /* Lumines: the PSP's picture, 480 x 272, as large as it fits into the size; 16:9 sizes have no bars. 640 x 480
+     * has them above and below, for 15 kHz CRTs; a larger 4:3 one would only draw more of them */
     if (!strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2"))
-        return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "720x540") || !strcmp(RES[k], "800x600")
-               || !strcmp(RES[k], "960x720");
+        return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "640x360") || !strcmp(RES[k], "960x540");
     /* Sunstreak: one size for each of its two programs, which the size's shape picks (its run.sh): 640 x 480 for
      * the 4:3 picture drawn at 320 x 200, 640 x 360 for the 16:9 one drawn at that size. A larger size would
      * show the same picture, only enlarged before the core does it */
@@ -4043,8 +4167,8 @@ static void size_scan(int g)
 }
 
 /* a game's own setting, the row after the four every game has (-1: none). Quake III and Team Arena:
- * Auto download. Tyrian: Ship inertia. Donut Dodo: CRT layout. None where the switch does nothing: Duke Nukem 3D and Tomb Raider have no
- * mipmapped texture as they come (their textures take the same memory with every value), Cash Cow DX has none
+ * Auto download. Tyrian: Ship inertia. Donut Dodo: CRT layout. Bar Hop: CRT overlay. None where the switch does nothing:
+ * Duke Nukem 3D and Tomb Raider have no mipmapped texture as they come (their textures take the same memory with every value), Cash Cow DX has none
  * either, and a game that stores its textures in 16 bits anyway. Tomb Raider: Mipmaps (0.7.11). Every other game:
  * Textures, a switch for every game that is not 16 bits anyway, but for the games on a core of their own
  * (CORE_FILES): the ES2 profile's driver has no PND_TEX16 */
@@ -4061,6 +4185,10 @@ static int set_own(int g)
         return SET_INERTIA;
     if (!strcmp(id, "donutdodo"))
         return SET_DONUT_CRT;
+    if (!strcmp(id, "undertale"))
+        return SET_UNDERTALE_LINES;
+    if (!strcmp(id, "barhop"))
+        return SET_BARHOP_CRT;
 #ifdef PND_OVERLAY
 #include "overlay/config_set_own.inc"
 #endif
@@ -4200,7 +4328,9 @@ static void addon_load(int g)
  * -1 for a port of one version (Ikaruga), whose page has no Version row */
 static int main_set(int g)
 {
-    return !strcmp(GAMES[g].id, "mvc2") ? SET_VER_MVC2 : !strcmp(GAMES[g].id, "cvs2") ? SET_VER_CVS2 : -1;
+    if (!strcmp(GAMES[g].id, "mvc2"))
+        return SET_VER_MVC2;
+    return !strcmp(GAMES[g].id, "cvs2") ? SET_VER_CVS2 : !strcmp(GAMES[g].id, "cvspro") ? SET_VER_CVSPRO : -1;
 }
 
 /* the version Launch starts: the row's, or the first whose data is there when the row's is not */
@@ -4272,23 +4402,30 @@ static const char *main_path(int g)
     /* kimchiman52's three: no file line */
     if (kimch_dir(GAMES[g].dir))
         return NULL;
-    const char *labels[4], *paths[4];
+    const char *labels[MAX_VERS], *paths[MAX_VERS];
     int n = main_list(GAMES[g].id, labels, paths), k = main_eff(g);
     return k >= 0 && k < n ? paths[k] : NULL;
 }
 
-/* gibletto's ports with a Frame rate row under their Version: Marvel vs. Capcom 2 (his rate=, 0.7.2) and
- * Capcom vs. SNK 2 (0.3) */
+/* gibletto's ports with a Frame rate row under their Version: Marvel vs. Capcom 2 (his rate=, 0.7.2),
+ * Capcom vs. SNK 2 (0.3) and Capcom vs. SNK Pro */
 static int rate_row(int g)
 {
-    return main_game(g) && (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2"));
+    return main_game(g) &&
+           (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2") || !strcmp(GAMES[g].id, "cvspro"));
+}
+
+/* the version Launch starts is a Dreamcast one: "dc", or a disc of the first Capcom vs. SNK's ("cvs-usa") */
+static int main_dc(int g)
+{
+    const char *p = main_path(g);
+    return p && (!strcmp(p, "dc") || (!strncmp(p, "cvs-", 4) && strcmp(p, "cvs-arcade")));
 }
 
 /* the Frame rate setting of the version Launch starts: the Dreamcast's or the arcade game's */
 static int rate_set(int g)
 {
-    const char *p = main_path(g);
-    return p && !strcmp(p, "dc") ? SET_RATE_DC : SET_RATE_ARCADE;
+    return main_dc(g) ? SET_RATE_DC : SET_RATE_ARCADE;
 }
 
 /* the rows under Version on gibletto's ports' pages, the version Launch starts deciding: SETTINGS' places
@@ -4299,8 +4436,8 @@ static int main_rows(int g, int *rows)
     if (!main_game(g))
         return 0;
     const char *p = main_path(g);
-    int dc = p && !strcmp(p, "dc");
-    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2"))
+    int dc = main_dc(g);
+    if (!strcmp(GAMES[g].id, "mvc2") || !strcmp(GAMES[g].id, "cvs2") || !strcmp(GAMES[g].id, "cvspro"))
         rows[n++] = SET_RES_MAIN, rows[n++] = SET_SCAN;
     if (!strcmp(GAMES[g].id, "mvc2")) {
         rows[n++] = dc ? SET_RATE_DC : SET_RATE_ARCADE;
@@ -4313,6 +4450,13 @@ static int main_rows(int g, int *rows)
         rows[n++] = SET_UNLOCK_CVS2;
         if (!dc)
             rows[n++] = SET_FREEPLAY_CVS2;
+    } else if (!strcmp(GAMES[g].id, "cvspro")) {
+        /* Unlock all is the first game's: Pro has nothing to unlock */
+        rows[n++] = dc ? SET_RATE_DC : SET_RATE_ARCADE;
+        if (p && !strncmp(p, "cvs-", 4))
+            rows[n++] = SET_UNLOCK_CVSPRO;
+        if (!dc)
+            rows[n++] = SET_FREEPLAY;
     } else if (!strcmp(GAMES[g].id, "ikaruga")) {
         /* Ikaruga (0.35.0): its OSD's options as well, in its options.txt (ika_read): chosen here before a start,
          * where the OSD's take effect at the next (Reset game). On the SPEC VR2 core those that count there: the
@@ -4359,13 +4503,15 @@ static int vr2_own(int g) { return bios_row(g) ? SET_BIOS : !strcmp(GAMES[g].id,
 /* ... and a second one, after it */
 static int vr2_own2(int g) { return !strcmp(GAMES[g].id, "virtuafighter4") ? SET_VFNET : -1; }
 
-/* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla and Cursed Castilla
- * (GameMaker). Faster without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh
- * sets both. Lumines and Lumines II the same: their steps are the PSP's display's */
+/* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla, Cursed Castilla and
+ * Bar Hop (GameMaker). Faster without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh
+ * sets both. Lumines and Lumines II the same: their steps are the PSP's display's. Undertale (GameMaker) takes 30
+ * steps a second, one a picture: its run.sh sets vertical sync and a frame rate of 30 */
 static int paced_game(int g)
 {
-    return !strcmp(GAMES[g].id, "maldita") || !strcmp(GAMES[g].id, "cursedcastilla") || !strcmp(GAMES[g].id, "lumines")
-           || !strcmp(GAMES[g].id, "lumines2");
+    return !strcmp(GAMES[g].id, "maldita") || !strcmp(GAMES[g].id, "cursedcastilla") || !strcmp(GAMES[g].id, "barhop")
+           || !strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2")
+           || !strcmp(GAMES[g].id, "undertale");
 }
 
 static int nset(int g)
@@ -4524,6 +4670,9 @@ static const struct { const char *id; int set, env; const char *key, *on, *off; 
     { "cvs2", SET_FREEPLAY_CVS2, 0, "freeplay", "on", "off" },
     { "mvc2", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
     { "cvs2", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
+    { "cvspro", SET_FREEPLAY, 0, "freeplay", "on", "off" },
+    { "cvspro", SET_UNLOCK_CVSPRO, 0, "unlock", "all", "earned" },
+    { "cvspro", SET_RES_MAIN, 1, "PND_240P", "1", "0" },
 };
 #define NMAIN_FILE ((int)(sizeof MAIN_FILE / sizeof MAIN_FILE[0]))
 
@@ -5511,6 +5660,7 @@ static void art_frame(void)
 /* "Install game files" (install.c) */
 static int can_inst[NGAMES];        /* rules, the engine there, the full game not (nothing or a demo), or
                                      * the full game without its music, or without its add-ons (0.19.0) */
+static int found_usb[NGAMES];       /* ... some of them on a USB drive */
 static int found_inst[NGAMES];      /* the install folder holds the game's files */
 static int vr2_stray[NGAMES];       /* ... of a game whose versions are all there (install_state) */
 static int addon_inst[NGAMES];      /* the full game there, and add-ons for it in the install folder that
@@ -5622,7 +5772,7 @@ static int main_more(int g)
 {
     if (!main_game(g))
         return 0;
-    const char *labels[4], *paths[4];
+    const char *labels[MAX_VERS], *paths[MAX_VERS];
     int n = main_list(GAMES[g].id, labels, paths);
     return gmask[g] != (1u << n) - 1;
 }
@@ -5638,13 +5788,19 @@ static const struct { const char *id, *path, *name, *need; } MAIN_NEED[] = {
     { "cvs2", "arcade-0008", "USA arcade", "MAME's gdl-0008.chd with cvs2gd.zip, the arcade's US GD-ROM" },
     { "cvs2", "dc", "Dreamcast", "the image of your own Japanese Dreamcast disc, as a .chd, a .gdi with its tracks, a "
       ".cue with its .bins or an .iso, with Capcom vs. SNK in its name" },
+    { "cvspro", "arcade", "Pro arcade", "MAME's gdl-0004.chd with cvsgd.zip" },
+    { "cvspro", "dc", "Pro Dreamcast", "your own Japanese disc's image (T-1247M)" },
+    { "cvspro", "cvs-arcade", "CvS arcade", "MAME's capsnk.zip" },
+    { "cvspro", "cvs-japan", "CvS Japan", "your own disc's image (T-1217M)" },
+    { "cvspro", "cvs-usa", "CvS USA", "your own disc's image (T-1218N)" },
+    { "cvspro", "cvs-europe", "CvS Europe", "your own disc's image (T-7017D)" },
 };
 static const char *main_other(int g)
 {
     static char t[1100];
     if (!main_more(g) || !gmask[g])
         return NULL;
-    const char *labels[4], *paths[4], *have[4];
+    const char *labels[MAX_VERS], *paths[MAX_VERS], *have[MAX_VERS];
     int n = main_list(GAMES[g].id, labels, paths), nh = 0, nm = 0;
     char miss[900] = "";
     for (int k = 0; k < n; k++)
@@ -5661,11 +5817,11 @@ static const char *main_other(int g)
         }
     if (!nh || !nm)
         return NULL;
-    if (nh == 1)
-        snprintf(t, sizeof t, "The %s version is installed.", have[0]);
-    else
-        snprintf(t, sizeof t, "The %s and %s versions are installed.", have[0], have[1]);
-    snprintf(t + strlen(t), sizeof t - strlen(t), "%s Put the files into the install folder, then check again.", miss);
+    snprintf(t, sizeof t, "The %s", have[0]);
+    for (int k = 1; k < nh; k++)
+        snprintf(t + strlen(t), sizeof t - strlen(t), "%s%s", k == nh - 1 ? " and " : ", ", have[k]);
+    snprintf(t + strlen(t), sizeof t - strlen(t), nh == 1 ? " version is installed." : " versions are installed.");
+    snprintf(t + strlen(t), sizeof t - strlen(t), "%s Put the files into the install folder or at the top of a USB drive, then check again.", miss);
     return t;
 }
 
@@ -5708,12 +5864,13 @@ static void install_state(void)
          * alone, no install folder */
         can_inst[g] = (install_known(GAMES[g].id) || install_demo(GAMES[g].id, NULL) || ext_game(g)) && engine_ok(g) &&
                       (gs[g].data < 0 || partial(g) || music_missing(g) || main_more(g) || vr2_more(g));
-        found_inst[g] = 0;
+        found_inst[g] = found_usb[g] = 0;
         addon_inst[g] = 0;
         if (can_inst[g] && install_known(GAMES[g].id)) {
             inst_plan p;
             install_scan(root, GAMES[g].id, GAMES[g].dir, &p);
             found_inst[g] = p.complete && (p.nfiles > 0 || *p.ps1_image);
+            found_usb[g] = p.usb > 0;
             install_free(&p);
         } else if (gs[g].data == 0 && engine_ok(g) && install_addons(GAMES[g].id)) {
             /* the full game installed before its add-ons were taken (before 0.19.0): GOG's setup file
@@ -6108,6 +6265,10 @@ static void *gl_thread(void *arg)
                 continue;
             }
             char src[1100], url[600] = "", repo[200], api[300], out[300], prefix[64], want[300];
+            if (pin_dir(GAMES[g].dir)) {        /* the pinned release alone: a newer one comes with a new pin */
+                next[g] = -1;
+                continue;
+            }
             snprintf(src, sizeof src, "%s/%s/source.txt", root, GAMES[g].dir);
             if (access(src, F_OK) != 0 && gs[g].installed) {
                 /* set up by his setup, Pinedra's folder for it not there: put in first (gl_folder); again in a
@@ -9032,6 +9193,20 @@ static const struct { const char *id, *text; } DESCS[] = {
                    "Settings picks one: 640 x 480 is the 4:3 picture, drawn at 320 x 200 pixels, 640 x 360 the 16:9 "
                    "one. A or R is the gas, B, X or L the brake, Start pauses, Select goes back. Get the game "
                    "downloads its files from the port's GitHub: https://github.com/sukoshi1507/sunstreak-pinedra" },
+    { "rrootage", "Kenta Cho's shooter of 2003 (ABA Games): one ship against huge generated battleships and their curtains "
+                  "of bullets, in four modes. Normal has a bomb, PSY rewards grazing the bullets, IKA absorbs those of the "
+                  "ship's colour and GW sends them back. A or Y is the laser, B or X the mode's special, Start pauses. "
+                  "In the menu B or X picks the mode. Get the game downloads its files from the port's GitHub: "
+                  "https://github.com/sukoshi1507/rrootage-pinedra" },
+    { "gunroar", "Kenta Cho's naval shooter of 2005 (ABA Games): a gunboat on an endless sea against ships and "
+               "shore batteries, in the modes Normal, Twin Stick, Double Play and Mouse (Down in the title "
+               "picks one). A or Y fires, and keeps the direction while held, B or X is the lance, Start "
+               "pauses, then Select goes back to the title. Get the game downloads its files from the port's "
+               "GitHub: https://github.com/sukoshi1507/gunroar-pinedra" },
+    { "noiz2sa", "Kenta Cho's abstract shooter of 2002 (ABA Games): plain shapes, dense curtains of bullets and "
+               "green stars that are worth more when taken in a row. A or Y shoots and chooses, B or X slows "
+               "the ship down, Start or Select pauses. Get the game downloads its files from the port's "
+               "GitHub: https://github.com/sukoshi1507/noiz2sa-pinedra" },
     { "homeworld", "Relic's real-time strategy game of 1999 in full 3D space: the mothership's fleet, built and "
                    "researched on the way, crosses the galaxy back to its homeworld in sixteen missions, with "
                    "skirmishes against the computer. Gardens of Kadesh, the HomeworldSDL fork of Relic's released "
@@ -9050,6 +9225,12 @@ static const struct { const char *id, *text; } DESCS[] = {
                         "console, download_depot 534290 534291 8142126060031850682. The first start makes the "
                         "game's file from it. gmcnaught's port, through gmloader-next: "
                         "github.com/gmcnaught/gmloader-next" },
+    { "barhop", "Hypnotic Owl's rhythm game of 2022 inspired by Frogger: hop across the street, the footpath and the "
+                "river to the bar and back home, seven days in a row, in time with the music and without getting hit or falling "
+                "in. Each day is harder and has a tune of its own, and hops, coins and safe returns score points for "
+                "the high score table. The D-pad or left stick hops, A, B or Start confirms, Select goes back to the "
+                "title and from there out of the game. Free: Get the game downloads it from PortMaster's port. "
+                "https://hypnoticowl.itch.io/bar-hop" },
     { "donutdodo", "Zapposh's arcade platformer, made as if it came from 1983: five single-screen levels and a bonus "
                    "stage, each with rules of its own, in 16 colours, with a high score table and chiptunes by "
                    "CosmicGem. The D-pad or left stick moves, B jumps and confirms, A goes back, X opens the "
@@ -9063,6 +9244,19 @@ static const struct { const char *id, *text; } DESCS[] = {
                    "The D-pad or left stick moves, B jumps and confirms, A goes back, Start pauses. It needs "
                    "CashCowDX.pck from your own copy, GOG's or Steam's. gmcnaught's port, through Godot 4.3: "
                    "https://github.com/gmcnaught/cash.cow.dx-mister" },
+    { "undertale", "Toby Fox's role-playing game of 2015: a child falls into the Underground, the land of the "
+                   "monsters, and looks for the way out. Every fight can end without a death: talk to the monsters, "
+                   "dodge their attacks, show mercy. The left stick or D-pad moves, the lower button confirms, the "
+                   "right one cancels, the upper or left one opens the game's menu, Start confirms too. It needs your own copy, from Steam or GOG, the "
+                   "Windows or the Linux version: data.win (game.unx) and the *.ogg files beside it. The first "
+                   "start packs the music, some 20 seconds. gmcnaught's port, through gmloader-next, after "
+                   "PortMaster's: github.com/gmcnaught/gmloader-next" },
+    { "pvz", "PopCap's tower defence game of 2009: plants in the front garden, on the pool and on the roof keep the "
+             "zombies out of the house, through fifty levels, minigames, puzzles and the Zen Garden. The left stick or "
+             "D-pad moves the cursor, B clicks and plants, A takes the shovel, L and R choose a seed packet, Y hits "
+             "with the hammer and pulls the slot machine's lever, Start opens the menu, Select pauses. A mouse works "
+             "too. It needs main.pak from your own copy of the Game of the Year Edition. Through PvZ-Portable, "
+             "in nullptr97j's fork: https://github.com/nullptr97j/PvZ-PortMaster" },
     /* gibletto's ports (0.21.0) */
     { "mvc2", "Capcom's 2000 tag-team fighter for the NAOMI arcade board: 56 heroes from Marvel's comics and "
               "Capcom's games, three a side, with assists. gibletto's byte-matching decompilation, ported to the "
@@ -9076,12 +9270,23 @@ static const struct { const char *id, *text; } DESCS[] = {
               "byte-matching decompilation, ported to the MiSTer and drawn by Pinedra GPU. It plays the arcade's "
               "GD-ROM or your own Japanese Dreamcast disc, two players with two pads. For the Dreamcast version in "
               "English, use Derek Pascarella's English translation patch, release 1.2, as gibletto asks: put its file "
-              "Capcom.vs.SNK.2.-.Millionaire.Fighting.2001.English.v1.2.dcp into the install folder with your "
+              "Capcom.vs.SNK.2.-.Millionaire.Fighting.2001.English.v1.2.dcp into the install folder (or onto a USB drive) with your "
               "unpatched disc. Don't use a disc that is already patched. The game applies the patch itself at its "
               "next start. Set the buttons once in the OSD, as for any core. Hold Start and Coin for two seconds to "
               "quit. The game's picture here and its music in the Music Player come from the Dreamcast disc, as a "
               ".gdi, .cue or .iso image or its files (not a .chd). gibletto's port: "
               "https://github.com/gibletto/cvs2-naomi-dc" },
+    { "cvspro", "Capcom's 2001 update of its first crossover fighter against SNK's fighters for the NAOMI arcade "
+                "board: teams of up to four by ratio, with Dan and Joe Higashi new in it. gibletto's byte-matching "
+                "decompilation, ported to the MiSTer and drawn by Pinedra GPU. It plays the arcade's GD-ROM or your "
+                "own Japanese Dreamcast disc, two players with two pads. The first Capcom vs. SNK (2000) is in it "
+                "too: the arcade's (MAME's capsnk.zip) and its Japanese, USA and European discs. Version here or "
+                "Change game in the OSD picks one. For Pro's Dreamcast version in English, put "
+                "the .xdelta file of Justin Gibbins's English translation patch into the install folder (or onto a USB drive) with your "
+                "disc's image. The game applies the patch itself at its next start. Set the buttons once in the OSD, "
+                "as for any core. Hold Start and Coin for two seconds to quit. The game's picture here and its music "
+                "in the Music Player come from the Dreamcast disc, as a .gdi, .cue or .iso image or its files (not a "
+                ".chd). gibletto's port: https://github.com/gibletto/cvs-naomi-dc" },
     { "ikaruga", "Treasure's 2001 vertical shooter for the NAOMI arcade board: switch your ship between light and "
                  "dark to absorb bullets of your own colour and chain kills of three of a kind. hust's port turns the "
                  "arcade game's program back into C, run natively on the MiSTer, and the Pinedra SPEC VR2 core draws "
@@ -9707,10 +9912,10 @@ static void game_buttons(int g, float x, float y, float w, float a, float dt)
             snprintf(help, sizeof help, "Install from GOG (about %d MB), or add optional USA PlayStation movies, music and loading screens (about %d MB total).",
                      INST_OPENLARA_PC_MB, INST_OPENLARA_HYBRID_MB);
         else if (kind == 1 && size_about(sz, sizeof sz, GAMES[g].id))
-            snprintf(help, sizeof help, "Installs its files (about %s) from the install folder, or shows how to get "
+            snprintf(help, sizeof help, "Installs its files (about %s) from the install folder or a USB drive, or shows how to get "
                 "them.", sz);
         else if (kind == 1)
-            snprintf(help, sizeof help, "Installs its files from the install folder, or shows how to get them.");
+            snprintf(help, sizeof help, "Installs its files from the install folder or a USB drive, or shows how to get them.");
         else if (gs[g].installed && gs[g].data >= 0)
             snprintf(help, sizeof help, "Needs %s's full game.", GAMES[base_of(g)].name);
         else
@@ -9745,12 +9950,12 @@ static float game_head(int g, float x, float y, float iw, float a, int *two_out)
     float lstep = ui_line_height(F_BODY) * 1.38f;
     y += lstep * 1.05f;
     /* what its data is; gibletto's ports: the versions there */
-    char kinds[96];
+    char kinds[128];
     const char *kd = gs[g].data >= 0 ? GAMES[g].kind[gs[g].data] : "";
     if (vr2_two(g) >= 0 && gmask[g] == 3u)
         kd = "Arcade (NAOMI) and Dreamcast";
     if (main_game(g) && gs[g].data >= 0) {
-        const char *labels[4], *paths[4];
+        const char *labels[MAX_VERS], *paths[MAX_VERS];
         int n = main_list(GAMES[g].id, labels, paths), c = 0;
         kinds[0] = 0;
         for (int k = 0; k < n; k++)
@@ -9762,6 +9967,8 @@ static float game_head(int g, float x, float y, float iw, float a, int *two_out)
                 snprintf(kinds + strlen(kinds), sizeof kinds - strlen(kinds), "%s%s",
                          i == 1 ? "" : i == c ? " and " : ", ", labels[k]);
             }
+        if (c > 3)                      /* (more names than the page's lines hold) */
+            snprintf(kinds, sizeof kinds, "%d of %d versions", c, n);
         kd = kinds;
     }
     if (!gs[g].installed && gs[g].avail && gs[g].data >= 0)
@@ -9769,7 +9976,8 @@ static float game_head(int g, float x, float y, float iw, float a, int *two_out)
     else if (!gs[g].installed && !gs[g].avail)
         snprintf(line, sizeof line, "Engine data missing: %s/%s", GAMES[g].dir, GAMES[g].engine);
     else if (gs[g].data < 0 && can_inst[g])
-        snprintf(line, sizeof line, "Data: %s", found_inst[g] ? "in the install folder, ready to install" : "missing");
+        snprintf(line, sizeof line, "Data: %s", !found_inst[g] ? "missing" : found_usb[g] ? "on a USB drive, ready to install"
+                 : "in the install folder, ready to install");
     else if (gs[g].data < 0)
         snprintf(line, sizeof line, "Data missing: put %s into %s", GAMES[g].needs, gdata[g]);
     else if (!base_ok(g))
@@ -9826,7 +10034,10 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     int advanced = pw_game(g) && pw_tab;
     int nrow = advanced ? nset(g) : row_files(g) + 1;
     float rh2 = compact ? (two ? 37 : 40) : 52;
-    float room = bottom - y - (compact ? 3 : 2) * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
+    /* The compact Pilotwings main tab keeps room for four lines of help below every row, its longest help
+     * (Analog video's); the other compact pages three. */
+    int help_lines = compact ? (pw_game(g) && !advanced ? 4 : 3) : 2;
+    float room = bottom - y - help_lines * ui_line_height(F_SMALL) * 1.3f - (compact ? 8 : 14);
     if (nrow * rh2 > room)
         rh2 = room / nrow;
     sm_row = sm(sm_row, (float)row, dt, 18);
@@ -9942,6 +10153,9 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
     else if (res && !strcmp(GAMES[g].id, "sunstreak"))
         snprintf(help, sizeof help, "640 x 480 is the game's 4:3 picture, drawn at 320 x 200 (works on 15 kHz CRTs). "
                  "640 x 360 is its 16:9 picture, drawn at that size. 640 x 480 unless set here.");
+    else if (res && (!strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2")))
+        snprintf(help, sizeof help, "The game's picture is 16:9: 640 x 360 and 960 x 540 are all picture. 640 x 480 has "
+                 "bars above and below (works on 15 kHz CRTs). 640 x 480 unless set here.");
     else if (res && gsz[g].game)
         snprintf(help, sizeof help, "Stored in the game's own config (%s). Changing it in the game's own menu works "
                  "too.", strrchr(f, '/') ? strrchr(f, '/') + 1 : f);
@@ -9971,19 +10185,19 @@ static void game_settings(int g, float x, float y, float iw, float bottom, float
                      b > 0 ? " (" : "", b > 0 ? bt : "", b > 0 ? ")" : "");
     }
     else if (row == ri2 && addon_inst[g])
-        snprintf(help, sizeof help, "Add-ons for this game are in the install folder (from DOOM + DOOM II). Install puts "
+        snprintf(help, sizeof help, "Add-ons for this game are ready to install (from DOOM + DOOM II). Install puts "
                  "them where Selected Add-on finds them.");
     else if (row == ri2 && (main_game(g) || vr2_two(g) >= 0))
-        snprintf(help, sizeof help, "Another version's files: install them from the install folder, or see what "
+        snprintf(help, sizeof help, "Another version's files: install them from the install folder or a USB drive, or see what "
                  "they are.");
     else if (row == ri2 && music_missing(g))
-        snprintf(help, sizeof help, "The game's music: from the install folder (the files, or a CD image Pinedra Collection "
+        snprintf(help, sizeof help, "The game's music: from the install folder or a USB drive (the files, or a CD image Pinedra Collection "
                  "rips), or how to get it.");
     else if (row == ri2 && size_about(sz, sizeof sz, GAMES[g].id))
-        snprintf(help, sizeof help, "The full game (about %s on the card): install it from the install folder, or "
+        snprintf(help, sizeof help, "The full game (about %s on the card): install it from the install folder or a USB drive, or "
                  "see how to get it.", sz);
     else if (row == ri2)
-        snprintf(help, sizeof help, "The full game: install it from the install folder, or see how to get it.");
+        snprintf(help, sizeof help, "The full game: install it from the install folder or a USB drive, or see how to get it.");
     else if (set_at(g, row) == SET_HZ && atoi(SETTINGS[SET_HZ].val[setv[g][SET_HZ]]) >= 70 && gsz[g].w > 960)
         /* from 70 on the HDMI transmitter doubles 960 pixels a line (driver 0.5.12) */
         snprintf(help, sizeof help, "From 70 fps up, HDMI output is 960 pixels wide (each pixel doubled): wider "
@@ -10420,7 +10634,7 @@ static void install_dialog(float dt)
         dlg_rescan = 0;
         dlg_look();                     /* (dlg_row stays: the row keeps the focus) */
     }
-    static const char ps1_option[] = "Optional: put a USA Tomb Raider PlayStation CHD or CUE/BIN beside the GOG setup in the install folder for its movies, music and loading screens.";
+    static const char ps1_option[] = "Optional: put a USA Tomb Raider PlayStation CHD or CUE/BIN beside the GOG setup (install folder or USB drive) for its movies, music and loading screens.";
     int g = dlg, st = atomic_load(&iprog.state);
     /* the game's files are there and its program is being installed, or asked about (ini_dialog), or it failed; the
      * frame in which the files' install has just ended is part of it */
@@ -10491,6 +10705,24 @@ static void install_dialog(float dt)
             snprintf(t, sizeof t, "Its pictures, music and rules are the author's own, from the port's release: not part "
                      "of the Pinedra package. The download is checked to be the release the program was made for.");
             ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
+        } else if (!strcmp(GAMES[g].id, "rrootage")) {
+            /* the author's files, from the release of the port */
+            snprintf(t, sizeof t, "Its pictures, music and bullet patterns are Kenta Cho's own, free to pass on, from the "
+                     "port's release: not part of the Pinedra package. The download is checked to be the release the "
+                     "program was made for.");
+            ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
+        } else if (!strcmp(GAMES[g].id, "gunroar")) {
+            /* the author's files, from the release of the port */
+            snprintf(t, sizeof t, "Its picture, music and sounds are Kenta Cho's own, free to pass on, from the port's "
+                     "release: not part of the Pinedra package. The download is checked to be the release the "
+                     "program was made for.");
+            ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
+        } else if (!strcmp(GAMES[g].id, "noiz2sa")) {
+            /* the author's files, from the release of the port */
+            snprintf(t, sizeof t, "Its pictures, music, sounds and bullet patterns are Kenta Cho's own, free to pass on, "
+                     "from the port's release: not part of the Pinedra package. The download is checked to be "
+                     "the release the program was made for.");
+            ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
         } else if (dl_full(g)) {
             snprintf(t, sizeof t, "%s is freeware, so it isn't part of the Pinedra package. The download is checked to be "
                      "the archive the game's engine installs from (its readme comes with it).", GAMES[g].name);
@@ -10504,7 +10736,7 @@ static void install_dialog(float dt)
         return;
     }
     if (st == 0 && dlg_wait) {
-        ui_text(F_BODY, px, cy0, "Checking the install folder ...", C(P_TEXT, a), 0);
+        ui_text(F_BODY, px, cy0, "Looking for the game's files ...", C(P_TEXT, a), 0);
         return;
     }
     if (st == 0 && dlg_ps1_launch && !ps1_media_in_plan(&plan)) {
@@ -10628,9 +10860,11 @@ static void install_dialog(float dt)
         yy += lh * 1.15f;
         if (plan.ninst) {
             const char *b = strrchr(plan.inst[0], '/');
-            snprintf(t, sizeof t, "From %s%s", b ? b + 1 : plan.inst[0], plan.ninst > 1 ? " and others" : "");
+            snprintf(t, sizeof t, "From %s%s%s", b ? b + 1 : plan.inst[0], plan.ninst > 1 ? " and others" : "",
+                     install_on_usb(plan.inst[0]) ? ", on a USB drive" : "");
         } else {
-            snprintf(t, sizeof t, "From the install folder");
+            snprintf(t, sizeof t, "From %s", !plan.usb ? "the install folder" : plan.usb == plan.nfiles ? "a USB drive"
+                     : "the install folder and a USB drive");
         }
         yy += ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.9f * a), iw);
         snprintf(t, sizeof t, "To %s", gdata[g]);
@@ -10649,7 +10883,7 @@ static void install_dialog(float dt)
         }
         if (openlara) {
             if (plan.ps1_multiple)
-                yy += ui_text_wrap(F_SMALL, px, yy, "Leave one verified Tomb Raider disc image in the install folder.", C(P_ACCENT, a), iw);
+                yy += ui_text_wrap(F_SMALL, px, yy, "Leave one verified Tomb Raider disc image in the install folder or on the USB drive.", C(P_ACCENT, a), iw);
             else if (*ps1_name) {
                 snprintf(t, sizeof t, "About %d MB installed with PlayStation media.", INST_OPENLARA_HYBRID_MB);
                 yy += ui_text_wrap(F_SMALL, px, yy, t, C(P_TEXT, 0.8f * a), iw);
@@ -10665,7 +10899,7 @@ static void install_dialog(float dt)
         }
         int bg = base_of(g);
         if (bg >= 0 && !base_ok(g) && !strstr(plan.also, GAMES[bg].name)) {
-            snprintf(t, sizeof t, "It also needs %s's full game, which isn't in the install folder.",
+            snprintf(t, sizeof t, "It also needs %s's full game, which isn't there yet.",
                      GAMES[bg].name);
             yy += ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.8f * a), iw);
         }
@@ -10690,12 +10924,22 @@ static void install_dialog(float dt)
         free_text(ft, sizeof ft, fr);
         if (*plan.ps1_image) {
             bytes_text(s2, sizeof s2, space);
-            snprintf(t, sizeof t, "Allow %s of temporary space%s. The staged PlayStation image%s will be removed after installation succeeds.",
-                     s2, ft, plan.ninst ? " and setup file" : "");
+            if (plan.usb || install_on_usb(plan.ps1_image))
+                snprintf(t, sizeof t, "Allow %s of temporary space%s. Files on a USB drive stay there, those in the card's "
+                         "install folder are removed after installation succeeds.", s2, ft);
+            else
+                snprintf(t, sizeof t, "Allow %s of temporary space%s. The staged PlayStation image%s will be removed after installation succeeds.",
+                         s2, ft, plan.ninst ? " and setup file" : "");
         } else if (plan.ninst) {
             bytes_text(s2, sizeof s2, plan.unpack);
-            snprintf(t, sizeof t, "The %s gets unpacked next to itself (%s for a moment), then deleted%s%s",
+            if (plan.usb)
+                snprintf(t, sizeof t, "The %s gets unpacked on the card (%s for a moment). What is on the USB drive stays "
+                         "there%s%s", plan_7z() ? "archive" : "setup file", s2, ft, low ? ": not enough." : ".");
+            else
+                snprintf(t, sizeof t, "The %s gets unpacked next to itself (%s for a moment), then deleted%s%s",
                      plan_7z() ? "archive" : "setup file", s2, ft, low ? ": not enough." : ".");
+        } else if (plan.usb) {
+            snprintf(t, sizeof t, "The files on the USB drive get copied and stay there.");
         } else {
             snprintf(t, sizeof t, "The files get moved out of the install folder, so there's no second copy on the "
                 "card%s.", ft);
@@ -14327,6 +14571,7 @@ int main(int argc, char **argv)
         *strrchr(exe, '/') = 0;
         install_tools(exe);
     }
+    gd_choose(install_disc_own);
     games_scan();
     if (!err_mode)
         main_sync();                    /* the rows gibletto's files hold (0.24.0) */
