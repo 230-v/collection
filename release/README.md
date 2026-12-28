@@ -63,6 +63,7 @@ This release has:
 - Donut Dodo (gmcnaught's port through Godot 3.5.2, drawn by Pinedra GPU's
   OpenGL ES 2 core)
 - Cash Cow DX (gmcnaught's port through Godot 4.3)
+- Undertale (gmloader-next, drawn by Pinedra GPU's OpenGL ES 2 core)
 - Tyrian (OpenTyrian)
 - Sunstreak (sukoshi1507's own racing game, in their port)
 - rRootage (Kenta Cho's shooter of 2003, sukoshi1507's port)
@@ -112,7 +113,8 @@ wrong"). News and new versions: https://www.patreon.com/pinedragpu
   of the Windows game. For Animal Crossing: an image of your own USA
   GameCube disc. For Power Stone 2: an image of your own USA Dreamcast disc.
   For Donut Dodo: the RetroPie Edition from itch.io. For Cursed Castilla: one
-  build of your Steam copy.
+  build of your Steam copy. For Undertale: your
+  installed copy from Steam or GOG.
 - Keyboard and mouse, or a controller.
 - Any display the MiSTer can drive: HDMI, or analog video including 15 kHz
   CRTs. Games start at 640 × 480, which works everywhere.
@@ -499,6 +501,16 @@ scores are not there on the MiSTer. The D-pad or the left stick
 moves, B jumps and confirms, A goes back and Start pauses. To leave, open the
 OSD and choose Quit to Pinedra Collection. gmcnaught's port:
 https://github.com/gmcnaught/cash.cow.dx-mister
+
+Undertale is Toby Fox's role-playing game of 2015, which is sold on Steam and
+GOG. It needs the files of your own installed copy, the Windows or the Linux
+version: copy the game's folder (`data.win` and the `.ogg` files beside it;
+the Linux version's `assets` folder) into the install folder. The game's first
+start packs the music, which takes some 20 seconds. The left stick or the
+D-pad moves, the lower button confirms, the right one cancels, the upper or
+left one opens the game's menu, and Start confirms too. For a 15 kHz CRT the
+game's settings have 15 kHz lines, "240p and 480i": steady 240 lines, and all
+480 in battles. To leave, open the OSD and choose Quit to Pinedra Collection.
 
 Doom's games take add-ons, map packs and mods. Put a `.wad` file (with a
 `.deh` file of the same name if it comes with one), or a folder with one

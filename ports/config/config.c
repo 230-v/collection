@@ -354,6 +354,13 @@ static const game GAMES[] = {
      * GOG release or of Steam's, of the one version the port knows (install.c) */
     { "cashcowdx", "Cash Cow DX", "cashcowdx", "run", "cashcowdx", "gmcnaught's port (Godot 4.3)",
       { "CashCowDX.pck" }, { "Full game" }, "", "CashCowDX.pck from your copy, GOG's or Steam's", NULL, NULL },
+    /* Undertale (Toby Fox, 2015, sold) through gmloader-next (ports/undertale), on the same core, with the GameMaker
+     * runner of its own version (in its package): the player's own data of the Windows or the Linux version,
+     * data.win or game.unx with the music files (*.ogg) beside it. Its run.sh names the data game.droid and packs
+     * the music into the runner's file, undertale.apk, at the first start (install.c). The saves lie beside the data */
+    { "undertale", "Undertale", "undertale", "run", "../gmloader/gmloader", "gmloader-next",
+      { "game.droid", "data.win", "game.unx" }, { "Steam or GOG version", "Steam or GOG version", "Steam or GOG version" },
+      "", "data.win (the Linux version's game.unx) and the *.ogg files beside it, from your copy", NULL, NULL },
 #ifdef PND_OVERLAY
 #include "overlay/config_games.inc"
 #endif
@@ -405,6 +412,7 @@ static const struct { const char *id, *core; } CORE_FILES[] = {
     { "maldita", ES2_CORE },
     { "cursedcastilla", ES2_CORE },
     { "donutdodo", ES2_CORE },
+    { "undertale", ES2_CORE },
     { "virtuatennis2", VR2_CORE },
     { "virtuafighter4", VR2_CORE },
 #ifdef PND_OVERLAY
@@ -3074,6 +3082,10 @@ static const setting SETTINGS[] = {
     { "CRT layout", "crt_layout", "On moves the score bar down and the whole picture up a little, so that a CRT that hides "
       "the picture's edges (overscan) shows the scores and a level's floor. Nothing is scaled. Leave it Off for HDMI.",
       2, 0, { "Off", "On" }, { "0", "1" } },
+    /* Undertale's own row: its run.sh hands gmloader the rooms drawn at 480 lines for it (ports/undertale) */
+    { "15 kHz lines", "crt_switch", "For a 15 kHz CRT: 240p and 480i is 240 steady lines, and all 480 in battles. Needs "
+      "640 x 480 here and Auto in Settings. HDMI may go black at a change.",
+      2, 0, { "As in Settings", "240p and 480i" }, { "0", "1" } },
     /* The native Pilotwings launcher understands these rows when display.sh is installed. */
     { "Graphics", "pw_preset", "Enhanced gives you a sharper picture and more distant detail. Normal uses 640 x 480, "
       "original detail distances and MSAA.", 2, 0, { "Normal", "Enhanced" }, { "normal", "enhanced" } },
@@ -3133,7 +3145,8 @@ static const setting SETTINGS[] = {
 #define SET_DETAIL 29                   /* Virtua Fighter 4 FT's Detail */
 #define SET_VFNET 30                    /* ... its VF.NET */
 #define SET_DONUT_CRT 31                /* Donut Dodo's CRT layout */
-enum { SET_PW_PRESET = SET_DONUT_CRT + 1, SET_PW_RATE, SET_PW_FILTER, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
+#define SET_UNDERTALE_LINES 32          /* Undertale's 15 kHz lines */
+enum { SET_PW_PRESET = SET_UNDERTALE_LINES + 1, SET_PW_RATE, SET_PW_FILTER, SET_PW_ASPECT, SET_PW_PANEL, SET_PW_SIZE,
        SET_PW_LOD, SET_PW_MIPS, SET_PW_MSAA, SET_PW_CAMERA, SET_PW_RESET };
 #define SET_LAST SET_PW_RESET            /* the last public row */
 #define MAX_ROWS 12                     /* rows a game's page shows at most */
@@ -3647,7 +3660,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa" };
+                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar", "noiz2sa", "undertale" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
             return 2;                   /* "On" */
@@ -4000,6 +4013,9 @@ static int res_ok(int g, int k)
     /* Donut Dodo and Cash Cow DX: their 320 x 240 picture enlarged in whole steps, twice and three times */
     if (!strcmp(GAMES[g].id, "donutdodo") || !strcmp(GAMES[g].id, "cashcowdx"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "960x720");
+    /* Undertale: its picture is 640 x 480, drawn as it is */
+    if (!strcmp(GAMES[g].id, "undertale"))
+        return !strcmp(RES[k], "640x480");
     /* Lumines: a 4:3 picture whatever the size, drawn at it; a wider one would only have bars */
     if (!strcmp(GAMES[g].id, "lumines") || !strcmp(GAMES[g].id, "lumines2"))
         return !strcmp(RES[k], "640x480") || !strcmp(RES[k], "720x540") || !strcmp(RES[k], "800x600")
@@ -4082,6 +4098,8 @@ static int set_own(int g)
         return SET_INERTIA;
     if (!strcmp(id, "donutdodo"))
         return SET_DONUT_CRT;
+    if (!strcmp(id, "undertale"))
+        return SET_UNDERTALE_LINES;
 #ifdef PND_OVERLAY
 #include "overlay/config_set_own.inc"
 #endif
@@ -4390,11 +4408,12 @@ static int vr2_own2(int g) { return !strcmp(GAMES[g].id, "virtuafighter4") ? SET
 
 /* a game whose logic takes one step a picture and that is made for the screen's 60: Maldita Castilla and Cursed Castilla
  * (GameMaker). Faster without vertical sync, slower at a lower frame rate, so its page has neither row, and its run.sh
- * sets both. Lumines and Lumines II the same: their steps are the PSP's display's */
+ * sets both. Lumines and Lumines II the same: their steps are the PSP's display's. Undertale (GameMaker) takes 30
+ * steps a second, one a picture: its run.sh sets vertical sync and a frame rate of 30 */
 static int paced_game(int g)
 {
     return !strcmp(GAMES[g].id, "maldita") || !strcmp(GAMES[g].id, "cursedcastilla") || !strcmp(GAMES[g].id, "lumines")
-           || !strcmp(GAMES[g].id, "lumines2");
+           || !strcmp(GAMES[g].id, "lumines2") || !strcmp(GAMES[g].id, "undertale");
 }
 
 static int nset(int g)
@@ -9115,6 +9134,13 @@ static const struct { const char *id, *text; } DESCS[] = {
                    "The D-pad or left stick moves, B jumps and confirms, A goes back, Start pauses. It needs "
                    "CashCowDX.pck from your own copy, GOG's or Steam's. gmcnaught's port, through Godot 4.3: "
                    "https://github.com/gmcnaught/cash.cow.dx-mister" },
+    { "undertale", "Toby Fox's role-playing game of 2015: a child falls into the Underground, the land of the "
+                   "monsters, and looks for the way out. Every fight can end without a death: talk to the monsters, "
+                   "dodge their attacks, show mercy. The left stick or D-pad moves, the lower button confirms, the "
+                   "right one cancels, the upper or left one opens the game's menu, Start confirms too. It needs your own copy, from Steam or GOG, the "
+                   "Windows or the Linux version: data.win (game.unx) and the *.ogg files beside it. The first "
+                   "start packs the music, some 20 seconds. gmcnaught's port, through gmloader-next, after "
+                   "PortMaster's: github.com/gmcnaught/gmloader-next" },
     /* gibletto's ports (0.21.0) */
     { "mvc2", "Capcom's 2000 tag-team fighter for the NAOMI arcade board: 56 heroes from Marvel's comics and "
               "Capcom's games, three a side, with assists. gibletto's byte-matching decompilation, ported to the "
