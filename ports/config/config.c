@@ -335,6 +335,11 @@ static const game GAMES[] = {
     { "rrootage", "rRootage", "rrootage", "run", "rrootage", "sukoshi1507's port 0.1.4",
       { "sounds/stg_a.ogg" }, { "Free download" }, "", "images/, sounds/ and the bullet patterns (Get the game downloads "
       "them)", NULL, NULL },
+    /* Kenta Cho's Gunroar (2005), free with its source, in sukoshi1507's port (ports/gunroar): Get the game takes the
+     * author's picture, music and sounds out of the port's release (install.c's DEMOS) */
+    { "gunroar", "Gunroar", "gunroar", "run", "gunroar", "sukoshi1507's port 0.1.2",
+      { "sounds/musics/gr0.ogg" }, { "Free download" }, "", "the folders with its picture, music and sounds "
+      "(Get the game downloads them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core
      * with the OpenGL ES 2 profile (CORE_FILES): the player's own DonutDodo.pck, of the one version the port knows
      * (install.c) */
@@ -3637,7 +3642,7 @@ static int vsync_default(int g)
 {
     static const char *on[] = { "doom", "doom2", "plutonia", "tnt", "openlara", "duke3d", "hexen", "heretic",
                                 "deathkings", "super-geometry-dust", "voodoo-lights", "homeworld", "maldita", "sunstreak",
-                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage" };
+                                "donutdodo", "cashcowdx", "cursedcastilla", "rrootage", "gunroar" };
     for (size_t i = 0; i < sizeof on / sizeof on[0]; i++)
         if (!strcmp(GAMES[g].id, on[i]))
             return 2;                   /* "On" */
@@ -9062,6 +9067,11 @@ static const struct { const char *id, *text; } DESCS[] = {
                   "ship's colour and GW sends them back. A or Y is the laser, B or X the mode's special, Start pauses. "
                   "In the menu B or X picks the mode. Get the game downloads its files from the port's GitHub: "
                   "https://github.com/sukoshi1507/rrootage-pinedra" },
+    { "gunroar", "Kenta Cho's naval shooter of 2005 (ABA Games): a gunboat on an endless sea against ships and "
+               "shore batteries, in the modes Normal, Twin Stick, Double Play and Mouse (Down in the title "
+               "picks one). A or Y fires, and keeps the direction while held, B or X is the lance, Start "
+               "pauses, then Select goes back to the title. Get the game downloads its files from the port's "
+               "GitHub: https://github.com/sukoshi1507/gunroar-pinedra" },
     { "homeworld", "Relic's real-time strategy game of 1999 in full 3D space: the mothership's fleet, built and "
                    "researched on the way, crosses the galaxy back to its homeworld in sixteen missions, with "
                    "skirmishes against the computer. Gardens of Kadesh, the HomeworldSDL fork of Relic's released "
@@ -10529,6 +10539,12 @@ static void install_dialog(float dt)
             /* the author's files, from the release of the port */
             snprintf(t, sizeof t, "Its pictures, music and bullet patterns are Kenta Cho's own, free to pass on, from the "
                      "port's release: not part of the Pinedra package. The download is checked to be the release the "
+                     "program was made for.");
+            ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
+        } else if (!strcmp(GAMES[g].id, "gunroar")) {
+            /* the author's files, from the release of the port */
+            snprintf(t, sizeof t, "Its picture, music and sounds are Kenta Cho's own, free to pass on, from the port's "
+                     "release: not part of the Pinedra package. The download is checked to be the release the "
                      "program was made for.");
             ui_text_wrap(F_BODY, px, yy, t, C(P_TEXT, 0.85f * a), iw);
         } else if (dl_full(g)) {

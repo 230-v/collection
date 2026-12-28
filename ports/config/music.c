@@ -1271,6 +1271,8 @@ static const struct { const char *id, *src; } SRC[] = {
     { "cavestory", "org data/org" },
     /* Super Geometry Dust: its songs lie beside its sounds, which the titles' table leaves out (MN_ONLY) */
     { "super-geometry-dust", "d ." },
+    /* Gunroar: its four pieces, Ogg Vorbis, in a folder without the sound effects */
+    { "gunroar", "d sounds/musics" },
     /* Crazy Taxi's Dreamcast version and Chaos Field: the songs of the disc's AFS archive */
     { "crazytaxi", "afs dc/SONG01.AFS" },
     { "chaosfield", "afs data/romfs/CHAOSSONG.AFS" },

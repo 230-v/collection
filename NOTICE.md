@@ -29,6 +29,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Voodoo Lights | Sérgio Duarte's screensaver of 1997, its sources as released | discmaster.textfiles.com (the CD "The Best of Down Under Games") | as stated there |
 | Sunstreak | sukoshi1507's port of their own game, with quickjs-ng | github.com/sukoshi1507/sunstreak-pinedra, github.com/quickjs-ng/quickjs | MIT, both |
 | rRootage | Kenta Cho's rRootage with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/abagames/rrootage, github.com/senquack/rRootage-for-Handhelds (libBulletML) | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML, Boost's smart_ptr and the Mersenne Twister in them: their own (`ports/rrootage/LICENSES-libraries.txt`) |
+| Gunroar | Kenta Cho's Gunroar in M-HT's version for D 2 and SDL2, with sukoshi1507's port | github.com/M-HT/gunroar | BSD 2-Clause (the game and the patch) (`ports/gunroar/LICENSES-libraries.txt`) |
 | MDK | MDK SDL with the MiSTer port | github.com/nautilusbits/mdk-sdl (built from the github.com/asturur/mdk-sdl fork) | GPL 3 |
 | Dark Forces | The Force Engine with the MiSTer port | github.com/asturur/TheForceEngine (pinedra-mister) | GPL 2. Droid Sans, Droid Sans Mono and Open Sans fonts under Apache 2.0. Noto Sans under SIL OFL 1.1. |
 | Homeworld | Gardens of Kadesh, the HomeworldSDL fork of Relic's source | gitlab.com/gardens-of-kadesh/gardens-of-kadesh | Relic End-User License Agreement (non-commercial use only), MIT on top for contributed code |
@@ -105,6 +106,8 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
   it came on, each checked by SHA-256. They are the author's, license as stated there.
 - **rRootage's files** (its pictures, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's release
   on GitHub, checked by SHA-256.
+- **Gunroar's files** (its picture, music and sounds, Kenta Cho's, BSD 2-Clause), from the port's release on GitHub,
+  checked by SHA-256.
 - **Sunstreak's files** (its rules, pictures, music and sounds), from its author's release on GitHub, checked by
   SHA-256. MIT, as the port.
 Commercial game data is never included or downloaded: it comes from the player's own copy.
