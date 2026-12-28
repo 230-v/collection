@@ -117,6 +117,10 @@ Paths are relative to the game's data folder, `/media/fat/games/pinedra/<id>/`. 
 counts, so put the full game before its demo. `missing-msg` completes "Data missing: put ... into
 the data folder", so it has no full stop.
 
+If a bundled program contains the complete game, set `built-in = true` in `[game.data]` and give one
+edition without a file. Collection can then launch the game before its first save. Leave out the install
+and download sections. The data folder still holds the player's files.
+
 ## 5. How the files get there
 
 | The game's files | Write |
@@ -543,6 +547,7 @@ What shows that the game's files are there.
 
 | Key | Value | What |
 |---|---|---|
+| `built-in` | true or false | A bundled program includes all game data. Give one edition without a file. |
 | **`missing-msg`** | text | What the page asks for when there is none. |
 | `size-of` | text | The subfolder that counts as the game's size. Without it, the whole folder. |
 | **`editions`** | tables | The editions of the data. The first whose file is found counts. |
@@ -554,7 +559,7 @@ An edition.
 | Key | Value | What |
 |---|---|---|
 | **`edition`** | text | As the page shows it: "Full game", "Shareware episode". |
-| `file` | text | A file or folder that this edition has. Left out only for a port with its own main, which looks for itself. |
+| `file` | text | A file or folder that this edition has. Omit for built-in data or a port with its own main that checks its versions. |
 
 ### `[game.install]`
 

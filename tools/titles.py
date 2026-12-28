@@ -276,7 +276,10 @@ class Package:
         files, kinds = [e.get('file') for e in editions], [e.need('edition') for e in editions]
         if not editions:
             data.fail('no editions')
-        if not self.own_main and None in files:
+        if data.flag('built-in'):
+            if self.own_main or self.delivery != 'bundled' or files != [None]:
+                data.fail('built-in data needs a bundled program and one edition without a file')
+        elif not self.own_main and None in files:
             data.fail('an edition without file')
         folders = ','.join(music.list('folders')) if music else ''
         out.row('games', '    { %s,\n      %s, %s, %s,\n      %s, %s, %s },' % (

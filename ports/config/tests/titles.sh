@@ -114,6 +114,15 @@ refused() { if make; then no "taken: $1"; fi; grep -qF -- "$1" "$T/err" || no "$
 echo > "$D/beta/game.inc"; refused 'beta/game.inc'; rm "$D/beta/game.inc"
 echo 'mkdir "$W/beto-mister"' > "$D/beta/build.sh"; refused 'makes no beta-mister'; rm "$D/beta/build.sh"
 mkdir "$D/gamma"; cp "$D/beta/port.toml" "$D/gamma/"; refused 'the id "beta" is in'; rm -r "$D/gamma"
+beta
+sed -i 's/, file = "f"//' "$D/beta/port.toml"
+refused 'an edition without file'
+sed -i '/^editions/i built-in = true' "$D/beta/port.toml"
+make || no "$(cat "$T/err")"
+grep -Fq '{ NULL }, { "Full" }' "$D/config/gen/games.inc" || no "built-in edition"
+beta
+sed -i '/^editions/i built-in = true' "$D/beta/port.toml"
+refused 'one edition without a file'
 beta 'blurp = "x"'; refused 'game "beta": blurp is no key here'
 credits=${credits/'year = ""'/'year = "1999"'}; beta; refused 'year is not a whole number'
 credits=${credits/'year = "1999"'/}; beta; refused 'no year: where it is not known, ""'

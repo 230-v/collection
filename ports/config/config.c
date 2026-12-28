@@ -510,8 +510,9 @@ static int data_free(int g)
 #ifdef PND_OVERLAY
 #include "overlay/config_data_free.inc"
 #endif
-    (void)g;
-    return 0;
+    /* A bundled game with one built-in edition has no external data probe.
+     * Ports with their own main check their versions separately. */
+    return !GAMES[g].data[0] && !main_game(g);
 }
 
 /* a mission pack's game, -1 none: the pack plays only with that game's full data (its first

@@ -282,6 +282,10 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "built-in": {
+          "description": "A bundled program includes all game data. Give one edition without a file.",
+          "type": "boolean"
+        },
         "missing-msg": {
           "description": "What the page asks for when there is none.",
           "type": "string",
@@ -311,7 +315,7 @@
                 "minLength": 1
               },
               "file": {
-                "description": "A file or folder that this edition has. Left out only for a port with its own main, which looks for itself.",
+                "description": "A file or folder that this edition has. Omit for built-in data or a port with its own main that checks its versions.",
                 "type": "string",
                 "pattern": "^[^/\\\\]"
               }
