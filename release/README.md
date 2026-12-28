@@ -461,11 +461,11 @@ stick, Double Play has a boat on each stick, Mouse needs a mouse. The scores
 port: https://github.com/sukoshi1507/gunroar-pinedra
 
 Noiz2sa is Kenta Cho's (ABA Games) free shooter of 2002, in sukoshi1507's fan
-port. "Get the game" downloads its files from the port's release 0.1.1 (13
+port. "Get the game" downloads its files from the port's release 0.1.3 (13
 MB), so the MiSTer has to be online for it. You need no files of your own. The
 D-pad or the left stick moves, A or Y shoots and chooses, B or X slows the
-ship down, and Start or Select pauses. The title's demo runs at 55 to 58
-pictures a second with the processor at 1000 MHz and at 49 at 800 MHz. The
+ship down, and Start or Select pauses. Level 10 runs at 59 to 60
+pictures a second with the processor at 800 MHz and at 1000 MHz. The
 scores (noiz2sa.prf) are in `games/pinedra/noiz2sa/`. The port:
 https://github.com/sukoshi1507/noiz2sa-pinedra
 

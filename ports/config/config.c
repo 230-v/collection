@@ -342,7 +342,7 @@ static const game GAMES[] = {
       "(Get the game downloads them)", NULL, NULL },
     /* Kenta Cho's Noiz2sa (2002), free with its source, in sukoshi1507's port (ports/noiz2sa): Get the game takes the
      * author's pictures, music, sounds and bullet patterns out of the port's release (install.c's DEMOS) */
-    { "noiz2sa", "Noiz2sa", "noiz2sa", "run", "noiz2sa", "sukoshi1507's port 0.1.1",
+    { "noiz2sa", "Noiz2sa", "noiz2sa", "run", "noiz2sa", "sukoshi1507's port 0.1.3",
       { "sounds/stg0.ogg" }, { "Free download" }, "", "the folders with its pictures, music, sounds and bullet patterns "
       "(Get the game downloads them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core

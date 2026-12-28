@@ -51,7 +51,7 @@ Out: `WORKDIR/noiz2sa-mister/`, for `/media/fat/pinedra/noiz2sa/`.
 
 ## On the MiSTer
 
-Get the game downloads the zip of the port's release 0.1.1 (13 MB), checks its SHA-256 and takes the folder
+Get the game downloads the zip of the port's release 0.1.3 (13 MB), checks its SHA-256 and takes the folder
 `pinedra/noiz2sa/data` out of it into the data folder, `/media/fat/games/pinedra/noiz2sa/` unless the player moved it.
 These are the author's files, except that the seven pieces of music were encoded again: the runtime's SDL2_mixer can't
 read their Vorbis form of 2002. The program and start script in that zip belong to the port's standalone package and
@@ -67,4 +67,4 @@ are not used. The scores (noiz2sa.prf) are beside the files.
 
 **Resolution** is 640 x 480 without a setting. **Vertical sync** is on by default. **Show FPS** is the driver's
 counter. The Music Player is not supported: the music lies in one folder with the sound effects. The picture is drawn
-by the processor: 55 to 58 a second in the title's demo at 1000 MHz, 49 at 800 MHz.
+by the processor: 59 to 60 a second at level 10, at 800 MHz and at 1000 MHz.
