@@ -60,6 +60,7 @@ This release has:
 - MDK (MDK SDL, ported by Andrea Bogazzi)
 - Marvel vs. Capcom 2 and Capcom vs. SNK 2 (gibletto's ports, which Pinedra
   Collection installs from his GitHub)
+- Noiz2sa (Kenta Cho's shooter of 2002, sukoshi1507's port)
 - Tomb Raider (OpenLara)
 - Pilotwings 64 (Turbochop's port, which Pinedra Collection installs from
   their GitHub)
@@ -95,8 +96,8 @@ Doom, Duke Nukem 3D, Heretic, Quake III Arena and Quake.
 it needs beside its port:
 
 <!-- titles: names get_game -->
-Abuse, Cave Story, GLExcess, Gunroar, Maldita Castilla, rRootage, Sunstreak,
-Super Geometry Dust, Tyrian and Voodoo Lights.
+Abuse, Cave Story, GLExcess, Gunroar, Maldita Castilla, Noiz2sa, rRootage,
+Sunstreak, Super Geometry Dust, Tyrian and Voodoo Lights.
 <!-- /titles -->
 
 More games are coming in later releases.
@@ -427,6 +428,15 @@ beside Launch. Settings, General, Check for updates turns this off: nothing is
 asked, no UPDATE shows and no title pictures are downloaded until you turn it
 on again. New versions of Capcom vs. SNK Pro, Ikaruga and Under Defeat come
 with an update of Pinedra instead.
+
+Noiz2sa is Kenta Cho's (ABA Games) free shooter of 2002, in sukoshi1507's fan
+port. "Get the game" downloads its files from the port's release 0.1.3 (13
+MB), so the MiSTer has to be online for it. You need no files of your own. The
+D-pad or the left stick moves, A or Y shoots and chooses, B or X slows the
+ship down, and Start or Select pauses. Level 10 runs at 59 to 60
+pictures a second with the processor at 800 MHz and at 1000 MHz. The
+scores (noiz2sa.prf) are in `games/pinedra/noiz2sa/`. The port:
+https://github.com/sukoshi1507/noiz2sa-pinedra
 
 Pilotwings 64 is Turbochop's port of Nintendo's flight game. It needs an
 unmodified dump of your own US cartridge, unpacked, as a `.z64`, `.v64` or

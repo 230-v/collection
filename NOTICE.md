@@ -28,6 +28,7 @@ folder. The patches are changes to those projects and are under the same licence
 | Homeworld's cutscenes | FFmpeg 7.1.1 (Bink's demuxer and decoders, libswscale; shared libraries in the package's lib/) | ffmpeg.org | LGPL 2.1 or later |
 | Maldita Castilla, Cursed Castilla | gmloader-next | github.com/gmcnaught/gmloader-next | GPL 2. GameMaker's Android runner beside it comes from PortMaster's port of Cursed Castilla (github.com/PortsMaster/PortMaster-New), as it distributes it |
 | MDK | MDK SDL with the MiSTer port | github.com/nautilusbits/mdk-sdl (built from the github.com/asturur/mdk-sdl fork) | GPL 3 |
+| Noiz2sa | Kenta Cho's Noiz2sa in ledyba's SDL2 version, with sukoshi1507's port, and shinichiro.h's libBulletML | github.com/ledyba/noiz2sa | BSD 2-Clause (the game and the patch); libBulletML: BSD 3-Clause; TinyXML and Boost's smart_ptr: their own (`ports/noiz2sa/LICENSES-libraries.txt`) |
 | Tomb Raider | OpenLara | github.com/XProger/OpenLara | BSD 2-Clause |
 | Quake II and its mission packs | Yamagi Quake II 8.60 | github.com/yquake2 | GPL 2 |
 | Quake III Arena, Team Arena | ioquake3 | github.com/ioquake/ioq3 | GPL 2 |
@@ -111,6 +112,8 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
   checked by SHA-256.
 - **Heretic**: the shareware episode.
 - **Maldita Castilla**: the whole game (freeware, Locomalito's, CC BY-NC-ND 4.0).
+- **Noiz2sa's files** (its pictures, music, sounds and bullet patterns, Kenta Cho's, BSD 2-Clause), from the port's
+  release on GitHub, checked by SHA-256.
 - **Quake II's demo** comes with Pinedra GPU's package (id Software's demo licence: free copies with
   its licence beside them).
 - **Quake III Arena**: the demo.

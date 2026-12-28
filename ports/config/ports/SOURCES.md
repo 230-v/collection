@@ -63,5 +63,5 @@ The platforms are from the titles' own texts and READMEs here, and from the page
 
 The Voodoo Lights port's author and `repo` are from its [pull request](https://github.com/pinedra-collection/collection/pull/70).
 
-Still empty: the publishers of GLExcess, Gunroar, rRootage, Sunstreak, Super Geometry Dust and Voodoo Lights, for
-which no page was found that names one.
+Still empty: the publishers of GLExcess, Gunroar, Noiz2sa, rRootage, Sunstreak, Super Geometry Dust and Voodoo
+Lights, for which no page was found that names one.

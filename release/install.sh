@@ -87,6 +87,7 @@ GAMES="
     lumines
     lumines2
     mdk
+    noiz2sa
     nxengine-evo
     OpenLara
     pilotwings64
