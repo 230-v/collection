@@ -51,7 +51,7 @@ more.
 
 ## On the MiSTer
 
-Get the game downloads the zip of the port's release 0.1.1 (5 MB), checks its SHA-256 and takes the folder
+Get the game downloads the zip of the port's release 0.1.2 (5 MB), checks its SHA-256 and takes the folder
 `pinedra/gunroar/data` out of it into the data folder, `/media/fat/games/pinedra/gunroar/` unless the player moved it.
 These are the author's files as the repository above has them. The program and start script in that zip belong to the
 port's standalone package and are not used. The scores (gr.prf) and the last replay (replay/) are beside the files.

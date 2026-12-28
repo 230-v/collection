@@ -450,7 +450,7 @@ the mode. The ship slows down while the laser fires. The scores are in
 https://github.com/sukoshi1507/rrootage-pinedra
 
 Gunroar is Kenta Cho's (ABA Games) free shooter of 2005, in sukoshi1507's fan
-port. "Get the game" downloads its files from the port's release 0.1.1 (5 MB),
+port. "Get the game" downloads its files from the port's release 0.1.2 (5 MB),
 so the MiSTer has to be online for it. You need no files of your own. The
 D-pad or the left stick moves, A or Y fires (held, the boat keeps its
 direction), B or X is the lance, Start pauses, and Select then goes back to

@@ -337,7 +337,7 @@ static const game GAMES[] = {
       "them)", NULL, NULL },
     /* Kenta Cho's Gunroar (2005), free with its source, in sukoshi1507's port (ports/gunroar): Get the game takes the
      * author's picture, music and sounds out of the port's release (install.c's DEMOS) */
-    { "gunroar", "Gunroar", "gunroar", "run", "gunroar", "sukoshi1507's port 0.1.1",
+    { "gunroar", "Gunroar", "gunroar", "run", "gunroar", "sukoshi1507's port 0.1.2",
       { "sounds/musics/gr0.ogg" }, { "Free download" }, "", "the folders with its picture, music and sounds "
       "(Get the game downloads them)", NULL, NULL },
     /* Zapposh's Donut Dodo, the RetroPie Edition, through Godot 3.5.2 with FRT (ports/donutdodo), on Pinedra GPU's core

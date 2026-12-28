@@ -2212,11 +2212,11 @@ static const demo_src DEMOS[] = {
       "github.com", "9abd6273251b75f13c27ee13f6d68c52686d1e8768c89dd278fa4bf9ce35c649", "pinedra/rrootage/data", 4085612,
       { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 3943538, 1, NULL,
       { { NULL, NULL, NULL, 0 } }, NULL },
-    /* Gunroar (Kenta Cho, 2005; BSD 2-Clause), from the port's release v0.1.1 on GitHub: the folder with the author's
+    /* Gunroar (Kenta Cho, 2005; BSD 2-Clause), from the port's release v0.1.2 on GitHub: the folder with the author's
      * picture, music and sounds whole. The program is built here (ports/gunroar), so the zip's stays out */
-    { "gunroar", "https://github.com/sukoshi1507/gunroar-pinedra/releases/download/v0.1.1/"
-      "gunroar-pinedra-0.1.1.zip",
-      "github.com", "bb1055247bc902b73f4c645bebb414c918cd746df406db589a94283c7d0e727a", "pinedra/gunroar/data", 5405628,
+    { "gunroar", "https://github.com/sukoshi1507/gunroar-pinedra/releases/download/v0.1.2/"
+      "gunroar-pinedra-0.1.2.zip",
+      "github.com", "a3ab04351578566acb3ba8282e14a2c57fdb8d0834f65f36ee235c404d4a00a4", "pinedra/gunroar/data", 5405781,
       { { NULL, NULL, 0 } }, NULL, 0, NULL, NULL, 4971940, 1, NULL,
       { { NULL, NULL, NULL, 0 } }, NULL },
 #ifdef PND_OVERLAY
