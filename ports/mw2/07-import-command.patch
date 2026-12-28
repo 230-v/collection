@@ -1,8 +1,8 @@
 diff --git a/tools/mw2shell.c b/tools/mw2shell.c
-index 0722298..e04c452 100644
+index fa873d0..af04c2f 100644
 --- a/tools/mw2shell.c
 +++ b/tools/mw2shell.c
-@@ -6923,6 +6923,21 @@ static int setup_from_disc(portcfg *cfg, const char *exe_dir, const char *path,
+@@ -7003,6 +7003,21 @@ static int setup_from_disc(portcfg *cfg, const char *exe_dir, const char *path,
      return 0;
  }
  
@@ -24,7 +24,7 @@ index 0722298..e04c452 100644
  static int ask_game_source(portcfg *cfg, const char *exe_dir)
  {
      static const SDL_MessageBoxButtonData buttons[] = {
-@@ -6964,6 +6979,9 @@ int main(int argc, char **argv)
+@@ -7044,6 +7059,9 @@ int main(int argc, char **argv)
      int screen = mw2_development_env("MW2_SHELL_SCREEN") ? atoi(mw2_development_env("MW2_SHELL_SCREEN")) : 8, clan = mw2_development_env("MW2_SHELL_CLAN") ? atoi(mw2_development_env("MW2_SHELL_CLAN")) : 2, running = 1, mx = -1, my = -1;
  #ifdef MW2_ONE_BINARY
      if (argc >= 2 && strcmp(argv[1], "--sim") == 0) return glview_main(argc - 1, argv + 1);   /* the simulation */

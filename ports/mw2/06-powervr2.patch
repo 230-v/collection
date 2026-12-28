@@ -1,9 +1,9 @@
 diff --git a/src/rb_vr2.c b/src/rb_vr2.c
 new file mode 100644
-index 0000000..42f7eb2
+index 0000000..705067e
 --- /dev/null
 +++ b/src/rb_vr2.c
-@@ -0,0 +1,1512 @@
+@@ -0,0 +1,1515 @@
 +/*
 + * rb_vr2.c - the render backend for a PowerVR2: Pinedra GPU SPEC VR2, an FPGA core for MiSTer that takes the Dreamcast
 + * graphics chip's own input (RB=vr2). It stands in rb_gl12.c's place: rb_gl12_world.c, unchanged, makes the triangles of
@@ -198,7 +198,8 @@ index 0000000..42f7eb2
 +                if (v->off && v->used != now && (!old || (int32_t)(v->used - old->used) < 0)) old = v;
 +            }
 +        if (!old) {
-+            for (i = 0; i < g_nvb; i++) if (g_vb[i].state == 2 && (int32_t)(g_vb[i].frame - frames) <= 0) break;
++            /* (the fence of the frame being recorded comes only after it is sent: a block that waits for that one is no use here) */
++            for (i = 0; i < g_nvb; i++) if (g_vb[i].state == 2 && (int32_t)(g_vb[i].frame - now) < 0) break;
 +            if (i == g_nvb) { g_novram++; return 0; }
 +            dev_fence_wait(D_, g_vb[i].frame);
 +        } else { vtex_drop(old); g_evicted++; }
@@ -208,7 +209,13 @@ index 0000000..42f7eb2
 +}
 +
 +/* ---- textures in the chip's form */
-+static uint16_t g_spread[1024];   /* a number's bits at the even places */
++static uint32_t g_spread[1024];   /* a number's bits at the even places: ten of them, for sides up to 1024 */
++static void spread_init(void)
++{
++    int i, b;
++    for (i = 0; i < 1024; i++)
++        for (g_spread[i] = 0, b = 0; b < 10; b++) g_spread[i] |= (uint32_t)(i >> b & 1) << (2 * b);
++}
 +static uint16_t to16(const uint8_t *p, int fmt, unsigned d)   /* d: what is added before the bits are dropped, 127 to round */
 +{
 +    const unsigned r = p[0], g = p[1], b = p[2], a = p[3];
@@ -223,9 +230,9 @@ index 0000000..42f7eb2
 +    int x, y;
 +    for (y = 0; y < h; y++) {
 +        uint16_t *row = out + (size_t)(y / m) * (size_t)m * (size_t)m;
-+        const unsigned iy = g_spread[y & (m - 1)];
++        const uint32_t iy = g_spread[y & (m - 1)];
 +        for (x = 0; x < w; x++, px += 4)
-+            row[(size_t)(x / m) * (size_t)m * (size_t)m + (iy | (unsigned)g_spread[x & (m - 1)] << 1)] = to16(px, fmt, dither ? bayer[y & 3][x & 3] * 16u + 7u : 127u);
++            row[(size_t)(x / m) * (size_t)m * (size_t)m + (iy | g_spread[x & (m - 1)] << 1)] = to16(px, fmt, dither ? bayer[y & 3][x & 3] * 16u + 7u : 127u);
 +    }
 +}
 +/* the picture on a W x H canvas: scaled (each texel the mean of what it covers, or the bilinear value), or padded with its
@@ -1257,11 +1264,7 @@ index 0000000..42f7eb2
 +#ifndef MW2_RELEASE
 +    if (!g_log && (e = mw2_development_env("MW2_VR2_LOG"))) g_log = fopen(e, "w");
 +#endif
-+    for (i = 0; i < 1024; i++) {
-+        int b, s = 0;
-+        for (b = 0; b < 8; b++) s |= (i >> b & 1) << (2 * b);
-+        g_spread[i] = (uint16_t)s;
-+    }
++    spread_init();
 +    put_view32(0x408, 0x80000000u); put_view32(0x410, 0);   /* the region array's first tile: volumes not shared */
 +    g_nvb = 0;
 +    { const vblock all = {VRAM_FIRST, VRAM_SIZE - VRAM_FIRST, 0, 0}; vb_insert(0, all); }
@@ -1534,7 +1537,7 @@ index 0000000..3e620da
 +
 +#endif
 diff --git a/tools/mw2shell.c b/tools/mw2shell.c
-index e04c452..c79f0de 100644
+index b660ad2..fa873d0 100644
 --- a/tools/mw2shell.c
 +++ b/tools/mw2shell.c
 @@ -62,6 +62,12 @@
@@ -1655,7 +1658,7 @@ index e04c452..c79f0de 100644
      if (!g_tx) { fprintf(stderr, "mw2: the menus can't open the screen again after the mission: %s\n", SDL_GetError()); exit(1); }
      SDL_StopTextInput(g_win);
      SDL_SetRenderVSync(g_rd, 1);
-@@ -7182,7 +7261,7 @@ int main(int argc, char **argv)
+@@ -7165,7 +7244,7 @@ int main(int argc, char **argv)
          if (rd) SDL_SetRenderVSync(rd, 1);
  #endif
          if (MW2_DEVELOPMENT_LOGS) fprintf(stderr, "mw2: menus drawn with SDL's %s renderer\n", rd ? SDL_GetRendererName(rd) : "(no)");

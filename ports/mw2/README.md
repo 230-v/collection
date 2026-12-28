@@ -136,8 +136,9 @@ The picture is 640 x 480. There is no statistics overlay.
 
 ## Checks
 
-`tests/run.sh` compiles two functions out of the patches and checks them on any computer: the bound of the fog at the
-corners, and the CD music's change from 44.1 to 48 kHz.
+`tests/run.sh` compiles functions out of the patches and checks them on any computer: the bound of the fog at the corners,
+the CD music's change from 44.1 to 48 kHz, the order of a texture's texels in the core's memory for sides up to 1024, and
+that a full texture memory never waits for the frame that is still being recorded.
 
 ## Tried, not tried, not done
 

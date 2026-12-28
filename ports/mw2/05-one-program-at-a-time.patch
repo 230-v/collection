@@ -1,5 +1,5 @@
 diff --git a/tools/mw2shell.c b/tools/mw2shell.c
-index ac4abf8..0722298 100644
+index ac4abf8..b660ad2 100644
 --- a/tools/mw2shell.c
 +++ b/tools/mw2shell.c
 @@ -677,17 +677,18 @@ static SDL_Window *g_win;
@@ -167,15 +167,18 @@ index ac4abf8..0722298 100644
                  music_after_mission(14, clan);
              }
          }
-@@ -6009,6 +6056,7 @@ static int run_briefing(SDL_Renderer *rd, SDL_Texture *tx, int headless, int fra
+@@ -6007,7 +6054,9 @@ static int run_briefing(SDL_Renderer *rd, SDL_Texture *tx, int headless, int fra
+                         if (x < BRF_HS[i][0] || x > BRF_HS[i][2] || y < BRF_HS[i][1] || y > BRF_HS[i][3]) continue;
+                         if (i == 0) next = 11;                             /* ABORT: the Ready Room */
                          else if (i == 1) { if (ns > 0) { sit = 1; spage = 0; } }   /* SITUATION: its own page */ else if (i == 2) {                                /* LAUNCH, then the debriefing */
-                             if (launch_campaign(clan, reg) == 0) next = 3;
+-                            if (launch_campaign(clan, reg) == 0) next = 3;
++                            const int no_result = launch_campaign(clan, reg);
++                            RENDERER_AGAIN();   /* (this page is drawn once more, with a result too) */
++                            if (no_result == 0) next = 3;
                              else {
-+                                RENDERER_AGAIN();
                                  shell_message(rd, tx, headless, "The simulation did not return a mission result.#Ok");
                                  next = 0;
-                             }
-@@ -7221,6 +7269,7 @@ int main(int argc, char **argv)
+@@ -7221,6 +7270,7 @@ int main(int argc, char **argv)
                                           * return from a mission, tests): the pilot on file stands, as the original's restored state */
      while (running && screen != -3) {
          const screen_def *sd = find_screen(screen, clan);
@@ -183,7 +186,7 @@ index ac4abf8..0722298 100644
          {   /* the screen we came from (the Mech Lab's ACCEPT MECH returns there - FUN_000339e0 case 7: EBX) */
              static int cur = -99;
              if (screen != cur) { g_from_screen = cur == -99 && mw2_development_env("MW2_SHELL_FROM") ? atoi(mw2_development_env("MW2_SHELL_FROM")) : cur; cur = screen; }   /* tests: MW2_SHELL_FROM = the screen before the first */
-@@ -7584,6 +7633,7 @@ int main(int argc, char **argv)
+@@ -7584,6 +7634,7 @@ int main(int argc, char **argv)
  #ifdef MW2_CLASSIC_MAC
  cleanup:
  #endif
