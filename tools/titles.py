@@ -398,8 +398,12 @@ class Package:
                 function = self.function(f)
                 if function:
                     out.row('install_folder_checks', '            if (r == %s && !%s)\n                continue;' % (place, function))
-                rows.append('{ NULL, NULL, %s, 0, 0, PAK_ANY, %s, %s%s }' % (
-                    c(f.get('target-folder', str, '')), c(f.need('folder-with')), c(f.get('folder', str, '')), self.edition(f)))
+                needed = f.get('required')
+                if needed and self.editions:
+                    f.fail('required for a folder does not go with side-by-side')
+                rows.append('{ NULL, %s, %s, %d, 0, PAK_ANY, %s, %s%s }' % (
+                    c(needed), c(f.get('target-folder', str, '')), bool(needed), c(f.need('folder-with')),
+                    c(f.get('folder', str, '')), self.edition(f)))
             else:
                 rows.append(self.file(out, key, f, place, checks))
             f.done()
