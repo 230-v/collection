@@ -47,6 +47,8 @@ differ. A distributor is not a publisher.
 | Lumines II (`lumines2`) | `publishers` | Buena Vista Games, Namco Bandai Games | [wikipedia.org](https://en.wikipedia.org/wiki/Lumines_II) | North America and Europe, Japan |
 | Dark Forces (`darkforces`) | `publishers` | LucasArts | [wikipedia.org](https://en.wikipedia.org/wiki/Star_Wars:_Dark_Forces) |  |
 | Crazy Taxi (`crazytaxi`) | `publishers` | Sega | [wikipedia.org](https://en.wikipedia.org/wiki/Crazy_Taxi_(video_game)) |  |
+| Z-LOCK (`zlock`) | `developers` | Jumpei Isshiki | [Original readme](https://github.com/M-HT/z-lock/blob/2b0cac32ed5df982bc0ba9d92112bf79e6e7a179/readme.txt) | Author credit |
+| Z-LOCK (`zlock`) | `year` | 2005 | [Original readme](https://github.com/M-HT/z-lock/blob/2b0cac32ed5df982bc0ba9d92112bf79e6e7a179/readme_e.txt) | First release in the version history |
 | Zero Gunner 2 (`zerogunner2`) | `publishers` | Psikyo | [wikipedia.org](https://en.wikipedia.org/wiki/Zero_Gunner_2) | The arcade game |
 | KOF Neowave (`kofneowave`) | `publishers` | Sammy | [wikipedia.org](https://en.wikipedia.org/wiki/The_King_of_Fighters_Neowave) | The arcade game |
 | Chaos Field (`chaosfield`) | `publishers` | Able Corporation | [wikipedia.org](https://en.wikipedia.org/wiki/Chaos_Field) |  |
