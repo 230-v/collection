@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../config"
 T=$(mktemp -d "${TMPDIR:-/tmp}/openxw.XXXXXX")
 trap 'rm -rf "$T"' EXIT
 ${CC:-cc} -O1 -w -o "$T/insttest" tests/insttest.c tr1psx.c -lpthread
-${CC:-cc} -O1 -o "$T/openxwcfg" tests/openxwcfg.c
+${CC:-cc} -O1 -o "$T/test_config" ../openxw/test_config.c
 cat > "$T/versions.c" <<'EOF'
 #include <stddef.h>
 #include "install.h"
@@ -15,7 +15,7 @@ ${CC:-cc} -O1 -w -I. -o "$T/versions" "$T/versions.c" install.c tr1psx.c -lpthre
 versions() { test "$("$T/versions" "$T/openxw")" = "$1"; }
 mkdir -p "$T"/{tools,openxw/{1994,1998/IVFiles,user},install/other,install/1994/{Resource,cp,mission,classic}}
 cd "$T/openxw"
-"$T/openxwcfg"
+"$T/test_config"
 touch 1998/IVFiles/XWING.OPT
 versions 0
 cd "$T/install/1994"

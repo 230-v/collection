@@ -1,4 +1,4 @@
-#include "../gamecfg.c"
+#include "../config/gamecfg.c"
 #include <assert.h>
 
 int main(void)
