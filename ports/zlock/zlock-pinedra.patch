@@ -191,9 +191,9 @@ index 74a8d4d..21a7f94 100644
 +	recording = false;
 +	if(replay_cnt <= 16) return;
 +	import std.algorithm : max, min;
-+	if(game_mode == GMODE_NORMAL) normal_stg = normal_max = max(normal_max, stg_num - 1);
-+	if(game_mode == GMODE_CONCEPT) concept_stg = concept_max = max(concept_max, stg_num - 1);
-+	if(game_mode == GMODE_ORIGINAL) original_stg = original_max = max(original_max, stg_num - 1);
++	if(game_mode == GMODE_NORMAL && stg_num - 1 > normal_max) normal_stg = normal_max = stg_num - 1;
++	if(game_mode == GMODE_CONCEPT && stg_num - 1 > concept_max) concept_stg = concept_max = stg_num - 1;
++	if(game_mode == GMODE_ORIGINAL && stg_num - 1 > original_max) original_stg = original_max = stg_num - 1;
 +	if(game_mode == GMODE_TIME){
 +		if(g_step == GSTEP_CLEAR && time > 0)
 +			high_score[3][time_mode] = min(high_score[3][time_mode], time);
