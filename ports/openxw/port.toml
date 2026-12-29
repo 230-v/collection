@@ -143,6 +143,9 @@ format = "yaml"
 height = "pinedra.output_height"
 modes = "openxw"
 
+[game.artwork.thumbnail]
+url = "https://raw.githubusercontent.com/libretro-thumbnails/DOS/master/Named_Titles/Star%20Wars%20X-Wing%20%28Collector%27s%20CD-ROM%29.png"
+
 [game.catalogue]
 name = "Star Wars: X-Wing"
 linked = true
