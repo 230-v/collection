@@ -22,6 +22,16 @@ Get the game downloads the data. Fan port by sukoshi1507 for Pinedra Collection.
 https://github.com/pinedra-collection/collection/tree/main/ports/zlock
 """
 
+[[game.source]]
+reference = ["developer"]
+url = "https://github.com/M-HT/z-lock/blob/2b0cac32ed5df982bc0ba9d92112bf79e6e7a179/readme.txt"
+note = "Author credit"
+
+[[game.source]]
+reference = ["year"]
+url = "https://github.com/M-HT/z-lock/blob/2b0cac32ed5df982bc0ba9d92112bf79e6e7a179/readme_e.txt"
+note = "First release in the version history"
+
 [game.data]
 missing-msg = "the images and sounds from Get the game"
 editions = [{ edition = "Free download", file = "zlock01.ogg" }]
