@@ -708,6 +708,7 @@ Every file of a folder, in its own layout.
 | **`folder-with`** | text | The file that marks the folder, with \* ? and [..]. "F\*/X": X in a folder F\*. |
 | `folder` | text | Only this folder beside the file: what is in it goes into target-folder. Without it, everything beside the file. |
 | `edition` | text | With side-by-side: the id of the edition it belongs to. |
+| `required` | text | The game is complete only with the folder. The value is a file or folder at its top: it shows that the folder is in place, and the window names it when it is missing. Not with side-by-side. |
 | `check` | text | A look into that file: static int NAME(const char \*path) in install_code.inc beside this file. |
 | `target-folder` | text | The folder it goes into. Without it, the data folder itself. |
 
