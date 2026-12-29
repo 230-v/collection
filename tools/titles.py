@@ -576,9 +576,7 @@ class Package:
                 n.done()
         n = node.table('window-size', False)
         if n:
-            files, kind = n.need('files', list), n.pick('format', {'cvar': 'CVAR', 'ini': 'INI', 'openxw-yaml': 'XW_YAML'})
-            if kind == 'XW_YAML' and not n.values.get('height'):
-                n.fail('openxw-yaml requires a height key')
+            files, kind = n.need('files', list), n.pick('format', {'cvar': 'CVAR', 'ini': 'INI'})
             command, modes = n.get('command'), n.get('modes')
             if modes and modes not in self.modes:
                 n.fail('no [[window-modes]] with id = "%s"' % modes)

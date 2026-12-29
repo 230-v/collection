@@ -1057,11 +1057,10 @@
           }
         },
         "format": {
-          "description": "The file's lines.\n- cvar: name \"value\", as the Quakes write it\n- ini: name=value\n- openxw-yaml: OpenXW stores the 4:3 output height under pinedra",
+          "description": "The file's lines.\n- cvar: name \"value\", as the Quakes write it\n- ini: name=value",
           "enum": [
             "cvar",
-            "ini",
-            "openxw-yaml"
+            "ini"
           ]
         },
         "command": {

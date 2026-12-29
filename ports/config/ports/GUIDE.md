@@ -779,7 +779,7 @@ The engine's configuration file that keeps the window's size, and its keys there
 | Key | Value | What |
 |---|---|---|
 | **`files`** | texts | The file, and the same file of the data's second edition, such as the demo. |
-| **`format`** | `"cvar"`, `"ini"`, `"openxw-yaml"` | The file's lines.<br>cvar: name "value", as the Quakes write it<br>ini: name=value<br>openxw-yaml: OpenXW stores the 4:3 output height under pinedra |
+| **`format`** | `"cvar"`, `"ini"` | The file's lines.<br>cvar: name "value", as the Quakes write it<br>ini: name=value |
 | `command` | `"set"`, `"seta"` | With cvar: the word before a line that is added. |
 | `width` | text | The width's key. |
 | `height` | text | The height's key. |

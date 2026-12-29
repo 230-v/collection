@@ -6,10 +6,6 @@
 #define INSTALL_H
 
 #include <stdatomic.h>
-#include <stddef.h>
-
-/* Installed X-Wing editions in catalogue order: 1998, 1994 CD, 1993. */
-unsigned install_openxw_versions(const char *dir);
 
 #define INST_MAX 8              /* setup files in one plan */
 #define INST_CDS 3              /* CD images in one plan: Quake's and its two packs' */

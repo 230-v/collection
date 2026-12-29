@@ -460,11 +460,8 @@ static void games_scan(void)
         snprintf(gdata[i], sizeof gdata[i], "%s", data_path(GAMES[i].dir));
         ggone[i] = data_offline(GAMES[i].dir, gdata[i]);
         gs[i].data = -1;
-        int xw = !strcmp(GAMES[i].id, "openxw");
-        if (xw)
-            gmask[i] = install_openxw_versions(gdata[i]);
         for (int k = 0; k < 3 && GAMES[i].data[k]; k++)
-            if (xw ? (gmask[i] & (1u << k)) != 0 : data_exists(i, GAMES[i].data[k])) {
+            if (data_exists(i, GAMES[i].data[k])) {
                 gs[i].data = k;
                 break;
             }
@@ -2027,8 +2024,6 @@ static int del_spawn(int go)
  * shareware episode or Quake II's demo) */
 static int data_in_folder(int h)
 {
-    if (!strcmp(GAMES[h].id, "openxw"))
-        return gmask[h] != 0;   /* the CD can also be installed as extracted files */
     char p[1100];
     for (int k = 0; k < 3 && GAMES[h].data[k]; k++) {
         snprintf(p, sizeof p, "%.511s/%s", gdata[h], GAMES[h].data[k]);
@@ -4550,12 +4545,6 @@ static int save_game(int g)
     return save_file_x(GAMES[g].id, GAMES[g].name, SETTINGS, NSET, v, addon_want(g) && addon_sel[g][0] ? extra : NULL);
 }
 
-static int fixed_modes(int g)
-{
-    const char *id = GAMES[g].id;
-    return !strcmp(id, "mdk") || !strcmp(id, "darkforces") || !strcmp(id, "openxw");
-}
-
 /* the size RES[n] (p240: as 640 x 240) into the game's file or Pinedra's settings (the Resolution
  * row's menu) */
 static int size_set(int g, int n, int p240)
@@ -4566,8 +4555,8 @@ static int size_set(int g, int n, int p240)
     char d[1024];
     game_dir(g, d, sizeof d);
     int rw = w, rh = h;
-    /* Let the driver scale fixed modes into the visible area. */
-    if (!fixed_modes(g))
+    /* MDK and Dark Forces offer fixed modes. Let the driver scale its full 640 x 480 window into the visible area. */
+    if (strcmp(GAMES[g].id, "mdk") && strcmp(GAMES[g].id, "darkforces"))
         pnd_area_window(&rw, &rh, area_pct());
     int r = z->game ? gamecfg_write(d, GAMES[g].id, gs[g].data, rw, rh) : 0;
     if (r < 0)
@@ -4587,7 +4576,7 @@ static void area_games(void)
 {
     for (int g = 0; g < NGAMES; g++) {
         gsize *z = &gsz[g];
-        if (fixed_modes(g))
+        if (!strcmp(GAMES[g].id, "mdk") || !strcmp(GAMES[g].id, "darkforces"))
             continue;
         int rw = z->w, rh = z->h;
         pnd_area_window(&rw, &rh, area_pct());
@@ -5602,8 +5591,7 @@ static void install_state(void)
         /* a game whose data a download brings and nothing else (Cave Story, GLExcess: 0.25.0): Get the game
          * alone, no install folder */
         can_inst[g] = (install_known(GAMES[g].id) || install_demo(GAMES[g].id, NULL) || ext_game(g)) && engine_ok(g) &&
-                      (gs[g].data < 0 || partial(g) || music_missing(g) || main_more(g) || vr2_more(g) ||
-                       (!strcmp(GAMES[g].id, "openxw") && gmask[g] != 7u));
+                      (gs[g].data < 0 || partial(g) || music_missing(g) || main_more(g) || vr2_more(g));
         found_inst[g] = found_usb[g] = 0;
         addon_inst[g] = 0;
         if (can_inst[g] && install_known(GAMES[g].id)) {
@@ -9439,14 +9427,6 @@ static float game_head(int g, float x, float y, float iw, float a, int *two_out)
     /* what its data is; gibletto's ports: the versions there */
     char kinds[128];
     const char *kd = gs[g].data >= 0 ? GAMES[g].kind[gs[g].data] : "";
-    if (!strcmp(GAMES[g].id, "openxw") && gmask[g]) {
-        kinds[0] = 0;
-        for (int k = 0; k < 3; k++)
-            if (gmask[g] & (1u << k))
-                snprintf(kinds + strlen(kinds), sizeof kinds - strlen(kinds), "%s%s",
-                         *kinds ? ", " : "", GAMES[g].kind[k]);
-        kd = kinds;
-    }
     if (vr2_two(g) >= 0 && gmask[g] == 3u)
         kd = "Arcade (NAOMI) and Dreamcast";
     if (main_game(g) && gs[g].data >= 0) {

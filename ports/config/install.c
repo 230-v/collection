@@ -1039,23 +1039,13 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
 {
     char gdir[PATHLEN];
     game_path(gdir, sizeof gdir, root, dir);
-    unsigned xw_supplied = 0;
-    int xw_setup[MAXSETUP] = {0};
-    /* Other space sims also have IVFiles. Only relax the year prefix for
-     * an installer that contains X-Wing's own data directory. */
-    if (g->r == OPENXW)
-        for (int i = 0; i < nfl; i++)
-            if (fl[i].inst >= 0 && !strncasecmp(fl[i].inner, "X-Wing Data/", 12))
-                xw_setup[fl[i].inst] = 1;
     int satisfied[g->n + 1];
     memset(satisfied, 0, sizeof satisfied);
     for (int k = 0; k < g->n; k++) {
         const rule *r = &g->r[k];
         char ddir[PATHLEN];
         snprintf(ddir, sizeof ddir, "%s%s%s", gdir, *r->dest ? "/" : "", r->dest);
-        if (g->r == OPENXW)
-            satisfied[k] = (r->need || k == XW_CD_IMAGE) && xw_has(ddir, r);
-        else if (r->pattern && r->need && dst_has(ddir, r->pattern))
+        if (r->pattern && r->need && dst_has(ddir, r->pattern))
             satisfied[k] = 1;
         char **bases = NULL;
         int nb = 0;
@@ -1101,15 +1091,6 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                 int placed = ends_with_ci(parent, r->anchor) && (!r->beside || beside_ok(parent, r->beside)) &&
                              (r->pak == PAK_ANY ||
                               (fl[i].inst >= 0 ? setups[fl[i].inst].kind : pak_kind(fl[i].path)) == r->pak);
-                /* Match GOG's top-level directories exactly. XWINGCD has its own
-                 * X-WING DATA/RESOURCE/MAINMENU.LFD beside the game's copy. */
-                if (g->r == OPENXW && fl[i].inst >= 0 && xw_setup[fl[i].inst] && !strncmp(r->anchor, "1998/", 5)) {
-                    const char *dir98 = r->anchor + 5;
-                    const char *last = strrchr(fl[i].inner, '/');
-                    if (last && (size_t)(last - fl[i].inner) == strlen(dir98) &&
-                        !strncasecmp(fl[i].inner, dir98, strlen(dir98)))
-                        placed = 1;
-                }
                 if (r->sizes) {         /* a file of the name and another size is not the rule's at all */
                     const long long *z = r->sizes;
                     while (*z && *z != fl[i].size)
@@ -1138,8 +1119,6 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
                 continue;
             int had = p->nfiles;
             add(p, &fl[i], dst);
-            if (g->r == OPENXW && p->nfiles > had)
-                xw_supplied |= xw_bit(r);
             if (r->shared && p->nfiles > had && fl[i].inst < 0)
                 p->files[had].keep = 1;
             if (pass && p->nfiles > had)
@@ -1165,23 +1144,6 @@ static void scan_game(const char *root, const game_rules *g, const char *dir, in
     }
     if (keep)
         return;
-    /* An interrupted edition must not block adding an unrelated one.
-     * A CD image stands alone and needs none of the extracted CD files. */
-    if (g->r == OPENXW) {
-        p->complete = xw_supplied != 0;
-        for (int k = 0; k < g->n; k++) {
-            const rule *r = &g->r[k];
-            unsigned bit = xw_bit(r);
-            if (!r->need || satisfied[k] || !(xw_supplied & bit) || (bit == 2u && satisfied[XW_CD_IMAGE]))
-                continue;
-            p->complete = 0;
-            size_t len = strlen(p->missing);
-            if (len + strlen(r->dest) + strlen(r->pattern) + 4 <= sizeof p->missing)
-                snprintf(p->missing + len, sizeof p->missing - len, "%s%s/%s",
-                         len ? ", " : "", r->dest, r->pattern);
-        }
-        return;
-    }
     p->complete = 1;
     int needs = 0, any = 0;
     for (int k = 0; k < g->n; k++) {

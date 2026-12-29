@@ -6,9 +6,10 @@ trap 'rm -rf "$T"' EXIT
 ${CC:-cc} -O1 -w -o "$T/insttest" tests/insttest.c tr1psx.c -lpthread
 ${CC:-cc} -O1 -o "$T/openxwcfg" tests/openxwcfg.c
 cat > "$T/versions.c" <<'EOF'
+#include <stddef.h>
 #include "install.h"
 #include <stdio.h>
-int main(int argc, char **argv) { printf("%u\n", install_openxw_versions(argv[1])); }
+int main(int argc, char **argv) { unsigned m = 9; int n = install_editions("openxw", argv[1], &m); printf("%u\n", n == 3 ? m : 99); }
 EOF
 ${CC:-cc} -O1 -w -I. -o "$T/versions" "$T/versions.c" install.c tr1psx.c -lpthread
 versions() { test "$("$T/versions" "$T/openxw")" = "$1"; }

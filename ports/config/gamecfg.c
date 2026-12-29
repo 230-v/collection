@@ -12,7 +12,6 @@
 enum {
     CVAR,                       /* [set |seta ]name "value" (the Quakes) */
     INI,                        /* name=value */
-    XW_YAML,                    /* OpenXW's pinedra.output_height (4:3) */
     PERSIST,                    /* persistent extern INDEX name=(INDEX)value; */
 };
 
@@ -87,23 +86,11 @@ static char *load(const char *path, size_t *len)
 static int find(const char *buf, const gcfg *c, const char *key, size_t *s, size_t *e)
 {
     size_t kl = strlen(key);
-    int pinedra = 0;
     for (const char *l = buf; *l;) {
         const char *end = l + strcspn(l, "\r\n"), *p = l, *v = NULL, *ve = NULL;
         while (p < end && (*p == ' ' || *p == '\t'))
             p++;
-        if (c->fmt == XW_YAML) {
-            /* Aeron emits a two-space indent per level. Keep comments and
-             * identically named keys in other maps untouched. */
-            if (p == l && p < end && *p != '#')
-                pinedra = !strncmp(p, "pinedra:", 8);
-            if (pinedra && p - l == 2 && end - p > (long)kl && !strncmp(p, key, kl) && p[kl] == ':') {
-                v = p + kl + 1;
-                while (v < end && (*v == ' ' || *v == '\t'))
-                    v++;
-                ve = v + strcspn(v, " \t#\r\n");
-            }
-        } else if (c->fmt == CVAR) {
+        if (c->fmt == CVAR) {
             if (!strncmp(p, "set", 3) && (p[3] == ' ' || (p[3] && strchr("asu", p[3]) && p[4] == ' ')))
                 for (p += 3; p < end && *p != ' '; p++)
                     ;
@@ -158,24 +145,9 @@ static void path_of(char *p, size_t n, const char *dir, const char *id, int data
     snprintf(p, n, "%s/%s", dir, gamecfg_file(id, data));
 }
 
-static int xw_height(int h)
-{
-    return h == 480 || h == 540 || h == 600 || h == 720 || h == 960 || h == 1080;
-}
-
 /* what gamecfg_read says of buf */
 static int size_in(const char *buf, const gcfg *c, int *w, int *h)
 {
-    if (c->fmt == XW_YAML) {
-        size_t s, e;
-        int n = 0;
-        if (!find(buf, c, c->h, &s, &e))
-            return 0;
-        if (sscanf(buf + s, "%5d%n", h, &n) != 1 || s + n != e || !xw_height(*h))
-            return -1;
-        *w = *h * 4 / 3;
-        return 1;
-    }
     /* MDK SDL stores both dimensions in a single key. */
     if (c->w && !c->h) {
         size_t s, e;
@@ -265,10 +237,6 @@ int gamecfg_write(const char *dir, const char *id, int data, int w, int h)
     char *buf = load(p, &len);
     if (!buf)
         return 0;
-    if (c->fmt == XW_YAML && (!xw_height(h) || w != h * 4 / 3)) {
-        free(buf);
-        return -1;
-    }
     if (!size_in(buf, c, &ow, &oh)) {
         free(buf);
         return 0;
