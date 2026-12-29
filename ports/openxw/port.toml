@@ -26,6 +26,11 @@ OpenXW by elyosh and contributors. MiSTer port by Andrea Bogazzi. https://github
 size-mb = 262
 cores = [{ name = "p_X-Wing" }]
 
+[[game.source]]
+reference = ["developer", "publisher", "year"]
+url = "https://en.wikipedia.org/wiki/Star_Wars%3A_X-Wing_%28video_game%29"
+note = "DOS"
+
 [game.data]
 missing-msg = "one or more X-Wing folders named 1993 (B-Wing), 1994 (CD) or 1998 (Windows)"
 side-by-side = true
