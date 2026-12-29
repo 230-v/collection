@@ -514,6 +514,45 @@ last_game() {
     mkdir -p "$PND/settings" && echo "$1 $2" > "$PND/settings/last"
 }
 
+# The playing time, by which Pinedra Collection sorts its games (settings/played, "DIR SCRIPT SECONDS" a line): from a
+# game's core load to the next core's. Counted by the time since the boot, as the clock may jump (a MiSTer without one
+# gets the time from the network). Written at the game's end and every 5 minutes of it, for a MiSTer that is switched
+# off. A run of less than a minute does not count: a game only looked at, or one that failed
+play_of=                        # the game that runs ("DIR SCRIPT"), since when, and how much of it is written
+play_t=0
+play_put=0
+played_add() {                  # played_add "DIR SCRIPT" SECONDS
+    local d s n out= found= f=$PND/settings/played
+    if [ -f "$f" ]; then
+        while read -r d s n; do
+            [[ $n =~ ^[0-9]+$ ]] || continue
+            [ "$d $s" = "$1" ] && n=$((10#$n + $2)) found=1
+            out+="$d $s $n"$'\n'
+        done < "$f"
+    fi
+    [ -n "$found" ] || out+="$1 $2"$'\n'
+    mkdir -p "$PND/settings" && printf '%s' "$out" > "$f.new" && mv -f "$f.new" "$f"
+}
+played_tick() {                 # played_tick [LEAST]: writes what is not written yet, from LEAST seconds of it on
+    local u all
+    [ -n "$play_of" ] || return 0
+    read -r u _ < "${UPTIME:-/proc/uptime}"
+    all=$((${u%%.*} - play_t))
+    [ "$all" -ge 60 ] && [ $((all - play_put)) -ge "${1:-300}" ] || return 0
+    played_add "$play_of" $((all - play_put)) 2> /dev/null
+    play_put=$all
+}
+played_stop() { played_tick 1; play_of=; }
+played_go() {                   # played_go LINE: the core loaded, by its line in cores.txt ("" none of Pinedra's)
+    local d s u
+    IFS='|' read -r _ d s _ <<< "$1"
+    case "$d" in '' | - | config) played_stop; return 0 ;; esac
+    [ "$play_of" = "$d $s" ] && return 0        # (Main writes CORENAME more than once a load)
+    played_stop
+    read -r u _ < "${UPTIME:-/proc/uptime}"
+    play_of="$d $s" play_t=${u%%.*} play_put=0
+}
+
 # MiSTer's main program as it runs now. A section of MiSTer.ini that applies to a core can name
 # another one for it (main=FILE: Main restarts with that file); a player's card had such a section
 # for a core named as one of ours, and an older main program ran Quake alone (a report of "INI
@@ -984,7 +1023,8 @@ handle() {
     local name line p i
     quit_bit=
     name=$(corename)
-    line=$(lookup "$name") || { background_go; return 0; }
+    line=$(lookup "$name") || { played_stop; background_go; return 0; }
+    played_go "$line"
     if [[ $line == *"|-|"* ]]; then
         # a program of others: on Pinedra's core only, which this daemon writes to
         case "$(cat /tmp/RBFNAME 2> /dev/null)" in
@@ -1074,7 +1114,8 @@ self_stamp() { stat -c '%Y %s' "$PND/pinedrad.sh" 2> /dev/null; }
 started_as=$(self_stamp)
 newer() { [ -n "$started_as" ] && [ "$(self_stamp)" != "$started_as" ] && [ -z "$(programs)" ]; }
 
-# executable: the scripts and the engines (the install's GAMES, release/install.sh); a development
+# executable: the scripts, Pinedra Collection's programs and the engines (cores.txt's lines "#program NAME", from
+# the titles' ports/NAME/port.toml); a development
 # setup's own engines in overlay/executables beside, names separated by blanks or lines. Only where
 # the card's file system keeps the bit: on exFAT and FAT (their numbers in stat's %t) the mount gives
 # it to every file, and the walk through the folder found nothing there at every start
@@ -1082,7 +1123,7 @@ up() { local u; read -r u _ < /proc/uptime; echo "$u"; }
 since() { awk -v a="$1" -v b="$(up)" 'BEGIN { printf "%.1f", b - a }'; }
 keeps_bit() { case "$(stat -f -c %t "$PND" 2> /dev/null)" in 2011bab0 | 4d44) return 1 ;; esac; return 0; }
 if keeps_bit; then
-    _pnd_x="quakespasm quake2 ioquake3 OpenLara eduke32 prboom-plus pinedra-config innoextract lha 7zr cdrip mdk openxw darkforces-mister pilotwings64 crzytaxi crazytaxi-dc gw2 zg2 kofnw vt2 vf4 vf4image vf4less lumines lumines2 chaosfield-vr2 chaosfield-naomi-vr2 chaosfield-test-vr2 borderdown-vr2 borderdown-naomi-vr2 powerstone2 gmloader abuse-es2 abuse-cache sunstreak sunstreak-hd gunroar rrootage noiz2sa tumiki parsec47 torustrooper donutdodo cashcowdx mw2 pvz xdelta3"
+    _pnd_x="pinedra-config innoextract lha 7zr cdrip $(sed -n 's/^#program //p' "$TABLE")"
     [ -f "$PND/overlay/executables" ] && _pnd_x="$_pnd_x $(cat "$PND/overlay/executables")"
     _pnd_f=
     for _pnd_n in $_pnd_x; do _pnd_f="$_pnd_f -o -name $_pnd_n"; done
@@ -1212,7 +1253,7 @@ mode=load
 # daemon's); inotifywait ends with the daemon (--stop), not at its next event
 exec 3< <(exec inotifywait -m -q -e close_write -e moved_to --format '%f' /tmp 2> /dev/null 9>&-)
 watch_pid=$!
-trap 'background_go wait; kill $watch_pid $shot_pid 2> /dev/null; exit 0' TERM INT
+trap 'played_stop; background_go wait; kill $watch_pid $shot_pid 2> /dev/null; exit 0' TERM INT
 sync_go
 # a second without an event: the OSD's Quit to Pinedra Collection looked at (quit_check); the end of
 # inotifywait's output ends the loop, as before
@@ -1221,6 +1262,7 @@ while :; do
     r=$?
     if [ $r -gt 128 ]; then
         quit_check
+        played_tick
         continue
     fi
     [ $r -eq 0 ] || break
@@ -1228,6 +1270,7 @@ while :; do
     tag_off                     # (before the wait for the shortcuts: it counts the milliseconds since the write)
     sync_wait
     if newer; then
+        played_stop
         log "pinedrad.sh was updated: the new one takes over"
         kill $watch_pid $shot_pid 2> /dev/null
         exec "$PND/pinedrad.sh" --detached
