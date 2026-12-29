@@ -39,6 +39,8 @@ differ. A distributor is not a publisher.
 | Touhou 7 (`th07`) | `publishers` | Team Shanghai Alice | [wikipedia.org](https://en.wikipedia.org/wiki/Perfect_Cherry_Blossom) |  |
 | Animal Crossing (`animalcrossing`) | `publishers` | Nintendo | [wikipedia.org](https://en.wikipedia.org/wiki/Animal_Crossing_(video_game)) |  |
 | Super Geometry Dust (`super-geometry-dust`) | `year` | 2011 | [pdroms.de](https://pdroms.de/open-pandora/super-geometry-dust-v1-0-1-1-pandora-game) | Version 1.0.1.1, 12 May 2011. A video called "First Release" is from the day before: https://www.youtube.com/watch?v=05ERPE-p8mo |
+| A7Xpg (`a7xpg`) | `developers` | Kenta Cho | [Original readme](https://github.com/M-HT/a7xpg/blob/df72844f69fe519f9edc5d864ab7abffede11a89/readme_e.txt) | Author credit |
+| A7Xpg (`a7xpg`) | `year` | 2003 | [Original readme](https://github.com/M-HT/a7xpg/blob/df72844f69fe519f9edc5d864ab7abffede11a89/readme_e.txt) | First release in the version history |
 | Abuse (`abuse`) | `publishers` | Electronic Arts, Origin Systems | [wikipedia.org](https://en.wikipedia.org/wiki/Abuse_(video_game)) | DOS: North America, Europe |
 | Abuse (`abuse`) | `year` | 1996 | [wikipedia.org](https://en.wikipedia.org/wiki/Abuse_(video_game)) |  |
 | Tyrian (`tyrian`) | `publishers` | Epic MegaGames | [wikipedia.org](https://en.wikipedia.org/wiki/Tyrian_(video_game)) |  |
