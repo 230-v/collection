@@ -69,10 +69,11 @@ differ. A distributor is not a publisher.
 | Bar Hop (`barhop`) | `publishers` | Hypnotic Owl | [itch.io](https://hypnoticowl.itch.io/bar-hop) | Released on the author's own page |
 | MechWarrior 2 (`mw2`) | `developers` | Activision | [wikipedia.org](https://en.wikipedia.org/wiki/MechWarrior_2:_31st_Century_Combat) |  |
 | MechWarrior 2 (`mw2`) | `publishers` | Activision | [wikipedia.org](https://en.wikipedia.org/wiki/MechWarrior_2:_31st_Century_Combat) |  |
+| Neverball (`neverball`) | `year` | 2003 | [wikidata.org](https://www.wikidata.org/wiki/Q568831) | The game's first release, not 1.6.0's |
 
 The platforms are from the titles' own texts and READMEs here, and from the pages above.
 
 The Voodoo Lights port's author and `repo` are from its [pull request](https://github.com/pinedra-collection/collection/pull/70).
 
-Still empty: the publishers of GLExcess, Gunroar, Noiz2sa, rRootage, Sunstreak, Super Geometry Dust and Voodoo
+Still empty: the publishers of GLExcess, Gunroar, Neverball, Noiz2sa, rRootage, Sunstreak, Super Geometry Dust and Voodoo
 Lights, for which no page was found that names one.
