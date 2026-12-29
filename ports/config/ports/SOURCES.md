@@ -26,6 +26,8 @@ differ. A distributor is not a publisher.
 | Heretic (`heretic`) | `publishers` | id Software | [wikipedia.org](https://en.wikipedia.org/wiki/Heretic_(video_game)) | GT Interactive distributed it |
 | Duke Nukem 3D (`duke3d`) | `publishers` | 3D Realms | no page | Given in the review of this list: 3D Realms developed and published it. [Wikipedia](https://en.wikipedia.org/wiki/Duke_Nukem_3D) has FormGen for the DOS version, other pages GT Interactive |
 | Duke Nukem 3D (`duke3d`) | `year` | 1996 | [wikipedia.org](https://en.wikipedia.org/wiki/Duke_Nukem_3D) |  |
+| Titanion (`titanion`) | `developers` | Kenta Cho | [Original readme](https://github.com/M-HT/titanion/blob/f286b876a9ae03a0bc7f0553aa9ac8c1dfc88a8c/readme_e.txt) | Author credit |
+| Titanion (`titanion`) | `year` | 2006 | [Original readme](https://github.com/M-HT/titanion/blob/f286b876a9ae03a0bc7f0553aa9ac8c1dfc88a8c/readme_e.txt) | First release in the version history |
 | Tomb Raider (`openlara`) | `publishers` | Eidos Interactive | [wikipedia.org](https://en.wikipedia.org/wiki/Tomb_Raider_(1996_video_game)) |  |
 | Cave Story (`cavestory`) | `publishers` | Studio Pixel | [wikipedia.org](https://en.wikipedia.org/wiki/Cave_Story) | The 2004 freeware |
 | Marvel vs. Capcom 2 (`mvc2`) | `publishers` | Capcom | [wikipedia.org](https://en.wikipedia.org/wiki/Marvel_vs._Capcom_2:_New_Age_of_Heroes) |  |
