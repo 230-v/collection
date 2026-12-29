@@ -161,3 +161,10 @@ underneath the "Written by" line would be adequate.
 
 == util_glbf.d
 Created by Jeff Molofee (2000), modified by Giuseppe D'Agata.
+
+== GNU libstdc++ (statically linked)
+
+Copyright (C) Free Software Foundation, Inc.
+GNU GPL version 3 or later with the GCC Runtime Library Exception, version 3.1.
+https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html
+https://www.gnu.org/licenses/gcc-exception-3.1.html
