@@ -544,10 +544,13 @@ index c7ec44c..b29b255 100644
  					tmin  = high / ONE_MIN;
  					tsec  = high / ONE_SEC % ONE_SEC;
 diff --git a/sources/src/util_pad.d b/sources/src/util_pad.d
-index 15f5508..f2dd06a 100644
+index 15f5508..fc303c9 100644
 --- a/sources/src/util_pad.d
 +++ b/sources/src/util_pad.d
-@@ -99,6 +99,13 @@ int getPAD()
+@@ -98,7 +98,16 @@ int getPAD()
+
++    if(joys && !SDL_JoystickGetAttached(joys)) closePAD();
++    if(!joys && SDL_NumJoysticks() > 0) joys = SDL_JoystickOpen(0);
  	if(joys){
  		x = SDL_JoystickGetAxis(joys, 0);
  		y = SDL_JoystickGetAxis(joys, 1);
@@ -561,7 +564,7 @@ index 15f5508..f2dd06a 100644
  	}
  	if(keys[SDL_SCANCODE_RIGHT] == SDL_PRESSED || keys[SDL_SCANCODE_KP_6] == SDL_PRESSED || keys[SDL_SCANCODE_D] == SDL_PRESSED || x > JOYSTICK_AXIS){
  		pad |= PAD_RIGHT;
-@@ -118,9 +125,9 @@ int getPAD()
+@@ -118,9 +127,9 @@ int getPAD()
  	version(PYRA){
  	}else{
  		if(joys){
@@ -574,7 +577,7 @@ index 15f5508..f2dd06a 100644
  			debug{
  				btn4 = SDL_JoystickGetButton(joys, 3);
  				btn5 = SDL_JoystickGetButton(joys, 4);
-@@ -145,7 +152,7 @@ int getPAD()
+@@ -145,7 +154,7 @@ int getPAD()
  			pad |= PAD_BUTTON2;
  		}
  	}
@@ -583,7 +586,7 @@ index 15f5508..f2dd06a 100644
  		pad |= PAD_BUTTON3;
  	}
  	debug{
-@@ -165,6 +172,8 @@ int getPAD()
+@@ -165,6 +174,8 @@ int getPAD()
  			pad |= PAD_BUTTON8;
  		}
  	}

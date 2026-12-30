@@ -18,7 +18,7 @@ for n in 1 2 3 4 5 6 7 8; do
     done
 done
 export PND_VSYNC="${PND_VSYNC:-1}"
-export PND_MODE=640x480
+export PND_MODE="${PND_MODE:-${pnd_w:-640}x${pnd_h:-480}}"
 # Pinedra Collection's Show FPS: the driver's counter (the game has none)
 [ "${pnd_fps:-0}" = 1 ] && export PND_HUD="${PND_HUD-1}"
 # the program reads its files from the folder it starts in

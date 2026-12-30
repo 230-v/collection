@@ -30,7 +30,7 @@ docker run --network none --rm -u "$(id -u):$(id -g)" -v "$W:/w" -w /w/zlock-src
 ARCH="-mcpu=cortex-a9 -mfpu=neon -mfloat-abi=hard" O=/w/zlock-obj
 cp -r /usr/include/ogg /usr/include/vorbis "$O/"
 arm-linux-gnueabihf-gcc $ARCH -O2 -I"$O" -I/w/runtime/sdl2/include/SDL2 -c "$O/vorbis.c" -o "$O/vorbis.o"
-export FLAGS="-O2 -frelease -fdata-sections -ffunction-sections -fno-section-anchors $ARCH -Iimport -Iphobos -Isrc -fversion=BindSDL_Static -fversion=SDL_201 -fversion=SDL_Mixer_202"
+export FLAGS="-O2 -frelease -fdata-sections -ffunction-sections -fno-section-anchors $ARCH -Iimport -Iphobos -Isrc -fversion=FORCE_FULLSCREEN -fversion=BindSDL_Static -fversion=SDL_201 -fversion=SDL_Mixer_202"
 find import phobos src -name "*.d" | xargs -P "$(nproc)" -I{} sh -c "arm-linux-gnueabihf-gdc-10 \$FLAGS -c -o $O/\$(echo {} | tr / _).o {}"
 B=/w/zlock-bulletml/src/bulletml
 for f in /w/zlock-bulletml/bulletml_d.cpp $B/bulletmlparser-tinyxml.cpp $B/bulletmlparser.cpp $B/bulletmltree.cpp $B/calc.cpp \
