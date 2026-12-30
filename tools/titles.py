@@ -300,13 +300,19 @@ class Package:
             files = self.edition_files(install)
         else:
             files = [e.get('file') for e in editions]
-        if not self.own_main and None in files:
+        built_in = data.flag('built-in')
+        if built_in:
+            if self.own_main or self.delivery != 'bundled' or files != [None]:
+                data.fail('built-in data needs a bundled program and one edition without a file')
+            if install or 'download' in g.values:
+                data.fail('built-in data goes without [game.install] and [[game.download]]')
+        elif not self.own_main and None in files:
             data.fail('an edition without file')
         folders = ','.join(music.list('folders')) if music else ''
         out.row('games', '    { %s,\n      %s, %s, %s,\n      %s, %s, %s },' % (
             ', '.join(c(v) for v in (key, name, self.id, self.script(key), self.installed, self.port_name)),
             c_list([c(f) for f in files if f] or ['NULL']), c_list(map(c, kinds)), c(data.get('size-of', str, '')),
-            c(data.need('missing-msg')), c(g.get('expands')), c(folders or None)))
+            c('' if built_in else data.need('missing-msg')), c(g.get('expands')), c(folders or None)))
         for n in editions + [data]:
             n.done()
 
@@ -398,8 +404,12 @@ class Package:
                 function = self.function(f)
                 if function:
                     out.row('install_folder_checks', '            if (r == %s && !%s)\n                continue;' % (place, function))
-                rows.append('{ NULL, NULL, %s, 0, 0, PAK_ANY, %s, %s%s }' % (
-                    c(f.get('target-folder', str, '')), c(f.need('folder-with')), c(f.get('folder', str, '')), self.edition(f)))
+                needed = f.get('required')
+                if needed and self.editions:
+                    f.fail('required for a folder does not go with side-by-side')
+                rows.append('{ NULL, %s, %s, %d, 0, PAK_ANY, %s, %s%s }' % (
+                    c(needed), c(f.get('target-folder', str, '')), bool(needed), c(f.need('folder-with')),
+                    c(f.get('folder', str, '')), self.edition(f)))
             else:
                 rows.append(self.file(out, key, f, place, checks))
             f.done()
