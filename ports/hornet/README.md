@@ -15,7 +15,8 @@ its buttons' names.
 | `build.sh` | Compiles the program and lays this folder into `WORKDIR/hornet-mister/` |
 | `start.sh` | Starts the program for one game, by MAME's name of its set |
 | `prepare.sh`, `roms.py` | Make what the program reads from the player's ROM set, once |
-| `roms_test.sh` | `roms.py`'s test, on made-up ROMs |
+| `eeprom/` (in the build) | The boards' default settings memory, from the port's repository. Below |
+| `roms_test.sh` | `roms.py`'s test, on made-up files |
 
 ## The start
 
@@ -55,8 +56,11 @@ A core of a lower level keeps its own menu, and without `PND_OSD_MAP` the progra
 work, and says which one is missing. The names and checksums are those of MAME 0.289's `konami/hornet.cpp`. Every image
 is written under another name and then renamed, `prgrom.bin` last. Images that are there are left alone.
 
-`nvram.bin` is the set's dump of the board's battery-backed memory. The program writes `nvram.sav` beside it with the
-settings and scores.
+`nvram.bin`, the board's battery-backed memory, and NBA Play By Play's `security.bin`, its security EEPROM with the region,
+are not made from the zips: `roms.py` copies them from the build's `eeprom/`, so a set without them is complete. These five
+files come from the port's repository. The four memory files were read from the port's saves after a first start, so they
+hold what the games wrote there, without the clock. They are not MAME's dumps, which are almost empty for three of the
+four. `security.bin` is the same as MAME's. The program writes `nvram.sav` beside `nvram.bin` with the settings and scores. `roms.py` never touches it.
 
 ## Limits
 
