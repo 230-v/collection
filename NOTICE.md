@@ -148,6 +148,11 @@ texts are in the bundle's `licenses/`. The bundle's libGL.so.1 is a link stub of
 
 Commercial game data is never included or downloaded: it comes from the player's own copy.
 
+Beside that, the program of the Hornet board's games (`ports/hornet`) comes with five small files from its port's
+repository: the default contents of the four boards' settings memory (8192 bytes each) and of NBA Play By Play's
+security EEPROM (548 bytes, the region). The first four hold what the games wrote there at a first start, the fifth is
+the same as MAME's dump of that chip. The games' ROMs come from the player's own copy.
+
 ## The logo and the name
 
 The Pinedra logo, its palette and the name are not under the code's licence: `assets/branding/BRAND.md`.
