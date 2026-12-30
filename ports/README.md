@@ -78,10 +78,11 @@ folder for the game (`crazytaxi/README.md` describes the pattern).
 The table's rows are the titles' own (`catalogue` in `ports/NAME/port.toml`), put in here for a release by
 `tools/titles.py docs`: a new title brings its row, and this file stays as it is.
 
-The music player's visualizer is in `projectm` (projectM 2.2.1, `v2.2.1`). Three folders hold what several titles
+The music player's visualizer is in `projectm` (projectM 2.2.1, `v2.2.1`). Five folders hold what several titles
 share: [`vr2core`](vr2core/), the Pinedra SPEC VR2 core, its release pinned by SHA-256; [`es2core`](es2core/), Pinedra
-GPU with the OpenGL ES 2 profile and its driver, pinned the same way; and [`gmloader`](gmloader/), gmloader-next
-(commit `c1ea1c1`) with GameMaker's Android runner from PortMaster's port of Cursed Castilla. Which titles use one is
+GPU with the OpenGL ES 2 profile and its driver, pinned the same way; [`gmloader`](gmloader/), gmloader-next
+(commit `c1ea1c1`) with GameMaker's Android runner from PortMaster's port of Cursed Castilla; [`hornetcore`](hornetcore/),
+the Pinedra Hornet core, pinned as the others; and [`hornet`](hornet/), the program of that core's games. Which titles use one is
 in their `port.toml`.
 
 A title on a core other than the shared one: [`CORES.md`](CORES.md) says how Pinedra Collection handles the
@@ -177,6 +178,12 @@ reverb = Reverb: Off, Room, Hall, Cave
 - `name = Label` without a colon is an action. Choosing it closes the OSD and tells the game once.
 - `name = Label: *.iso, *.zip` is a file: MiSTer's file browser opens, and the player picks one with these
   extensions (up to three letters or digits each). For engines that play many games. Up to four in a title.
+- `name @77 = Label: Choice, Choice` is an option at a bit the core has fixed: one the core reads itself, such as a
+  white border for a light gun. The core's document names the bit, from 64 to 127. More than two choices take the bits
+  from there up. The program does not see those bits: it gets no variable for the option, the driver's calls give -1
+  for it, and `pinedra_osd.py wait` does not report it. The option takes none of the 38 bits below, and the other
+  lines keep theirs. Actions and files cannot have a bit of their own. Bits 66, 67, 121 and 122 are refused: the SPEC
+  VR2 core has its GPU clock and the Hornet core its aspect ratio there.
 - `[Name]` starts a page. The lines after it are on that page, and the OSD shows the page as an entry.
   Up to eight pages.
 - `-` is an empty line between entries, and a line that starts with `#` is a comment.

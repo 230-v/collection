@@ -92,7 +92,7 @@ size-mb = 40
 - `platform` is what the original game came out on: `"PC"`, `"Arcade (NAOMI)"`, `"GameCube"`. Of several, those whose
   version the port plays.
 - `categories` is where players find the game in the Games page's menu: `"First-person shooters"`, `"Shoot 'em ups"`,
-  `"Fighting"`, `"Platformers"`, `"Action & adventure"`, `"Racing, flying & sports"`, `"Strategy & simulation"`,
+  `"Lightgun"`, `"Fighting"`, `"Platformers"`, `"Action & adventure"`, `"Racing, flying & sports"`, `"Strategy & simulation"`,
   `"Puzzle & skill"`, `"Arcade"` or `"Demos"`. One is enough. Name a second where players look for it in both.
 - `developers`, `publishers` and `year` are the original game's first release, not the port's. Look them up, and name the
   page in a `[[game.source]]` (below). `publishers` has each region's publisher where they differ, but no distributor.
@@ -119,6 +119,7 @@ note = "The PC version"
 |---|---|
 | It needs OpenGL ES 2 | `cores = [{ gpu = "es2" }]` |
 | It is a Dreamcast or NAOMI program for the SPEC VR2 core | `cores = [{ gpu = "vr2" }]` |
+| It is a game of Konami's Hornet board | `cores = [{ gpu = "hornet" }]` |
 | The port expects another core name | `cores = [{ name = "ACGC" }]` |
 
 ## 4. What shows that it is installed
@@ -650,7 +651,7 @@ An entry.
 | Key | Value | What |
 |---|---|---|
 | `name` | text | The core's name, which MiSTer.ini's sections and the controller maps go by. Without it, "p_" and the title. |
-| `gpu` | `"gl"`, `"es2"`, `"vr2"` | The FPGA core that draws.<br>gl: Pinedra GPU, which most games share<br>es2: Pinedra GPU with the OpenGL ES 2 profile<br>vr2: Pinedra SPEC VR2, for Dreamcast and NAOMI programs |
+| `gpu` | `"gl"`, `"es2"`, `"vr2"`, `"hornet"` | The FPGA core that draws.<br>gl: Pinedra GPU, which most games share<br>es2: Pinedra GPU with the OpenGL ES 2 profile<br>vr2: Pinedra SPEC VR2, for Dreamcast and NAOMI programs<br>hornet: Pinedra Hornet, for the games of Konami's Hornet board |
 
 ### `[game.data]`
 
@@ -879,6 +880,7 @@ The rows of the game's settings page beyond the ones every game has, and what ho
 | `low-resolution` | true or false | The game's own picture has 240 lines or fewer, so nothing is lost at 640 x 240. |
 | `fixed-sizes` | true or false | Its engine takes those sizes and no other, so the window is not made smaller for a TV's visible area: the driver scales the picture. |
 | `paced` | true or false | Its logic takes one step a picture, so the page has no Vertical sync and no Frame rate row. |
+| `analog-video-only` | true or false | The game draws through its core and not through Pinedra's driver: of the page's video settings only Analog video reaches it. |
 | `vsync` | `"on"`, `"game"` | Vertical sync without a choice of the player's.<br>on: for every new title<br>game: the engine decides. Older titles only: launcher/settings.sh lists them too |
 | `row` | text | The row after the common ones: the id of a setting below, or of a row of config.c: mips (Mipmaps), dl (Auto download), bios (NAOMI BIOS). Without it, Textures. "none" where no texture is mipmapped or converted. |
 | `vr2-rows` | texts | The same on the vr2 core, two at most. Without it, none. |

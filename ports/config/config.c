@@ -184,9 +184,6 @@ static int vr2_game(int g)
     const char *c = core_file_of(g);
     return c && !strcmp(c, VR2_CORE) && !main_game(g);
 }
-/* a game whose prepare.sh runs again once its files are installed again, with its program there already: those on
- * that core, and Celeste (its sound, its text and its textures made over) */
-static int prep_game(int g) { return vr2_game(g) || !strcmp(GAMES[g].id, "celeste"); }
 /* ... and hust's Ikaruga and Under Defeat: that core, with their own MiSTer main */
 static int main_vr2(int g)
 {
@@ -3711,10 +3708,13 @@ static void osd_settle(unsigned held)
     osd_files(1);
 }
 
-/* what holds for some titles alone (low-resolution, paced, fixed-sizes in ports/NAME/port.toml) */
+/* what holds for some titles alone (low-resolution, paced, fixed-sizes, analog-video-only and the step "prepare" in
+ * ports/NAME/port.toml) */
 enum { GF_OWN_240 = 1,                  /* its own picture has 240 lines or fewer (own_240) */
        GF_PACED = 2,                    /* its logic takes one step a picture (paced_game) */
-       GF_FIXED = 4 };                  /* its engine takes its sizes alone, none made smaller for the visible area */
+       GF_FIXED = 4,                    /* its engine takes its sizes alone, none made smaller for the visible area */
+       GF_ANALOG_ONLY = 8,              /* of the page's video settings its core takes Analog video alone */
+       GF_PREPARE = 16 };               /* it has a prepare.sh (prep_game) */
 static int game_flag(int g, int flag)
 {
     static const struct { const char *id; int flags; } FLAGS[] = {
@@ -3725,6 +3725,9 @@ static int game_flag(int g, int flag)
             return (FLAGS[i].flags & flag) != 0;
     return 0;
 }
+
+/* a game whose prepare.sh runs again once its files are installed again, with its program there already */
+static int prep_game(int g) { return vr2_game(g) || game_flag(g, GF_PREPARE); }
 
 /* a game whose own picture has 240 lines or fewer, drawn at 640 x 480 every line twice: at 640 x 240
  * every game line is one line of the framebuffer and nothing is lost. Every game's Resolution row
@@ -4150,13 +4153,17 @@ static int paced_game(int g)
     return game_flag(g, GF_PACED);
 }
 
+/* a game that draws through its core and not through the driver: Analog video, and Version and the rows of its own
+ * (vr2_set, vr2_own) where it has them */
+static int core_page(int g) { return vr2_game(g) || game_flag(g, GF_ANALOG_ONLY); }
+
 static int nset(int g)
 {
     int rows[MAX_ROWS];
     if (pw_game(g))
         return pw_rows(g, rows);
     return main_game(g) ? (main_set(g) >= 0) + main_rows(g, rows) : ext_game(g) ? ext_rows(g, rows)
-           : vr2_game(g) ? (vr2_set(g) >= 0) + 1 + (vr2_own(g) >= 0) + (vr2_own2(g) >= 0) : NCOMMON - 2 * paced_game(g) + 1 + (set_own(g) >= 0)
+           : core_page(g) ? (vr2_set(g) >= 0) + 1 + (vr2_own(g) >= 0) + (vr2_own2(g) >= 0) : NCOMMON - 2 * paced_game(g) + 1 + (set_own(g) >= 0)
              + addon_row(g) + invert_row(g);
 }
 static int set_at(int g, int r)
@@ -4168,7 +4175,7 @@ static int set_at(int g, int r)
         pw_rows(g, rows);
         return rows[r];
     }
-    if (vr2_game(g))                    /* a game on the SPEC VR2 core: its Version where it has two, Analog video */
+    if (core_page(g))                   /* its Version where it has two, Analog video */
         return vr2_set(g) >= 0 && r == 0 ? vr2_set(g) : r == (vr2_set(g) >= 0) ? SET_SCAN
                : r == (vr2_set(g) >= 0) + 1 ? vr2_own(g) : vr2_own2(g);
     if (main_game(g)) {
@@ -4539,7 +4546,7 @@ static int save_game(int g)
             ok = main_rate_files(g);
         return ok && main_file_put(g);
     }
-    if (vr2_game(g)) {                  /* a game on the SPEC VR2 core: version= where it has two, and Analog video */
+    if (core_page(g)) {                 /* version= where it has two, and Analog video */
         for (int s = 0; s < NSET; s++)
             if (s != vr2_set(g) && !(s == SET_SCAN && v[s] > 0) && !((s == vr2_own(g) || s == vr2_own2(g)) && v[s] > 0))
                 v[s] = -1;
@@ -4831,14 +4838,15 @@ static int gmode, gbtn;                 /* 0 the pictures, 1 a game's page (gbtn
 enum { LM_SORT, LM_CAT, LM_SYS, LM_PORT, LM_SHOW, NLM };
 enum { SYS_ALL, SYS_ARCADE, SYS_DREAMCAST, SYS_PC, SYS_GAMECUBE, SYS_N64, SYS_PS2, SYS_PSP, SYS_OTHER };
 /* (the categories from CAT_FPS on: CATEGORIES in tools/titles.py, in its order) */
-enum { CAT_ALL, CAT_FAV, CAT_FPS, CAT_SHMUP, CAT_FIGHTING, CAT_PLATFORM, CAT_ACTION, CAT_RACING, CAT_STRATEGY, CAT_PUZZLE,
-       CAT_ARCADE, CAT_DEMO, NCAT };
+enum { CAT_ALL, CAT_FAV, CAT_FPS, CAT_SHMUP, CAT_LIGHTGUN, CAT_FIGHTING, CAT_PLATFORM, CAT_ACTION, CAT_RACING, CAT_STRATEGY,
+       CAT_PUZZLE, CAT_ARCADE, CAT_DEMO, NCAT };
 static const setting VSETTINGS[] = {
     { "Sort by", "sort", NULL, 3, 0, { "Most played", "A to Z", "Recently added" }, { "played", "name", "added" } },
-    { "Category", "category", NULL, NCAT, 0, { "All games", "Favorites", "First-person shooters", "Shoot 'em ups", "Fighting",
-                                              "Platformers", "Action & adventure", "Racing, flying & sports",
+    { "Category", "category", NULL, NCAT, 0, { "All games", "Favorites", "First-person shooters", "Shoot 'em ups", "Lightgun",
+                                              "Fighting", "Platformers", "Action & adventure", "Racing, flying & sports",
                                               "Strategy & simulation", "Puzzle & skill", "Arcade", "Demos" },
-      { "all", "favorites", "fps", "shmup", "fighting", "platform", "action", "racing", "strategy", "puzzle", "arcade", "demo" } },
+      { "all", "favorites", "fps", "shmup", "lightgun", "fighting", "platform", "action", "racing", "strategy", "puzzle", "arcade",
+        "demo" } },
     { "System", "system", NULL, 9, 0, { "All systems", "Arcade", "Dreamcast", "PC", "GameCube", "Nintendo 64", "PlayStation 2",
                                        "PSP", "Other" },
       { "all", "arcade", "dreamcast", "pc", "gamecube", "n64", "ps2", "psp", "other" } },
