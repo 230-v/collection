@@ -144,6 +144,16 @@ editions = [
 An edition is there once all its `required` files are. The page names those that are there, Install game files stays
 until all are, and one that is incomplete doesn't stop another.
 
+If a bundled program contains the complete game, set `built-in = true` in `[game.data]` and give one
+edition without a file. Collection can then launch the game before its first save. Leave out `missing-msg`
+and the install and download sections. The data folder still holds the player's files:
+
+```toml
+[game.data]
+built-in = true
+editions = [{ edition = "Free game" }]
+```
+
 ## 5. How the files get there
 
 | The game's files | Write |
@@ -616,7 +626,8 @@ What shows that the game's files are there.
 
 | Key | Value | What |
 |---|---|---|
-| **`missing-msg`** | text | What the page asks for when there is none. |
+| `built-in` | true or false | A bundled program includes all game data. Give one edition without a file, and no missing-msg, install or download. |
+| `missing-msg` | text | What the page asks for when there is none. Needed, but for built-in. |
 | `size-of` | text | The subfolder that counts as the game's size. Without it, the whole folder. |
 | `side-by-side` | true or false | The editions lie beside each other, each with files of its own (edition in [[game.install.file]]). One is enough, and Install game files stays until all are there. |
 | **`editions`** | tables | The editions of the data. The first that is found counts. |
@@ -629,7 +640,7 @@ An edition.
 |---|---|---|
 | `id` | text | With side-by-side: the name its files go by. |
 | **`edition`** | text | As the page shows it: "Full game", "Shareware episode". |
-| `file` | text | A file or folder that this edition has. Left out with side-by-side, and for a port with its own main, which looks for itself. |
+| `file` | text | A file or folder that this edition has. Left out with side-by-side, with built-in, and for a port with its own main, which looks for itself. |
 
 ### `[game.install]`
 
