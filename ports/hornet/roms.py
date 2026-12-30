@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """roms.py SET FOLDER - The images the Hornet program reads, made in FOLDER from the ROM set in the zips there.
 
-SET is MAME's name. The ROMs are found by their CRC-32, so a merged, a split and a full set are all taken. nvram.bin and
-security.bin, the board's default memory, are copies of files in eeprom/ beside this script. Images that are there are
-not made again.
+SET is MAME's name. The ROMs are found by their CRC-32, so a merged, a split and a full set are all taken. nvram.bin,
+the board's default memory, is a copy of a file in eeprom/ beside this script. Images that are there are not made again.
 """
 import glob
 import os
@@ -34,7 +33,7 @@ SETS = {
         "audiocpu.bin": (0x80000, "plain", (("778a08.7s", 0x6259b4bf),)),
         "rfsnd.bin": (16 * MB, "plain", (("778a09.16p", 0xe8c6fd93), ("778a10.14p", 0xc6a0857b),
                                          ("778a11.12p", 0x40199382), ("778a12.9p", 0x27d0c724))),
-        "security.bin": (548, "eeprom", "nbapbp-security.eeprom"),
+        "security.bin": (548, "plain", (("security_eeprom_uab", 0xbdef9a1f),)),
         "nvram.bin": (0x2000, "eeprom", "nbapbp.eeprom"),
         "prgrom.bin": (2 * MB, "words", (("778b01.27p", 0x8dca96b5),)),
     },

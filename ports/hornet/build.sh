@@ -5,8 +5,8 @@
 #     ports/hornet/build.sh WORKDIR
 #
 # Out: WORKDIR/hornet-mister/ with gradius4 (the program, for all of the games), start.sh, prepare.sh, roms.py,
-# eeprom/ (the boards' default settings memory and a security EEPROM, from the port's repository), VERSION and the
-# licences, for /media/fat/pinedra/hornet/ on the MiSTer. No game ROMs go in.
+# eeprom/ (the boards' default settings memory, from the port's repository), VERSION and the licences, for
+# /media/fat/pinedra/hornet/ on the MiSTer. No game ROMs go in.
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$1"
@@ -33,7 +33,8 @@ rm -rf "$O"
 mkdir -p "$O"
 install -m 755 "$S/build/collection/gradius4" "$HERE/start.sh" "$HERE/prepare.sh" "$O/"
 cp "$HERE/roms.py" "$HERE/VERSION" "$O/"
-cp -r "$S/eeprom" "$O/"
+mkdir "$O/eeprom"
+cp "$S"/eeprom/{gradius4,nbapbp,terabrst,thrilldgeu}.eeprom "$O/eeprom/"
 cp "$S/COPYING" "$S/NOTICE.md" "$S/src/port/LICENSE-DejaVu.txt" "$O/"
 cp "$S/src/m68k/readme.txt" "$O/LICENSE-Musashi.txt"
 ls -l "$O"
