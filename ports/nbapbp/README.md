@@ -27,8 +27,7 @@ The player's own: `nbapbp.zip`, in the game's data folder. The ROMs are known by
 (`../hornet/roms.py` lists them). The images made from them lie beside it, and so does `nvram.sav`, the
 board's memory with the settings and scores.
 
-The board's default memory, `nvram.bin`, and `security.bin` with the region come from the program's folder and not
-from the zip ([`hornet`](../hornet/)).
+The board's default memory, `nvram.bin`, comes from the program's folder and not from the zip ([`hornet`](../hornet/)).
 If it asks for the clock at its first start, choose Service Mode in the OSD twice, then go up to Game mode in
 the menu that follows and press Start.
 
