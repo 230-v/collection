@@ -203,6 +203,10 @@ static const struct { const char *id; const char *file[2][2]; const char *name[2
       { "crzytaxi.zip and naomi.zip, as MAME names them, both",
         "the image of your own European disc, as a .chd, a .gdi with its tracks or a .cue with its .bins, with "
         "Crazy Taxi in its name" } },
+    { "virtualon", { { "arcade/vonot.zip", NULL }, { "dc/disc", NULL } },
+      { "arcade", "Dreamcast" },
+      { "vonot.zip and naomi.zip, as MAME names them, both",
+        "the image of your own US disc, a .gdi with its tracks" } },
 };
 static int vr2_two(int g)
 {
